@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Email Verification | ESCORT</title>
+
+    <link rel="stylesheet" href="verify-success.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="background-overlay"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="./index.html" class="logo">ESCORT<span>.</span></a>
+        <a href="./index.html" class="back-btn">Back to Home</a>
+    </nav>
+
+
+    <!-- VERIFICATION CARD -->
+    <main class="verification-container">
+
+        <div class="verification-card">
+
+            <div class="status-icon loading" id="statusIcon">
+                <div class="loader" id="loader"></div>
+            </div>
+
+            <p class="eyebrow" id="eyebrow">ACCOUNT VERIFICATION</p>
+
+            <h1 id="statusTitle">Verifying Your Email<span>.</span></h1>
+
+            <p class="status-description" id="statusDescription">
+                Please wait while ESCORT securely verifies your email address.
+            </p>
+
+            <div class="status-message" id="statusMessage" aria-live="polite">
+                Connecting to ESCORT authentication...
+            </div>
+
+            <div class="action-buttons" id="actionButtons" hidden>
+
+                <a href="./login.html" class="primary-btn" id="loginButton">
+                    Continue to Login <span>→</span>
+                </a>
+
+                <a href="./index.html" class="secondary-btn">
+                    Back to Home
+                </a>
+
+            </div>
+
+            <p class="footer-note">
+                EXPLORE. MONITOR. SURVIVE.
+            </p>
+
+        </div>
+
+    </main>
+
+
+    <!-- SUPABASE VERIFICATION -->
+    <script type="module">
+
+        import { supabase } from "./supabase-config.js";
+
+
+        const statusIcon = document.getElementById("statusIcon");
+        const loader = document.getElementById("loader");
+
+        const eyebrow = document.getElementById("eyebrow");
+        const statusTitle = document.getElementById("statusTitle");
+        const statusDescription = document.getElementById("statusDescription");
+        const statusMessage = document.getElementById("statusMessage");
+
+        const actionButtons = document.getElementById("actionButtons");
+
+
+        function showSuccess() {
+
+            statusIcon.className = "status-icon success";
+
+            loader.style.display = "none";
+
+            statusIcon.innerHTML = "✓";
+
+            eyebrow.textContent = "VERIFICATION COMPLETE";
+
+            statusTitle.innerHTML = "Email Verified<span>.</span>";
+
+            statusDescription.textContent =
+                "Your ESCORT account has been successfully verified. You can now continue to the login page.";
+
+            statusMessage.textContent =
+                "Your account is ready. Welcome to ESCORT!";
+
+            statusMessage.className = "status-message success-message";
+
+            actionButtons.hidden = false;
+
+        }
+
+
+        function showError(message) {
+
+            statusIcon.className = "status-icon error";
+
+            loader.style.display = "none";
+
+            statusIcon.innerHTML = "!";
+
+            eyebrow.textContent = "VERIFICATION ISSUE";
+
+            statusTitle.innerHTML = "Verification Failed<span>.</span>";
+
+            statusDescription.textContent =
+                "We could not complete your email verification.";
+
+            statusMessage.textContent =
+                message || "The verification link may have expired or is invalid.";
+
+            statusMessage.className = "status-message error-message";
+
+            actionButtons.hidden = false;
+
+        }
+
+
+        async function verifyEmail() {
+
+            try {
+
+                const currentUrl = new URL(window.location.href);
+
+                const errorDescription =
+                    currentUrl.searchParams.get("error_description");
+
+                const authError =
+                    currentUrl.searchParams.get("error");
+
+                if (authError) {
+
+                    throw new Error(
+                        errorDescription || authError
+                    );
+
+                }
+
+
+                const code = currentUrl.searchParams.get("code");
+
+
+                if (code) {
+
+                    const { data, error } =
+                        await supabase.auth.exchangeCodeForSession(
+                            window.location.href
+                        );
+
+                    if (error) throw error;
+
+                    if (!data.session) {
+
+                        throw new Error(
+                            "Verification completed, but no active session was returned. Please try logging in."
+                        );
+
+                    }
+
+                    showSuccess();
+
+                    return;
+
+                }
+
+
+                /*
+                   Fallback: check whether a session already exists.
+                */
+
+                const { data, error } =
+                    await supabase.auth.getSession();
+
+                if (error) throw error;
+
+                if (data.session) {
+
+                    showSuccess();
+
+                    return;
+
+                }
+
+
+                throw new Error(
+                    "No verification code was found. Please open the latest verification link sent to your email."
+                );
+
+
+            } catch (error) {
+
+                console.error("Email verification error:", error);
+
+                showError(error.message);
+
+            }
+
+        }
+
+
+        verifyEmail();
+
+    </script>
+
+</body>
+</html>

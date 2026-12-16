@@ -1,0 +1,143 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ESCORT | Mountaineering Safety Platform</title>
+
+    <link rel="stylesheet" href="yuhuu.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body class="loading">
+
+    <!-- LOADING SCREEN -->
+    <div class="page-loader" id="pageLoader">
+        <div class="loader-content">
+
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+                class="loader-logo-image"
+            >
+
+            <div class="loader-progress">
+                <div class="loader-progress-bar"></div>
+            </div>
+
+            <span class="loader-text">Preparing your expedition...</span>
+
+        </div>
+    </div>
+
+
+    <!-- BACKGROUND -->
+    <div class="background"></div>
+    <div class="background-overlay"></div>
+
+
+    <!-- NAVBAR -->
+    <header class="navbar">
+
+        <a href="index.html" class="logo">
+
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+                class="navbar-logo-image"
+            >
+
+        </a>
+
+        <div class="nav-actions">
+            <a href="login.html" class="login-btn">Login</a>
+            <a href="register.html" class="register-btn">Register</a>
+        </div>
+
+    </header>
+
+
+    <!-- HERO SECTION -->
+    <main class="hero">
+
+        <div class="hero-content">
+
+            <div class="hero-eyebrow">
+                <span class="status-dot"></span>
+                SMART MOUNTAINEERING SAFETY
+            </div>
+
+            <h1>
+                Explore Beyond.
+                <span>Stay Protected.</span>
+            </h1>
+
+            <p class="hero-description">
+                Every mountain holds a new story.
+                ESCORT helps you explore with smarter monitoring,
+                better preparation, and safer adventures.
+            </p>
+
+            <div class="hero-buttons">
+
+                <a href="register.html" class="primary-btn">
+                    Start Your Journey
+                    <span>↗</span>
+                </a>
+
+                <a href="login.html" class="secondary-btn">
+                    Explore ESCORT
+                </a>
+
+            </div>
+
+            <div class="hero-bottom-info">
+                <div class="hero-line"></div>
+                <span>BUILT FOR THE UNEXPECTED.</span>
+            </div>
+
+        </div>
+
+    </main>
+
+
+    <!-- ESCO MASCOT -->
+    <div class="esco-container">
+
+        <div class="esco-bubble">
+            Hey Explorer! Ready for your next adventure?
+        </div>
+
+        <img
+            src="https://i.ibb.co.com/WWr5Sprz/esco-transparent.gif"
+            alt="Esco ESCORT Mascot"
+            class="esco-gif"
+        >
+
+    </div>
+
+
+    <!-- LOADING SCRIPT -->
+    <script>
+        document.addEventListener("DOMContentLoaded", () => {
+
+            const loader = document.getElementById("pageLoader");
+
+            setTimeout(() => {
+
+                if (loader) {
+                    loader.classList.add("loader-hidden");
+                }
+
+                document.body.classList.remove("loading");
+
+            }, 700);
+
+        });
+    </script>
+
+</body>
+</html>

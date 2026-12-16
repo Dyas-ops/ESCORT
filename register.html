@@ -1,0 +1,787 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Register | ESCORT</title>
+
+    <link rel="stylesheet" href="register.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
+<div class="background-overlay"></div>
+
+<!-- FALLING LEAVES -->
+<div class="leaves-container" id="leavesContainer" aria-hidden="true"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+    <img
+        src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+        alt="ESCORT Official Logo"
+        class="logo"
+    >
+
+    <a href="./index.html" class="back-btn">
+        <span>←</span> Back to Home
+    </a>
+</nav>
+
+<!-- MAIN CONTAINER -->
+<section class="main-container">
+
+    <!-- LEFT SIDE -->
+    <div class="left-side">
+
+        <div class="intro-content">
+
+            <p class="small-text">
+                <span class="status-dot"></span>
+                SMART MOUNTAINEERING SAFETY SYSTEM
+            </p>
+
+            <h1>
+                Start Your <br>
+                Adventure <br>
+                <span>With Confidence.</span>
+            </h1>
+
+            <p class="description">
+                A modern mountain safety platform designed for smarter expeditions,
+                safer hiking experiences, and better outdoor adventures.
+            </p>
+
+        </div>
+
+        <!-- FLOATING CARDS -->
+        <div class="floating-cards">
+
+            <div class="mini-card card-one">
+                <div class="mini-icon">⛰</div>
+                <h3>3,726 MASL</h3>
+                <p>Mount Rinjani</p>
+            </div>
+
+            <div class="mini-card card-two">
+                <div class="mini-icon">☁</div>
+                <h3>Weather Updates</h3>
+                <p>Mountain Condition Awareness</p>
+            </div>
+
+            <div class="mini-card card-three">
+                <div class="mini-icon">✚</div>
+                <h3>Hypothermia</h3>
+                <p>Early Warning Awareness</p>
+            </div>
+
+        </div>
+
+        <div class="left-footer">
+            <span>EXPLORE.</span>
+            <span>MONITOR.</span>
+            <span>SURVIVE.</span>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+
+        <div class="register-card">
+
+            <div class="card-decoration"></div>
+
+            <div class="card-header">
+
+                <p class="card-small">CREATE YOUR ACCOUNT</p>
+
+                <h2>Sign Up<span>.</span></h2>
+
+                <p class="card-description">
+                    Join ESCORT and prepare for your next expedition.
+                </p>
+
+            </div>
+
+            <!-- REGISTER FORM -->
+            <form id="registerForm">
+
+                <!-- FULL NAME -->
+                <div class="input-group">
+
+                    <label for="fullName">Full Name</label>
+
+                    <input
+                        type="text"
+                        id="fullName"
+                        name="fullName"
+                        autocomplete="name"
+                        placeholder="Enter your full name"
+                        required
+                    >
+
+                </div>
+
+                <!-- AGE -->
+                <div class="input-group">
+
+                    <label for="age">Age</label>
+
+                    <input
+                        type="number"
+                        id="age"
+                        name="age"
+                        min="1"
+                        max="120"
+                        placeholder="Enter your age"
+                        required
+                    >
+
+                </div>
+
+                <!-- EMAIL -->
+                <div class="input-group">
+
+                    <label for="email">Email Address</label>
+
+                    <input
+                        type="email"
+                        id="email"
+                        name="email"
+                        autocomplete="email"
+                        placeholder="Enter your email address"
+                        required
+                    >
+
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-group">
+
+                    <label for="password">Password</label>
+
+                    <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        autocomplete="new-password"
+                        placeholder="Create a password"
+                        minlength="8"
+                        required
+                    >
+
+                    <p class="field-hint">
+                        Use at least 8 characters.
+                    </p>
+
+                </div>
+
+                <!-- HEALTH HISTORY -->
+                <div class="input-group">
+
+                    <label for="health">Medical History</label>
+
+                    <input
+                        type="text"
+                        id="health"
+                        name="health"
+                        placeholder="Enter your medical history"
+                        required
+                    >
+
+                    <p class="field-hint">
+                        Please provide accurate information relevant to hiking safety.
+                    </p>
+
+                </div>
+
+                <!-- ID DOCUMENT -->
+                <div class="input-group">
+
+                    <label for="identityCard">
+                        Student ID or National Identity Card
+                    </label>
+
+                    <div class="upload-box">
+
+                        <input
+                            type="file"
+                            id="identityCard"
+                            name="identityCard"
+                            accept="image/*,.pdf"
+                        >
+
+                    </div>
+
+                    <p class="field-hint">
+                        Optional for this prototype. Do not upload an actual identity document.
+                    </p>
+
+                </div>
+
+                <!-- RISK WARNING -->
+                <div
+                    id="warningBox"
+                    class="warning-box"
+                    role="alert"
+                    aria-live="polite"
+                    hidden
+                >
+
+                    <div class="warning-icon">&#9888;</div>
+
+                    <div class="warning-content">
+
+                        <h3>Potential Hiking Risk Detected</h3>
+
+                        <p>
+                            The medical information you provided may indicate
+                            additional risks during mountain hiking, especially
+                            in cold temperatures or at high altitudes.
+                            Consider consulting a qualified healthcare
+                            professional before your expedition.
+                        </p>
+
+                        <div class="warning-buttons">
+
+                            <button
+                                type="button"
+                                class="cancel-btn"
+                                id="cancelRiskBtn"
+                            >
+                                Review Information
+                            </button>
+
+                            <button
+                                type="button"
+                                class="continue-btn"
+                                id="continueRiskBtn"
+                            >
+                                Continue
+                            </button>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- ACCOUNT ALREADY EXISTS -->
+                <div
+                    class="account-exists-box"
+                    id="accountExistsBox"
+                    role="alert"
+                    aria-live="polite"
+                    hidden
+                >
+
+                    <div class="account-exists-icon">!</div>
+
+                    <div class="account-exists-content">
+
+                        <h3>Account Already Registered</h3>
+
+                        <p>
+                            This email is already associated with an ESCORT account.
+                            Please log in using your existing account.
+                        </p>
+
+                        <a href="./login.html">Go to Login →</a>
+
+                    </div>
+
+                </div>
+
+                <!-- REGISTER BUTTON -->
+                <button type="submit" class="register-btn" id="registerBtn">
+
+                    <span id="registerButtonText">Create Account</span>
+
+                    <span class="button-arrow">→</span>
+
+                </button>
+
+            </form>
+
+            <!-- LOGIN LINK -->
+            <p class="bottom-text">
+
+                Already have an account?
+
+                <a href="./login.html">Log In</a>
+
+            </p>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ESCO COMPANION -->
+<div class="esco-companion esco-visible show-bubble" id="escoCompanion">
+
+    <div class="esco-bubble" id="escoBubble">
+
+        <p>
+            <strong>Hey, Explorer!</strong>
+            Welcome to ESCORT! Let's prepare for your next adventure.
+        </p>
+
+    </div>
+
+    <div class="esco-character">
+
+        <img
+            src="https://i.ibb.co.com/rnNckn9/esco-companion.gif"
+            alt="ESCO Companion"
+            class="esco-gif"
+        >
+
+    </div>
+
+</div>
+
+<!-- FALLING LEAVES SCRIPT -->
+<script>
+
+const leavesContainer = document.getElementById("leavesContainer");
+
+const totalLeaves = 20;
+
+for (let i = 0; i < totalLeaves; i++) {
+
+    const leaf = document.createElement("div");
+
+    leaf.classList.add("falling-leaf");
+
+    leaf.style.left = Math.random() * 100 + "%";
+    leaf.style.animationDuration = (12 + Math.random() * 12) + "s";
+    leaf.style.animationDelay = (Math.random() * 15) + "s";
+    leaf.style.setProperty(
+        "--leaf-drift",
+        (Math.random() * 120 - 60) + "px"
+    );
+    leaf.style.opacity = (0.15 + Math.random() * 0.25).toString();
+
+    leavesContainer.appendChild(leaf);
+
+}
+
+</script>
+
+<!-- ESCO ANIMATION SCRIPT -->
+<script>
+
+const esco = document.getElementById("escoCompanion");
+
+let escoBubbleTimer;
+
+function showEscoMessage() {
+
+    esco.classList.add("show-bubble");
+
+    clearTimeout(escoBubbleTimer);
+
+    escoBubbleTimer = setTimeout(() => {
+
+        esco.classList.remove("show-bubble");
+
+    }, 6500);
+
+}
+
+// Show ESCO when page loads
+window.addEventListener("load", () => {
+
+    esco.classList.add("esco-visible");
+
+    showEscoMessage();
+
+});
+
+// Click ESCO to show the message again
+esco.addEventListener("click", showEscoMessage);
+
+</script>
+
+<!-- SUPABASE REGISTRATION SCRIPT -->
+<script type="module">
+
+import { supabase } from "./supabase-config.js";
+
+/* =====================================
+   ELEMENT REFERENCES
+===================================== */
+
+const registerForm = document.getElementById("registerForm");
+
+const warningBox = document.getElementById("warningBox");
+
+const healthInput = document.getElementById("health");
+
+const registerBtn = document.getElementById("registerBtn");
+
+const registerButtonText =
+    document.getElementById("registerButtonText");
+
+const accountExistsBox =
+    document.getElementById("accountExistsBox");
+
+let pendingRegistration = null;
+
+/* =====================================
+   POTENTIAL RISK KEYWORDS
+===================================== */
+
+const riskKeywords = [
+
+    "asthma",
+    "bronchitis",
+    "pneumonia",
+    "lung disease",
+    "copd",
+    "shortness of breath",
+    "heart disease",
+    "heart failure",
+    "arrhythmia",
+    "coronary artery disease",
+    "cardiovascular disease",
+    "hypertension",
+    "high blood pressure",
+    "hypotension",
+    "epilepsy",
+    "stroke",
+    "seizure disorder",
+    "diabetes",
+    "anemia",
+    "hypoglycemia",
+    "panic disorder",
+    "anxiety disorder",
+    "altitude sickness",
+    "vertigo",
+    "kidney disease",
+    "liver disease",
+    "sleep apnea"
+
+];
+
+/* =====================================
+   RISK DETECTION
+===================================== */
+
+function hasPotentialRisk(health) {
+
+    const normalizedHealth = health.toLowerCase();
+
+    return riskKeywords.some(keyword =>
+        normalizedHealth.includes(keyword)
+    );
+
+}
+
+/* =====================================
+   LOADING STATE
+===================================== */
+
+function setLoading(isLoading) {
+
+    registerBtn.disabled = isLoading;
+
+    registerBtn.classList.toggle("loading", isLoading);
+
+    registerButtonText.textContent = isLoading
+        ? "Creating Account..."
+        : "Create Account";
+
+}
+
+/* =====================================
+   SHOW ACCOUNT EXISTS MESSAGE
+===================================== */
+
+function showAccountExistsMessage() {
+
+    pendingRegistration = null;
+
+    accountExistsBox.hidden = false;
+
+    accountExistsBox.scrollIntoView({
+        behavior: "smooth",
+        block: "center"
+    });
+
+}
+
+/* =====================================
+   REGISTRATION PROCESS
+===================================== */
+
+async function completeRegistration() {
+
+    if (!pendingRegistration) return;
+
+    setLoading(true);
+
+    accountExistsBox.hidden = true;
+
+    try {
+
+        // 1. CREATE SUPABASE ACCOUNT
+
+        const { data, error } = await supabase.auth.signUp({
+
+            email: pendingRegistration.email.toLowerCase(),
+
+            password: pendingRegistration.password,
+
+            options: {
+
+                data: {
+
+                    full_name: pendingRegistration.fullName,
+
+                    age: pendingRegistration.age
+
+                }
+
+            }
+
+        });
+
+        if (error) {
+            throw error;
+        }
+
+        if (!data.user) {
+
+            throw new Error(
+                "Unable to create your account. Please try again."
+            );
+
+        }
+
+        // 2. CHECK ACTIVE SESSION
+
+        if (!data.session) {
+
+            // Supabase may return a user without identities
+            // when the email is already registered.
+
+            if (
+                data.user &&
+                Array.isArray(data.user.identities) &&
+                data.user.identities.length === 0
+            ) {
+
+                showAccountExistsMessage();
+
+                setLoading(false);
+
+                return;
+
+            }
+
+            throw new Error(
+                "Your account was created, but no active session was returned. Please make sure Confirm Email is disabled in Supabase Authentication settings."
+            );
+
+        }
+
+        // 3. SAVE USER INFORMATION
+
+        localStorage.setItem(
+            "username",
+            pendingRegistration.fullName
+        );
+
+        localStorage.setItem(
+            "age",
+            pendingRegistration.age
+        );
+
+        localStorage.setItem(
+            "email",
+            pendingRegistration.email.toLowerCase()
+        );
+
+        // Medical history is only used for browser-side risk checking.
+        // It is not uploaded to Supabase.
+
+        // 4. SUCCESS
+
+        pendingRegistration = null;
+
+        registerForm.reset();
+
+        warningBox.hidden = true;
+
+        alert(
+            "Your ESCORT account has been created successfully! You can now log in."
+        );
+
+        // 5. REDIRECT TO LOGIN
+
+        window.location.replace("./login.html");
+
+    } catch (error) {
+
+        console.error("Registration error:", error);
+
+        const errorMessage = (error.message || "").toLowerCase();
+        const errorCode = (error.code || "").toLowerCase();
+
+        const accountAlreadyExists =
+            errorCode === "user_already_exists" ||
+            errorMessage.includes("already registered") ||
+            errorMessage.includes("already exists") ||
+            errorMessage.includes("already been registered");
+
+        if (accountAlreadyExists) {
+
+            showAccountExistsMessage();
+
+        } else {
+
+            alert("Registration failed: " + error.message);
+
+        }
+
+        setLoading(false);
+
+    }
+
+}
+
+/* =====================================
+   FORM SUBMISSION
+===================================== */
+
+registerForm.addEventListener("submit", function(event) {
+
+    event.preventDefault();
+
+    if (!registerForm.reportValidity()) return;
+
+    const fullName =
+        document.getElementById("fullName").value.trim();
+
+    const age =
+        document.getElementById("age").value;
+
+    const email =
+        document.getElementById("email").value.trim();
+
+    const password =
+        document.getElementById("password").value;
+
+    const health =
+        healthInput.value.trim();
+
+    // VALIDATE AGE
+
+    if (Number(age) < 1 || Number(age) > 120) {
+
+        alert("Please enter a valid age.");
+
+        return;
+
+    }
+
+    // VALIDATE PASSWORD
+
+    if (password.length < 8) {
+
+        alert("Password must contain at least 8 characters.");
+
+        return;
+
+    }
+
+    // PREPARE REGISTRATION DATA
+
+    pendingRegistration = {
+
+        fullName: fullName,
+
+        age: age,
+
+        email: email,
+
+        password: password
+
+    };
+
+    // CHECK MEDICAL HISTORY
+
+    if (hasPotentialRisk(health)) {
+
+        warningBox.hidden = false;
+
+        warningBox.scrollIntoView({
+
+            behavior: "smooth",
+
+            block: "center"
+
+        });
+
+        return;
+
+    }
+
+    completeRegistration();
+
+});
+
+/* =====================================
+   HIDE ACCOUNT MESSAGE WHEN EMAIL CHANGES
+===================================== */
+
+document.getElementById("email").addEventListener("input", function() {
+
+    accountExistsBox.hidden = true;
+
+});
+
+/* =====================================
+   REVIEW INFORMATION
+===================================== */
+
+document.getElementById("cancelRiskBtn")
+    .addEventListener("click", function() {
+
+        warningBox.hidden = true;
+
+        pendingRegistration = null;
+
+        healthInput.focus();
+
+    });
+
+/* =====================================
+   CONTINUE REGISTRATION
+===================================== */
+
+document.getElementById("continueRiskBtn")
+    .addEventListener("click", function() {
+
+        if (!pendingRegistration) return;
+
+        completeRegistration();
+
+    });
+
+</script>
+
+</body>
+</html>

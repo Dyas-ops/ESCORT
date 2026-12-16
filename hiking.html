@@ -1,0 +1,607 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hiking Session | ESCORT</title>
+
+<link rel="stylesheet" href="hiking.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- GLOW -->
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        ESCORT
+    </div>
+
+    <div class="nav-right">
+
+        <div class="live-status">
+
+            <span class="live-dot"></span>
+
+            ACTIVE EXPEDITION
+
+        </div>
+
+        <a href="dashboard.html" class="back-btn">
+            ← Dashboard
+        </a>
+
+    </div>
+
+</nav>
+
+
+<!-- MAIN -->
+<section class="main-container">
+
+
+    <!-- LEFT -->
+    <div class="left-panel">
+
+        <p class="small-text">
+            SMART EXPEDITION INFORMATION SYSTEM
+        </p>
+
+
+        <h1 id="mountainName">
+            Mount Rinjani
+        </h1>
+
+
+        <p class="description">
+
+            A smart hiking information dashboard
+            designed to help climbers stay safer,
+            better prepared, and more alert
+            throughout their mountain expedition.
+
+        </p>
+
+
+        <!-- MAIN CARD -->
+        <div class="main-card">
+
+            <div class="main-top">
+
+                <div>
+
+                    <p class="label">
+                        Current Expedition Information
+                    </p>
+
+                    <h2 id="mainStatus">
+                        Mountain Safety Advisory
+                    </h2>
+
+                </div>
+
+
+                <div class="phase-box" id="phaseBox">
+                    Summit Ascent Phase
+                </div>
+
+            </div>
+
+
+            <!-- INFO -->
+            <div class="expedition-info">
+
+
+                <div class="expedition-box">
+
+                    <p>
+                        Route Difficulty
+                    </p>
+
+                    <h3 id="routeDifficulty">
+                        Steep Volcanic Trail
+                    </h3>
+
+                </div>
+
+
+                <div class="expedition-box">
+
+                    <p>
+                        Estimated Hiking Duration
+                    </p>
+
+                    <h3 id="duration">
+                        6–8 Hours
+                    </h3>
+
+                </div>
+
+
+                <div class="expedition-box">
+
+                    <p>
+                        Current Weather Alert
+                    </p>
+
+                    <h3 id="weatherAlert">
+                        Cold Winds Near the Summit
+                    </h3>
+
+                </div>
+
+
+            </div>
+
+        </div>
+
+
+        <!-- SMART CARD -->
+        <div class="smartcard-panel">
+
+
+            <div class="smartcard-left">
+
+                <p class="smartcard-label">
+                    DIGITAL EXPEDITION IDENTITY
+                </p>
+
+
+                <h2>
+                    Access Your Smart Hiking Card
+                </h2>
+
+
+                <p class="smartcard-description">
+
+                    The Smart Hiking Card stores
+                    your hiking identity, mountain access,
+                    expedition information,
+                    and emergency hiking data
+                    in one integrated digital card.
+
+                </p>
+
+            </div>
+
+
+            <button
+                onclick="openCard()"
+                class="smartcard-btn"
+            >
+
+                Open Card
+
+            </button>
+
+
+        </div>
+
+    </div>
+
+
+    <!-- RIGHT -->
+    <div class="right-panel">
+
+
+        <!-- GRID -->
+        <div class="info-grid">
+
+
+            <div class="info-card">
+
+                <span>🌤</span>
+
+                <h3 id="weather">
+                    Windy & Foggy
+                </h3>
+
+                <p>
+                    Weather Conditions
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>❄</span>
+
+                <h3 id="temperature">
+                    5–10°C
+                </h3>
+
+                <p>
+                    Temperature Range
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>🧭</span>
+
+                <h3 id="route">
+                    Rocky Trail
+                </h3>
+
+                <p>
+                    Trail Conditions
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>⚠</span>
+
+                <h3 id="risk">
+                    HIGH
+                </h3>
+
+                <p>
+                    Hypothermia Risk
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>🎒</span>
+
+                <h3 id="gear">
+                    Thermal Layers
+                </h3>
+
+                <p>
+                    Recommended Equipment
+                </p>
+
+            </div>
+
+
+            <div class="info-card">
+
+                <span>🔦</span>
+
+                <h3 id="visibility">
+                    Moderate
+                </h3>
+
+                <p>
+                    Visibility Status
+                </p>
+
+            </div>
+
+
+        </div>
+
+
+        <!-- TIPS -->
+        <div class="tips-panel">
+
+
+            <h2>
+                🧠 Expedition Safety Tips
+            </h2>
+
+
+            <div class="tips-list">
+
+
+                <div
+                    class="tip-box"
+                    id="tip1"
+                >
+                    Avoid staying too long in exposed, windy areas.
+                </div>
+
+
+                <div
+                    class="tip-box"
+                    id="tip2"
+                >
+                    Bring extra warm clothing layers.
+                </div>
+
+
+                <div
+                    class="tip-box"
+                    id="tip3"
+                >
+                    Use a flashlight in foggy conditions.
+                </div>
+
+
+                <div
+                    class="tip-box"
+                    id="tip4"
+                >
+                    Monitor sudden weather changes.
+                </div>
+
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+
+
+/* =========================
+   SELECTED MOUNTAIN
+========================= */
+
+const selectedMountain =
+localStorage.getItem("selectedMountain");
+
+
+/* =========================
+   MOUNTAIN NAMES
+========================= */
+
+const mountainNameIndonesia = {
+
+    "Mount Rinjani": "Mount Rinjani",
+    "Mount Semeru": "Mount Semeru",
+    "Mount Bromo": "Mount Bromo",
+    "Mount Merapi": "Mount Merapi",
+    "Mount Agung": "Mount Agung"
+
+};
+
+
+document.getElementById(
+    "mountainName"
+).innerText =
+mountainNameIndonesia[selectedMountain]
+|| selectedMountain
+|| "Mount Rinjani";
+
+
+
+/* =========================
+   MOUNTAIN DATA
+========================= */
+
+const mountainData = {
+
+
+    "Mount Semeru": {
+
+        weather: "Cold & Windy",
+        temperature: "0–8°C",
+        route: "Long, Rocky Trail",
+        risk: "HIGH",
+        gear: "Thermal Layers",
+        visibility: "Low",
+
+        difficulty: "Extreme & Long Route",
+        duration: "8–10 Hours",
+        alert: "Extreme Cold Near the Summit",
+
+        tip1: "Bring extra thermal clothing.",
+        tip2: "Avoid hiking alone at night.",
+        tip3: "Carry high-calorie emergency food.",
+        tip4: "Prepare for strong winds near the summit."
+
+    },
+
+
+    "Mount Rinjani": {
+
+        weather: "Windy & Foggy",
+        temperature: "5–10°C",
+        route: "Rocky Trail",
+        risk: "HIGH",
+        gear: "Thermal Layers",
+        visibility: "Moderate",
+
+        difficulty: "Steep Volcanic Trail",
+        duration: "6–8 Hours",
+        alert: "Cold Winds Near the Summit",
+
+        tip1: "Avoid staying too long in exposed, windy areas.",
+        tip2: "Bring extra warm clothing layers.",
+        tip3: "Use a flashlight in foggy conditions.",
+        tip4: "Monitor sudden weather changes."
+
+    },
+
+
+    "Mount Bromo": {
+
+        weather: "Clear & Windy",
+        temperature: "10–15°C",
+        route: "Sandy & Dusty Trail",
+        risk: "MODERATE",
+        gear: "Dust Mask",
+        visibility: "High",
+
+        difficulty: "Easy Tourist Trail",
+        duration: "2–4 Hours",
+        alert: "Volcanic Dust Exposure",
+
+        tip1: "Wear a scarf or dust mask.",
+        tip2: "Protect your eyes from blowing sand.",
+        tip3: "Bring water in dry weather.",
+        tip4: "Wear a jacket before sunrise."
+
+    },
+
+
+    "Mount Merapi": {
+
+        weather: "Hot & Windy",
+        temperature: "10–20°C",
+        route: "Volcanic Trail",
+        risk: "MODERATE",
+        gear: "Respirator Mask",
+        visibility: "Moderate",
+
+        difficulty: "Active Volcano Route",
+        duration: "5–7 Hours",
+        alert: "Monitor Volcanic Activity",
+
+        tip1: "Stay away from restricted summit zones.",
+        tip2: "Wear a suitable mask to protect yourself from ash.",
+        tip3: "Monitor the latest volcanic activity updates.",
+        tip4: "Carry an adequate water supply."
+
+    },
+
+
+    "Mount Agung": {
+
+        weather: "Cold & Dry",
+        temperature: "5–12°C",
+        route: "Steep, Rocky Trail",
+        risk: "HIGH",
+        gear: "Windproof Jacket",
+        visibility: "Moderate",
+
+        difficulty: "Steep & Sacred Route",
+        duration: "7–9 Hours",
+        alert: "Strong Winds at the Summit",
+
+        tip1: "Prepare for steep sections of the trail.",
+        tip2: "Wear windproof thermal layers.",
+        tip3: "Respect restricted sacred areas.",
+        tip4: "Avoid hiking in bad weather."
+
+    }
+
+
+};
+
+
+
+/* =========================
+   APPLY DATA
+========================= */
+
+const data =
+mountainData[selectedMountain];
+
+
+if(data){
+
+
+    document.getElementById(
+        "weather"
+    ).innerText =
+    data.weather;
+
+
+    document.getElementById(
+        "temperature"
+    ).innerText =
+    data.temperature;
+
+
+    document.getElementById(
+        "route"
+    ).innerText =
+    data.route;
+
+
+    document.getElementById(
+        "risk"
+    ).innerText =
+    data.risk;
+
+
+    document.getElementById(
+        "gear"
+    ).innerText =
+    data.gear;
+
+
+    document.getElementById(
+        "visibility"
+    ).innerText =
+    data.visibility;
+
+
+    document.getElementById(
+        "routeDifficulty"
+    ).innerText =
+    data.difficulty;
+
+
+    document.getElementById(
+        "duration"
+    ).innerText =
+    data.duration;
+
+
+    document.getElementById(
+        "weatherAlert"
+    ).innerText =
+    data.alert;
+
+
+    document.getElementById(
+        "tip1"
+    ).innerText =
+    data.tip1;
+
+
+    document.getElementById(
+        "tip2"
+    ).innerText =
+    data.tip2;
+
+
+    document.getElementById(
+        "tip3"
+    ).innerText =
+    data.tip3;
+
+
+    document.getElementById(
+        "tip4"
+    ).innerText =
+    data.tip4;
+
+}
+
+
+
+/* =========================
+   SMART HIKING CARD
+========================= */
+
+function openCard(){
+
+    window.location.href =
+    "smartcard.html";
+
+}
+
+
+</script>
+
+</body>
+</html>

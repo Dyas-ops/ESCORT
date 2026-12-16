@@ -1,0 +1,860 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#08131b">
+
+    <title>Dashboard | ESCORT</title>
+
+    <link rel="stylesheet" href="dashboard.css">
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+
+    <!-- BACKGROUND -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="background-overlay"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+            >
+        </a>
+
+        <div class="nav-right">
+            <div class="user-profile">
+                <div class="user-avatar" id="userAvatar">G</div>
+
+                <div class="user-info">
+                    <span class="user-label">WELCOME BACK</span>
+                    <span class="user-name" id="username">Guest</span>
+                </div>
+            </div>
+
+            <a href="index.html" class="logout-btn">
+                <span>↗</span>
+                Log Out
+            </a>
+        </div>
+    </nav>
+
+
+    <!-- MAIN DASHBOARD -->
+    <main class="dashboard-container">
+
+        <!-- LEFT HERO -->
+        <section class="hero-content">
+
+            <div class="hero-label reveal-element">
+                <span class="status-dot"></span>
+                SMART MOUNTAINEERING PLATFORM
+            </div>
+
+            <p class="hero-overline reveal-element">
+                YOUR NEXT EXPEDITION STARTS HERE
+            </p>
+
+            <h1 class="reveal-element">
+                Find the Right
+                <span>Mountain</span>
+                for You.
+            </h1>
+
+            <p class="description reveal-element">
+                Every expedition begins with a smart decision.
+                Explore mountain destinations, discover essential
+                information, and prepare yourself for a safer journey
+                with ESCORT.
+            </p>
+
+            <a href="#destinations" class="explore-btn reveal-element">
+                Explore Destinations
+                <span>↓</span>
+            </a>
+
+            <!-- ESCO MASCOT -->
+            <div class="esco-mascot">
+                <img
+                    src="https://i.ibb.co.com/fdqkpXYr/Animasi-ESCO-Bingung-Memikirkan-Gunung-Berapi.gif"
+                    alt="ESCO is thinking about which mountain to choose"
+                    loading="eager"
+                >
+            </div>
+
+
+            <!-- FEATURE STATS -->
+            <div class="stats-grid">
+
+                <div class="stat-card reveal-element">
+                    <div class="stat-icon green-icon">✦</div>
+
+                    <div>
+                        <h3>Safety First</h3>
+                        <p>Hypothermia Prevention</p>
+                    </div>
+                </div>
+
+                <div class="stat-card reveal-element">
+                    <div class="stat-icon blue-icon">⌖</div>
+
+                    <div>
+                        <h3>Smart Monitoring</h3>
+                        <p>Weather & Conditions</p>
+                    </div>
+                </div>
+
+                <div class="stat-card reveal-element">
+                    <div class="stat-icon orange-icon">▣</div>
+
+                    <div>
+                        <h3>Smart Hiking Card</h3>
+                        <p>Digital Hiker Identity</p>
+                    </div>
+                </div>
+
+            </div>
+
+
+            <!-- HERO FOOTER -->
+            <div class="hero-footer reveal-element">
+                <span>01</span>
+                <div class="footer-line"></div>
+                <span>EXPLORE. MONITOR. SURVIVE.</span>
+            </div>
+
+        </section>
+
+
+        <!-- RIGHT MOUNTAIN PANEL -->
+        <section class="mountain-panel" id="destinations">
+
+            <!-- PANEL HEADER -->
+            <div class="panel-top reveal-element">
+
+                <div>
+                    <p class="panel-small">
+                        <span class="panel-dot"></span>
+                        EXPEDITION DESTINATIONS
+                    </p>
+
+                    <h2>
+                        Choose Your
+                        <span>Mountain.</span>
+                    </h2>
+
+                    <p class="panel-description">
+                        Select a destination to explore its expedition details.
+                    </p>
+                </div>
+
+                <div class="destination-count">
+                    <strong id="mountainCount">14</strong>
+                    <span>DESTINATIONS</span>
+                </div>
+
+            </div>
+
+
+            <!-- SEARCH -->
+            <div class="search-wrapper reveal-element">
+                <span class="search-icon">⌕</span>
+
+                <input
+                    type="text"
+                    id="mountainSearch"
+                    placeholder="Search mountain destinations..."
+                    autocomplete="off">
+
+                <span class="search-shortcut">SEARCH</span>
+            </div>
+
+
+            <!-- FILTERS -->
+            <div class="filter-row reveal-element">
+
+                <button class="filter-btn active" data-filter="all">
+                    All Mountains
+                </button>
+
+                <button class="filter-btn" data-filter="volcano">
+                    Volcanic
+                </button>
+
+                <button class="filter-btn" data-filter="highland">
+                    Highland
+                </button>
+
+            </div>
+
+
+            <!-- MOUNTAIN GRID -->
+            <div class="mountain-grid" id="mountainGrid">
+
+                <!-- RINJANI -->
+                <div class="mountain-card reveal-element"
+                    data-name="Mount Rinjani"
+                    data-category="volcano"
+                    onclick="selectMountain('Mount Rinjani')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">LOMBOK</span>
+                        <span class="card-number">01</span>
+                    </div>
+
+                    <div class="mountain-symbol">⛰</div>
+
+                    <div class="card-info">
+                        <h3>Mount Rinjani</h3>
+                        <p>3,726 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- SEMERU -->
+                <div class="mountain-card volcano-card reveal-element"
+                    data-name="Mount Semeru"
+                    data-category="volcano"
+                    onclick="selectMountain('Mount Semeru')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">EAST JAVA</span>
+                        <span class="card-number">02</span>
+                    </div>
+
+                    <div class="mountain-symbol">🌋</div>
+
+                    <div class="card-info">
+                        <h3>Mount Semeru</h3>
+                        <p>3,676 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- BROMO -->
+                <div class="mountain-card volcano-card reveal-element"
+                    data-name="Mount Bromo"
+                    data-category="volcano"
+                    onclick="selectMountain('Mount Bromo')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">EAST JAVA</span>
+                        <span class="card-number">03</span>
+                    </div>
+
+                    <div class="mountain-symbol">🌋</div>
+
+                    <div class="card-info">
+                        <h3>Mount Bromo</h3>
+                        <p>2,329 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- MERAPI -->
+                <div class="mountain-card volcano-card reveal-element"
+                    data-name="Mount Merapi"
+                    data-category="volcano"
+                    onclick="selectMountain('Mount Merapi')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">CENTRAL JAVA</span>
+                        <span class="card-number">04</span>
+                    </div>
+
+                    <div class="mountain-symbol">🌋</div>
+
+                    <div class="card-info">
+                        <h3>Mount Merapi</h3>
+                        <p>2,930 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- AGUNG -->
+                <div class="mountain-card volcano-card reveal-element"
+                    data-name="Mount Agung"
+                    data-category="volcano"
+                    onclick="selectMountain('Mount Agung')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">BALI</span>
+                        <span class="card-number">05</span>
+                    </div>
+
+                    <div class="mountain-symbol">🌋</div>
+
+                    <div class="card-info">
+                        <h3>Mount Agung</h3>
+                        <p>3,031 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- PUNCAK JAYA -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Puncak Jaya"
+                    data-category="highland"
+                    onclick="selectMountain('Puncak Jaya')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">06</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Puncak Jaya</h3>
+                        <p>4,884 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- PUNCAK SUMANTRI -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Puncak Sumantri"
+                    data-category="highland"
+                    onclick="selectMountain('Puncak Sumantri')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">07</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Puncak Sumantri</h3>
+                        <p>4,870 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- NGGA PULU -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Ngga Pulu"
+                    data-category="highland"
+                    onclick="selectMountain('Ngga Pulu')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">08</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Ngga Pulu</h3>
+                        <p>4,862 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- PUNCAK MANDALA -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Puncak Mandala"
+                    data-category="highland"
+                    onclick="selectMountain('Puncak Mandala')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">09</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Puncak Mandala</h3>
+                        <p>4,760 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- PUNCAK TRIKORA -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Puncak Trikora"
+                    data-category="highland"
+                    onclick="selectMountain('Puncak Trikora')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">10</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Puncak Trikora</h3>
+                        <p>4,751 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- NGGA PILIMSIT -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Ngga Pilimsit"
+                    data-category="highland"
+                    onclick="selectMountain('Ngga Pilimsit')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">11</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Ngga Pilimsit</h3>
+                        <p>4,717 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>                <!-- PUNCAK IDENBERG -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Puncak Idenberg"
+                    data-category="highland"
+                    onclick="selectMountain('Puncak Idenberg')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">12</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Puncak Idenberg</h3>
+                        <p>4,673 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- PUNCAK YAMIN -->
+                <div class="mountain-card high-mountain reveal-element"
+                    data-name="Puncak Yamin"
+                    data-category="highland"
+                    onclick="selectMountain('Puncak Yamin')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">PAPUA</span>
+                        <span class="card-number">13</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Puncak Yamin</h3>
+                        <p>4,540 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- KERINCI -->
+                <div class="mountain-card volcano-card reveal-element"
+                    data-name="Mount Kerinci"
+                    data-category="volcano"
+                    onclick="selectMountain('Mount Kerinci')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">JAMBI</span>
+                        <span class="card-number">14</span>
+                    </div>
+
+                    <div class="mountain-symbol">🌋</div>
+
+                    <div class="card-info">
+                        <h3>Mount Kerinci</h3>
+                        <p>3,805 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- COMING SOON -->
+                <div class="mountain-card coming-soon-card reveal-element">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">EXPANDING</span>
+                        <span class="card-number">+</span>
+                    </div>
+
+                    <div class="mountain-symbol">＋</div>
+
+                    <div class="card-info">
+                        <h3>More Mountains</h3>
+                        <p>Coming Soon</p>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- EMPTY SEARCH -->
+            <div class="empty-state" id="emptyState" hidden>
+                <div class="empty-icon">⌕</div>
+                <h3>No mountains found</h3>
+                <p>Try another mountain name or category.</p>
+            </div>
+
+
+            <!-- PANEL FOOTER -->
+            <div class="panel-footer">
+                <span>ESCORT DESTINATION DATABASE</span>
+                <span>EXPLORE RESPONSIBLY <b>✦</b></span>
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- SCRIPT -->
+    <script>
+
+        // =====================================
+        // USER PROFILE
+        // =====================================
+        const user = localStorage.getItem("username") || "Guest";
+
+        document.getElementById("username").innerText = user;
+
+        document.getElementById("userAvatar").innerText =
+            user.charAt(0).toUpperCase();
+
+
+        // =====================================
+        // AMBIENT PARTICLES
+        // =====================================
+        const particleLayer = document.createElement("div");
+        particleLayer.className = "ambient-particles";
+        particleLayer.setAttribute("aria-hidden", "true");
+
+        document.body.appendChild(particleLayer);
+
+        for (let i = 0; i < 28; i++) {
+            const particle = document.createElement("span");
+
+            particle.className = "ambient-particle";
+            particle.style.left = Math.random() * 100 + "%";
+            particle.style.top = Math.random() * 100 + "%";
+            particle.style.animationDelay = Math.random() * 8 + "s";
+            particle.style.animationDuration =
+                (6 + Math.random() * 8) + "s";
+
+            particle.style.setProperty(
+                "--particle-size",
+                (2 + Math.random() * 3) + "px"
+            );
+
+            particleLayer.appendChild(particle);
+        }
+
+
+        // =====================================
+        // CURSOR SPOTLIGHT
+        // =====================================
+        document.addEventListener("mousemove", (event) => {
+            document.documentElement.style.setProperty(
+                "--mouse-x",
+                event.clientX + "px"
+            );
+
+            document.documentElement.style.setProperty(
+                "--mouse-y",
+                event.clientY + "px"
+            );
+        });
+
+
+        // =====================================
+        // ENTRANCE ANIMATION
+        // =====================================
+        const revealElements = document.querySelectorAll(
+            ".reveal-element"
+        );
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("revealed");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.08
+        });
+
+        revealElements.forEach((element, index) => {
+            element.style.setProperty(
+                "--reveal-delay",
+                Math.min(index * 35, 450) + "ms"
+            );
+
+            revealObserver.observe(element);
+        });
+
+
+        // =====================================
+        // MOUNTAIN SEARCH AND FILTER
+        // =====================================
+        const searchInput =
+            document.getElementById("mountainSearch");
+
+        const filterButtons =
+            document.querySelectorAll(".filter-btn");
+
+        const mountainCards =
+            document.querySelectorAll(".mountain-card[data-name]");
+
+        const mountainCount =
+            document.getElementById("mountainCount");
+
+        const emptyState =
+            document.getElementById("emptyState");
+
+        let activeFilter = "all";
+        let searchTimer;
+
+        function filterMountains() {
+
+            const searchValue =
+                searchInput.value.toLowerCase().trim();
+
+            let visibleCount = 0;
+
+            mountainCards.forEach(card => {
+
+                const name = card.dataset.name.toLowerCase();
+                const category = card.dataset.category;
+
+                const matchesSearch =
+                    name.includes(searchValue);
+
+                const matchesFilter =
+                    activeFilter === "all" ||
+                    category === activeFilter;
+
+                const isVisible =
+                    matchesSearch && matchesFilter;
+
+                if (isVisible) {
+                    card.classList.remove("card-hidden");
+                    card.classList.remove("card-filter-enter");
+
+                    void card.offsetWidth;
+
+                    card.classList.add("card-filter-enter");
+
+                    visibleCount++;
+                } else {
+                    card.classList.add("card-hidden");
+                    card.classList.remove("card-filter-enter");
+                }
+
+            });
+
+            mountainCount.innerText = visibleCount;
+            emptyState.hidden = visibleCount !== 0;
+        }
+
+
+        searchInput.addEventListener("input", () => {
+            clearTimeout(searchTimer);
+
+            searchTimer = setTimeout(() => {
+                filterMountains();
+            }, 80);
+        });
+
+
+        filterButtons.forEach(button => {
+
+            button.addEventListener("click", () => {
+
+                if (button.classList.contains("active")) return;
+
+                filterButtons.forEach(btn => {
+                    btn.classList.remove("active");
+                });
+
+                button.classList.add("active");
+
+                activeFilter = button.dataset.filter;
+
+                filterMountains();
+            });
+
+        });
+
+
+        // =====================================
+        // 3D MOUNTAIN CARD INTERACTION
+        // =====================================
+        const cards = document.querySelectorAll(
+            ".mountain-card:not(.coming-soon-card)"
+        );
+
+        const isTouchDevice = window.matchMedia(
+            "(hover: none)"
+        ).matches;
+
+        if (!isTouchDevice) {
+
+            cards.forEach(card => {
+
+                card.addEventListener("mousemove", (event) => {
+
+                    if (card.classList.contains("card-hidden")) return;
+
+                    const rect = card.getBoundingClientRect();
+
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
+
+                    const centerX = rect.width / 2;
+                    const centerY = rect.height / 2;
+
+                    const rotateY =
+                        ((x - centerX) / centerX) * 5;
+
+                    const rotateX =
+                        ((centerY - y) / centerY) * 5;
+
+                    card.style.setProperty(
+                        "--rotate-x",
+                        rotateX + "deg"
+                    );
+
+                    card.style.setProperty(
+                        "--rotate-y",
+                        rotateY + "deg"
+                    );
+
+                });
+
+
+                card.addEventListener("mouseleave", () => {
+
+                    card.style.setProperty("--rotate-x", "0deg");
+                    card.style.setProperty("--rotate-y", "0deg");
+
+                });
+
+            });
+
+        }
+
+
+        // =====================================
+        // SELECT MOUNTAIN
+        // =====================================
+        let navigationInProgress = false;
+
+        function selectMountain(name) {
+
+            if (navigationInProgress) return;
+
+            const mountainRoutes = {
+
+                "Mount Semeru": "semeru.html",
+                "Mount Rinjani": "rinjani.html",
+                "Mount Bromo": "bromo.html",
+                "Mount Merapi": "merapi.html",
+                "Mount Agung": "agung.html",
+
+                "Puncak Jaya": "jaya.html",
+                "Puncak Sumantri": "sumantri.html",
+                "Ngga Pulu": "nggapulu.html",
+                "Puncak Mandala": "mandala.html",
+                "Puncak Trikora": "trikora.html",
+                "Ngga Pilimsit": "pilimsit.html",
+                "Puncak Idenberg": "idenberg.html",
+                "Puncak Yamin": "yamin.html",
+
+                "Mount Kerinci": "kerinci.html"
+
+            };
+
+            navigationInProgress = true;
+
+            localStorage.setItem("selectedMountain", name);
+
+            const selectedCard = [...mountainCards].find(card => {
+                return card.dataset.name === name;
+            });
+
+            if (selectedCard) {
+                selectedCard.classList.add("card-selected");
+            }
+
+            document.body.classList.add("page-transition");
+
+            const destination =
+                mountainRoutes[name] || "hiking.html";
+
+            setTimeout(() => {
+                window.location.href = destination;
+            }, 350);
+
+        }
+
+
+        // =====================================
+        // EXPLORE BUTTON FEEDBACK
+        // =====================================
+        document.querySelector(".explore-btn").addEventListener(
+            "click",
+            () => {
+
+                const panel =
+                    document.getElementById("destinations");
+
+                panel.classList.add("panel-highlight");
+
+                setTimeout(() => {
+                    panel.classList.remove("panel-highlight");
+                }, 1000);
+
+            }
+        );
+
+    </script>
+
+</body>
+</html>

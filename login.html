@@ -1,0 +1,825 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Log In | ESCORT</title>
+
+    <link rel="stylesheet" href="login.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- BACKGROUND -->
+<div class="bg-blur blur1"></div>
+<div class="bg-blur blur2"></div>
+<div class="snow-layer" id="snowLayer"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <a href="./index.html" class="logo">
+        <img
+            src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+            alt="ESCORT Official Logo"
+        >
+    </a>
+
+    <a href="./index.html" class="back-btn">
+        <span>←</span> Back to Home
+    </a>
+
+</nav>
+
+<!-- MAIN -->
+<section class="main-container">
+
+    <!-- LOGIN SIDE -->
+    <div class="login-side">
+
+        <div class="login-card">
+
+            <div class="card-top">
+                <div class="status-indicator"></div>
+                <p class="card-small">EXPEDITION ACCOUNT ACCESS</p>
+            </div>
+
+            <h2>Welcome Back<span>.</span></h2>
+
+            <p class="login-desc">
+                Your next expedition begins here.
+                Sign in to continue your journey with ESCORT.
+            </p>
+
+            <!-- LOGIN FORM -->
+            <form id="loginForm">
+
+                <!-- USERNAME -->
+                <div class="input-group">
+                    <label for="username">Username</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">♙</span>
+
+                        <input
+                            type="text"
+                            id="username"
+                            name="username"
+                            autocomplete="username"
+                            placeholder="Enter your username"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- EMAIL -->
+                <div class="input-group">
+                    <label for="email">Email Address</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">✉</span>
+
+                        <input
+                            type="email"
+                            id="email"
+                            name="email"
+                            autocomplete="email"
+                            placeholder="Enter your email"
+                            required
+                        >
+                    </div>
+                </div>
+
+                <!-- PASSWORD -->
+                <div class="input-group">
+                    <label for="password">Password</label>
+
+                    <div class="input-wrapper">
+                        <span class="input-icon">⌑</span>
+
+                        <input
+                            type="password"
+                            id="password"
+                            name="password"
+                            autocomplete="current-password"
+                            placeholder="Enter your password"
+                            required
+                        >
+
+                        <button
+                            type="button"
+                            class="toggle-password"
+                            id="togglePassword"
+                            aria-label="Show password"
+                        >
+                            Show
+                        </button>
+                    </div>
+                </div>
+
+                <!-- FORGOT PASSWORD -->
+                <div class="forgot-password-row">
+                    <a href="#" id="forgotPasswordLink">
+                        Forgot Password?
+                    </a>
+                </div>
+
+                <!-- ERROR BOX -->
+                <div
+                    id="errorBox"
+                    class="error-box"
+                    role="alert"
+                    aria-live="polite"
+                    hidden
+                >
+                    <div class="error-icon">!</div>
+
+                    <div class="error-content">
+                        <h3>Login Failed</h3>
+                        <p id="errorMessage">
+                            Please check your account information.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- LOGIN BUTTON -->
+                <button type="submit" class="login-btn" id="loginBtn">
+                    <span id="buttonText">Log In to Your Account</span>
+                    <span class="button-arrow">→</span>
+                </button>
+
+            </form>
+
+            <!-- REGISTER -->
+            <p class="bottom-text">
+                Don't have an account?
+                <a href="./register.html">Create Account</a>
+            </p>
+
+            <div class="card-footer">
+                <span>❄</span>
+                <p>EXPLORE. MONITOR. SURVIVE.</p>
+                <span>❄</span>
+            </div>
+
+        </div>
+
+        <div class="login-note">
+            <span>◈</span>
+            <p>Secure expedition access powered by ESCORT.</p>
+        </div>
+
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="right-side">
+
+        <div class="hero-content">
+
+            <div class="hero-label">
+                <span class="label-line"></span>
+                <p>SMART MOUNTAINEERING EXPERIENCE</p>
+            </div>
+
+            <h1>
+                Explore Beyond
+                <br>
+                <span>the Clouds.</span>
+            </h1>
+
+            <p class="description">
+                Discover a smarter way to explore the mountains.
+                Stay informed, track your expedition, and make
+                every journey a safer experience.
+            </p>
+
+            <!-- FEATURES -->
+            <div class="feature-grid">
+
+                <div class="feature-box">
+                    <div class="feature-icon">❄</div>
+
+                    <h3>Weather Updates</h3>
+
+                    <p>
+                        Stay informed about mountain conditions
+                        and changing weather.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">⌖</div>
+
+                    <h3>Smart Hiking Card</h3>
+
+                    <p>
+                        Your digital identity for a more
+                        organized expedition.
+                    </p>
+                </div>
+
+                <div class="feature-box">
+                    <div class="feature-icon">⚠</div>
+
+                    <h3>Safety Awareness</h3>
+
+                    <p>
+                        Recognize potential hazards and
+                        stay prepared during your journey.
+                    </p>
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span class="hero-line"></span>
+                <p>BUILT FOR THE JOURNEY. DESIGNED FOR SAFETY.</p>
+            </div>
+
+        </div>
+
+        <!-- ESCO SNOW BUDDY -->
+        <div class="esco-mascot">
+            <img
+                src="https://i.ibb.co.com/KcXhqkZV/Animasi-Robot-Astronaut-Membuat-Manusia-Salju.gif"
+                alt="ESCO making a snowman"
+            >
+        </div>
+
+    </div>
+
+</section>
+
+<!-- FORGOT PASSWORD MODAL -->
+<div class="forgot-modal" id="forgotModal">
+
+    <div class="forgot-card">
+
+        <button
+            type="button"
+            class="forgot-close"
+            id="closeForgot"
+            aria-label="Close"
+        >
+            &times;
+        </button>
+
+        <div class="forgot-icon">❄</div>
+
+        <p class="forgot-label">ACCOUNT RECOVERY</p>
+
+        <h2 id="forgotTitle">
+            Reset Your Password<span>.</span>
+        </h2>
+
+        <p class="forgot-description" id="forgotDescription">
+            Enter your registered email address. We'll send you a
+            secure recovery link to reset your password.
+        </p>
+
+        <form id="forgotForm">
+
+            <!-- EMAIL INPUT -->
+            <div class="forgot-input-group" id="recoveryEmailGroup">
+                <label for="forgotEmail">Registered Email Address</label>
+
+                <input
+                    type="email"
+                    id="forgotEmail"
+                    placeholder="Enter your registered email"
+                    autocomplete="email"
+                    required
+                >
+            </div>
+
+            <!-- NEW PASSWORD -->
+            <div class="forgot-input-group" id="newPasswordGroup" hidden>
+                <label for="newPassword">New Password</label>
+
+                <input
+                    type="password"
+                    id="newPassword"
+                    placeholder="Enter your new password"
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <!-- CONFIRM PASSWORD -->
+            <div class="forgot-input-group" id="confirmPasswordGroup" hidden>
+                <label for="confirmNewPassword">Confirm New Password</label>
+
+                <input
+                    type="password"
+                    id="confirmNewPassword"
+                    placeholder="Confirm your new password"
+                    minlength="8"
+                    autocomplete="new-password"
+                >
+            </div>
+
+            <!-- RECOVERY MESSAGE -->
+            <div
+                class="forgot-message"
+                id="forgotMessage"
+                role="status"
+                aria-live="polite"
+            ></div>
+
+            <!-- SUBMIT -->
+            <button
+                type="submit"
+                class="forgot-submit"
+                id="forgotSubmit"
+            >
+                Send Recovery Link →
+            </button>
+
+        </form>
+
+        <a href="#" class="forgot-back" id="backToLogin">
+            ← Back to Login
+        </a>
+
+    </div>
+
+</div>
+
+<!-- SUPABASE LOGIN SCRIPT -->
+<script type="module">
+
+import { supabase } from "./supabase-config.js";
+
+// =====================================
+// LOGIN ELEMENTS
+// =====================================
+
+const loginForm = document.getElementById("loginForm");
+const errorBox = document.getElementById("errorBox");
+const errorMessage = document.getElementById("errorMessage");
+
+const loginBtn = document.getElementById("loginBtn");
+const buttonText = document.getElementById("buttonText");
+
+const togglePassword = document.getElementById("togglePassword");
+const passwordInput = document.getElementById("password");
+
+// =====================================
+// FORGOT PASSWORD ELEMENTS
+// =====================================
+
+const forgotModal = document.getElementById("forgotModal");
+const forgotPasswordLink = document.getElementById("forgotPasswordLink");
+const closeForgot = document.getElementById("closeForgot");
+const backToLogin = document.getElementById("backToLogin");
+
+const forgotForm = document.getElementById("forgotForm");
+const forgotMessage = document.getElementById("forgotMessage");
+const forgotSubmit = document.getElementById("forgotSubmit");
+
+const forgotTitle = document.getElementById("forgotTitle");
+const forgotDescription = document.getElementById("forgotDescription");
+
+const recoveryEmailGroup = document.getElementById("recoveryEmailGroup");
+const newPasswordGroup = document.getElementById("newPasswordGroup");
+const confirmPasswordGroup = document.getElementById("confirmPasswordGroup");
+
+const forgotEmail = document.getElementById("forgotEmail");
+const newPassword = document.getElementById("newPassword");
+const confirmNewPassword = document.getElementById("confirmNewPassword");
+
+let recoveryMode = false;
+
+// =====================================
+// SHOW / HIDE PASSWORD
+// =====================================
+
+togglePassword.addEventListener("click", function () {
+
+    const isPassword = passwordInput.type === "password";
+
+    passwordInput.type = isPassword ? "text" : "password";
+
+    togglePassword.textContent = isPassword ? "Hide" : "Show";
+
+    togglePassword.setAttribute(
+        "aria-label",
+        isPassword ? "Hide password" : "Show password"
+    );
+
+});
+
+// =====================================
+// LOADING STATE
+// =====================================
+
+function setLoading(loading) {
+
+    loginBtn.disabled = loading;
+
+    loginBtn.classList.toggle("loading", loading);
+
+    buttonText.textContent = loading
+        ? "Signing In..."
+        : "Log In to Your Account";
+
+}
+
+// =====================================
+// SHOW ERROR
+// =====================================
+
+function showError(message) {
+
+    errorMessage.textContent = message;
+
+    errorBox.hidden = false;
+
+}
+
+// =====================================
+// LOGIN PROCESS
+// =====================================
+
+loginForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    errorBox.hidden = true;
+
+    const inputUsername = document
+        .getElementById("username")
+        .value
+        .trim();
+
+    const inputEmail = document
+        .getElementById("email")
+        .value
+        .trim()
+        .toLowerCase();
+
+    const inputPassword = passwordInput.value;
+
+    if (!inputUsername || !inputEmail || !inputPassword) {
+        showError("Please complete all login fields.");
+        return;
+    }
+
+    setLoading(true);
+
+    try {
+
+        // 1. AUTHENTICATE WITH SUPABASE
+
+        const { data, error } = await supabase.auth.signInWithPassword({
+            email: inputEmail,
+            password: inputPassword
+        });
+
+        if (error) {
+            throw new Error("Incorrect email or password.");
+        }
+
+        if (!data.user) {
+            throw new Error("Unable to retrieve your account.");
+        }
+
+        // 2. GET USER PROFILE
+
+        const { data: profile, error: profileError } = await supabase
+            .from("profiles")
+            .select("full_name")
+            .eq("id", data.user.id)
+            .maybeSingle();
+
+        if (profileError) {
+            throw new Error(
+                "Unable to verify your profile. Please try again."
+            );
+        }
+
+        if (!profile) {
+            throw new Error(
+                "Your account profile could not be found. Please contact support."
+            );
+        }
+
+        // 3. VALIDATE USERNAME
+
+        const usernameMatches =
+            inputUsername.toLowerCase() ===
+            profile.full_name.trim().toLowerCase();
+
+        if (!usernameMatches) {
+
+            await supabase.auth.signOut();
+
+            throw new Error(
+                "The username does not match this registered account."
+            );
+
+        }
+
+        // 4. SAVE DISPLAY INFORMATION
+
+        localStorage.setItem("username", profile.full_name);
+
+        localStorage.setItem("email", data.user.email);
+
+        // 5. REDIRECT TO DASHBOARD
+
+        window.location.href = "./dashboard.html";
+
+    } catch (error) {
+
+        console.error("Login error:", error);
+
+        showError(error.message);
+
+        setLoading(false);
+
+    }
+
+});
+
+// =====================================
+// FORGOT PASSWORD MODAL
+// =====================================
+
+function openForgotModal() {
+    forgotModal.classList.add("active");
+}
+
+function closeForgotModal() {
+    forgotModal.classList.remove("active");
+}
+
+function showForgotMessage(message, type = "success") {
+
+    forgotMessage.textContent = message;
+
+    forgotMessage.className = `forgot-message show ${type}`;
+
+}
+
+function setEmailMode() {
+
+    recoveryMode = false;
+
+    forgotTitle.innerHTML = "Reset Your Password<span>.</span>";
+
+    forgotDescription.textContent =
+        "Enter your registered email address. We'll send you a secure recovery link to reset your password.";
+
+    recoveryEmailGroup.hidden = false;
+    newPasswordGroup.hidden = true;
+    confirmPasswordGroup.hidden = true;
+
+    forgotEmail.required = true;
+    newPassword.required = false;
+    confirmNewPassword.required = false;
+
+    forgotSubmit.textContent = "Send Recovery Link →";
+    forgotSubmit.disabled = false;
+
+    forgotMessage.textContent = "";
+    forgotMessage.className = "forgot-message";
+
+    forgotForm.reset();
+
+}
+
+function setRecoveryMode() {
+
+    recoveryMode = true;
+
+    forgotTitle.innerHTML = "Create New Password<span>.</span>";
+
+    forgotDescription.textContent =
+        "Your recovery link has been verified. Enter your new password below.";
+
+    recoveryEmailGroup.hidden = true;
+    newPasswordGroup.hidden = false;
+    confirmPasswordGroup.hidden = false;
+
+    forgotEmail.required = false;
+    newPassword.required = true;
+    confirmNewPassword.required = true;
+
+    forgotSubmit.textContent = "Update Password →";
+    forgotSubmit.disabled = false;
+
+    forgotForm.reset();
+
+    showForgotMessage(
+        "Recovery link verified. You can now create a new password."
+    );
+
+}
+
+// OPEN MODAL
+
+forgotPasswordLink.addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    if (recoveryMode) {
+        setRecoveryMode();
+    } else {
+        setEmailMode();
+    }
+
+    openForgotModal();
+
+});
+
+// CLOSE MODAL
+
+closeForgot.addEventListener("click", closeForgotModal);
+
+backToLogin.addEventListener("click", function (event) {
+
+    event.preventDefault();
+
+    closeForgotModal();
+
+});
+
+forgotModal.addEventListener("click", function (event) {
+
+    if (event.target === forgotModal) {
+        closeForgotModal();
+    }
+
+});
+
+document.addEventListener("keydown", function (event) {
+
+    if (event.key === "Escape") {
+        closeForgotModal();
+    }
+
+});
+
+// =====================================
+// SUPABASE PASSWORD RECOVERY CALLBACK
+// =====================================
+
+supabase.auth.onAuthStateChange((event, session) => {
+
+    if (event === "PASSWORD_RECOVERY" && session) {
+
+        setRecoveryMode();
+
+        openForgotModal();
+
+    }
+
+});
+
+// =====================================
+// SEND RECOVERY EMAIL / UPDATE PASSWORD
+// =====================================
+
+forgotForm.addEventListener("submit", async function (event) {
+
+    event.preventDefault();
+
+    forgotMessage.className = "forgot-message";
+
+    forgotSubmit.disabled = true;
+
+    try {
+
+        if (!recoveryMode) {
+
+            // STEP 1: SEND RECOVERY LINK
+
+            const email = forgotEmail.value.trim().toLowerCase();
+
+            if (!email) {
+                throw new Error("Please enter your registered email.");
+            }
+
+            const redirectUrl =
+                window.location.origin + window.location.pathname;
+
+            const { error } = await supabase.auth.resetPasswordForEmail(
+                email,
+                {
+                    redirectTo: redirectUrl
+                }
+            );
+
+            if (error) throw error;
+
+            showForgotMessage(
+                "If this email belongs to an account, a recovery link will be sent. Please check your inbox."
+            );
+
+            forgotSubmit.textContent = "Recovery Link Sent";
+
+        } else {
+
+            // STEP 2: VALIDATE NEW PASSWORD
+
+            const password = newPassword.value;
+            const confirmation = confirmNewPassword.value;
+
+            if (password.length < 8) {
+                throw new Error(
+                    "Your password must contain at least 8 characters."
+                );
+            }
+
+            if (password !== confirmation) {
+                throw new Error("Your passwords do not match.");
+            }
+
+            // STEP 3: UPDATE PASSWORD IN SUPABASE
+
+            const { error } = await supabase.auth.updateUser({
+                password: password
+            });
+
+            if (error) throw error;
+
+            showForgotMessage(
+                "Password successfully updated! You can now log in with your new password."
+            );
+
+            forgotSubmit.textContent = "Password Updated";
+
+            // STEP 4: CLEAR PASSWORD FIELDS
+
+            newPassword.value = "";
+            confirmNewPassword.value = "";
+
+            // STEP 5: SIGN OUT AFTER SUCCESS
+
+            setTimeout(async function () {
+
+                await supabase.auth.signOut();
+
+                closeForgotModal();
+
+                setEmailMode();
+
+            }, 2200);
+
+        }
+
+    } catch (error) {
+
+        console.error("Password recovery error:", error);
+
+        showForgotMessage(error.message, "error");
+
+    } finally {
+
+        forgotSubmit.disabled = false;
+
+    }
+
+});
+
+// =====================================
+// SNOW ANIMATION
+// =====================================
+
+const snowLayer = document.getElementById("snowLayer");
+
+for (let i = 0; i < 45; i++) {
+
+    const snow = document.createElement("span");
+
+    snow.className = "snowflake";
+
+    snow.style.left = Math.random() * 100 + "%";
+
+    snow.style.animationDuration =
+        (8 + Math.random() * 12) + "s";
+
+    snow.style.animationDelay =
+        (Math.random() * 12) + "s";
+
+    snow.style.opacity =
+        (0.2 + Math.random() * 0.65);
+
+    snow.style.width =
+        (2 + Math.random() * 4) + "px";
+
+    snow.style.height = snow.style.width;
+
+    snowLayer.appendChild(snow);
+
+}
+
+</script>
+
+</body>
+</html>

@@ -1,0 +1,282 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Smart Hiking Card | ESCORT</title>
+
+<link rel="stylesheet" href="smartcard.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<!-- BACKGROUND GLOW -->
+<div class="bg-glow glow1"></div>
+<div class="bg-glow glow2"></div>
+
+<!-- NAVBAR -->
+<nav class="navbar">
+
+    <div class="logo">
+        ESCORT
+    </div>
+
+    <a href="hiking.html" class="back-btn">
+        ← Back
+    </a>
+
+</nav>
+
+<!-- MAIN -->
+<section class="main-container">
+
+    <!-- SMART CARD -->
+    <div class="smart-card">
+
+        <!-- DECORATIVE ELEMENTS -->
+        <div class="card-decoration decor1"></div>
+        <div class="card-decoration decor2"></div>
+
+        <!-- CARD HEADER -->
+        <div class="card-top">
+
+            <div class="card-heading">
+
+                <p class="small-label">
+                    DIGITAL EXPEDITION CARD
+                </p>
+
+                <h2>
+                    Smart Hiking Card
+                </h2>
+
+                <p class="subtitle">
+                    Integrated Mountaineering Identity System
+                </p>
+
+            </div>
+
+        </div>
+
+        <!-- GOLD IDENTITY CARD -->
+        <div class="card-image">
+
+            <div class="shine"></div>
+
+            <div class="gold-card-content">
+
+                <!-- GOLD CARD HEADER -->
+                <div class="gold-card-header">
+
+                    <div class="gold-brand">
+                        <h2>ESCORT</h2>
+                        <p>MOUNTAINEERING IDENTITY</p>
+                    </div>
+
+                    <div class="gold-emblem" aria-label="Mountain emblem">
+                        <span>▲</span>
+                        <span>▲</span>
+                        <span>▲</span>
+                    </div>
+
+                </div>
+
+                <!-- GOLD CARD BODY -->
+                <div class="gold-card-body">
+
+                    <label for="profileInput" class="gold-profile-box">
+
+                        <img
+                            id="profilePreview"
+                            src="https://cdn-icons-png.flaticon.com/512/847/847969.png"
+                            alt="Hiker profile photo"
+                        >
+
+                        <input
+                            type="file"
+                            id="profileInput"
+                            accept="image/*"
+                        >
+
+                        <span class="photo-hint">EDIT PHOTO</span>
+
+                    </label>
+
+                    <div class="gold-identity">
+
+                        <p class="gold-label">
+                            CARDHOLDER NAME
+                        </p>
+
+                        <h3 id="goldUsername">
+                            Hiker Name
+                        </h3>
+
+                        <div class="gold-divider"></div>
+
+                        <p class="gold-label">
+                            HIKING LEVEL
+                        </p>
+
+                        <h4 class="gold-level">
+                            Advanced Hiker
+                        </h4>
+
+                        <p class="gold-tagline">
+                            EXPLORE RESPONSIBLY. HIKE SAFELY.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <!-- GOLD CARD FOOTER -->
+                <div class="gold-card-footer">
+
+                    <div class="gold-member-status">
+                        <span class="gold-status-dot"></span>
+
+                        <div>
+                            <p class="gold-label">MEMBERSHIP STATUS</p>
+                            <strong>ACTIVE HIKER</strong>
+                        </div>
+                    </div>
+
+                    <div class="gold-card-mark">
+                        E
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- USER INFORMATION -->
+        <div class="user-info">
+
+            <div class="info-box">
+
+                <p>Cardholder Name</p>
+
+                <h3 id="username">
+                    Hiker Name
+                </h3>
+
+            </div>
+
+            <div class="info-box">
+
+                <p>Hiking Level</p>
+
+                <h3 id="hikingLevel">
+                    Advanced Hiker
+                </h3>
+
+            </div>
+
+            <div class="info-box">
+
+                <p>Account Balance</p>
+
+                <h3>
+                    Rp 100,000,000
+                </h3>
+
+            </div>
+
+        </div>
+
+        <!-- SLEEPING BAG STATUS -->
+        <div class="sleepingbag-box">
+
+            <div class="sleeping-left">
+
+                <div class="green-dot"></div>
+
+                <div>
+
+                    <p class="sleeping-label">
+                        Sleeping Bag Status
+                    </p>
+
+                    <h3>
+                        Currently in Use
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <span class="sleeping-icon">
+                🛌
+            </span>
+
+        </div>
+
+    </div>
+
+</section>
+
+<script>
+
+/* LOAD USERNAME */
+const savedUser = localStorage.getItem("username");
+
+const usernameElement = document.getElementById("username");
+const goldUsernameElement = document.getElementById("goldUsername");
+
+if (savedUser) {
+    usernameElement.innerText = savedUser;
+    goldUsernameElement.innerText = savedUser;
+}
+
+/* LOAD PROFILE PHOTO */
+const profileInput = document.getElementById("profileInput");
+const profilePreview = document.getElementById("profilePreview");
+
+const savedPhoto = localStorage.getItem("profilePhoto");
+
+if (savedPhoto) {
+    profilePreview.src = savedPhoto;
+}
+
+/* UPDATE PROFILE PHOTO */
+profileInput.addEventListener("change", function () {
+
+    const file = this.files[0];
+
+    if (file && file.type.startsWith("image/")) {
+
+        const reader = new FileReader();
+
+        reader.onload = function (event) {
+
+            profilePreview.src = event.target.result;
+
+            try {
+                localStorage.setItem(
+                    "profilePhoto",
+                    event.target.result
+                );
+            } catch (error) {
+                alert("The image is too large to save. Please choose a smaller image.");
+            }
+
+        };
+
+        reader.readAsDataURL(file);
+    }
+
+});
+
+</script>
+
+</body>
+</html>

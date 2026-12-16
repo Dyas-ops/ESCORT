@@ -1,0 +1,886 @@
+
+/* =========================
+   GLOBAL RESET
+========================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+body {
+    min-height: 100vh;
+
+    background:
+        linear-gradient(
+            rgba(5, 10, 20, 0.82),
+            rgba(5, 10, 20, 0.94)
+        ),
+        url("indonesia.jpg");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    background-attachment: fixed;
+
+    overflow-x: hidden;
+    overflow-y: auto;
+
+    color: white;
+    position: relative;
+}
+
+
+/* =========================
+   BACKGROUND GLOW EFFECT
+========================= */
+
+.bg-glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    z-index: 0;
+    pointer-events: none;
+}
+
+.glow1 {
+    width: 480px;
+    height: 480px;
+    background: rgba(255, 215, 0, 0.22);
+    top: -100px;
+    left: -100px;
+}
+
+.glow2 {
+    width: 520px;
+    height: 520px;
+    background: rgba(255, 240, 180, 0.20);
+    bottom: -120px;
+    right: -120px;
+}
+
+
+/* =========================
+   NAVBAR
+========================= */
+
+.navbar {
+    width: 100%;
+    padding: 30px 60px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 10;
+}
+
+.logo {
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.back-btn {
+    text-decoration: none;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 16px;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    backdrop-filter: blur(10px);
+    font-size: 15px;
+    transition: 0.3s ease;
+}
+
+.back-btn:hover {
+    background: rgba(255, 255, 255, 0.18);
+}
+
+
+/* =========================
+   MAIN CONTAINER
+========================= */
+
+.main-container {
+    width: 100%;
+    min-height: calc(100vh - 100px);
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px 20px 60px;
+
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =========================
+   SMART CARD CONTAINER
+========================= */
+
+.smart-card {
+    width: 100%;
+    max-width: 720px;
+
+    padding: 42px;
+
+    border-radius: 42px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(255, 215, 90, 0.25),
+            rgba(212, 175, 55, 0.12),
+            rgba(255, 255, 255, 0.08)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.22);
+
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 25px 70px rgba(212, 175, 55, 0.22),
+        0 15px 45px rgba(0, 0, 0, 0.35);
+
+    position: relative;
+    overflow: hidden;
+}
+
+
+/* =========================
+   DECORATIVE BLUR EFFECTS
+========================= */
+
+.card-decoration {
+    position: absolute;
+    border-radius: 50%;
+    filter: blur(70px);
+    pointer-events: none;
+}
+
+.decor1 {
+    width: 240px;
+    height: 240px;
+    background: rgba(255, 215, 0, 0.22);
+    top: -70px;
+    right: -70px;
+}
+
+.decor2 {
+    width: 200px;
+    height: 200px;
+    background: rgba(255, 240, 180, 0.18);
+    bottom: -50px;
+    left: -50px;
+}
+
+
+/* =========================
+   CARD HEADER
+========================= */
+
+.card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 32px;
+
+    position: relative;
+    z-index: 2;
+}
+
+.card-heading {
+    min-width: 0;
+}
+
+.small-label {
+    color: #fff0b3;
+    letter-spacing: 2px;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 8px;
+}
+
+.card-top h2 {
+    font-size: 42px;
+    font-weight: 700;
+    margin-bottom: 6px;
+    line-height: 1.2;
+}
+
+.subtitle {
+    color: rgba(255, 255, 255, 0.82);
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+
+/* =========================
+   GOLD IDENTITY CARD
+========================= */
+
+.card-image {
+    width: 100%;
+    min-height: 300px;
+    height: 300px;
+
+    border-radius: 36px;
+    margin-bottom: 32px;
+
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+
+    background:
+        linear-gradient(
+            135deg,
+            #f5e6a8 0%,
+            #d4af37 30%,
+            #fff4c9 55%,
+            #b8860b 100%
+        );
+
+    box-shadow:
+        inset 0 0 50px rgba(255, 255, 255, 0.3),
+        0 20px 50px rgba(212, 175, 55, 0.28);
+
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+
+/* GOLD CARD SHINE */
+
+.shine {
+    position: absolute;
+    z-index: 0;
+
+    width: 180px;
+    height: 500px;
+
+    background:
+        linear-gradient(
+            to right,
+            rgba(255, 255, 255, 0),
+            rgba(255, 255, 255, 0.35),
+            rgba(255, 255, 255, 0)
+        );
+
+    transform: rotate(25deg);
+    top: -100px;
+    left: -70px;
+
+    filter: blur(10px);
+    opacity: 0.8;
+    pointer-events: none;
+}
+
+
+/* GOLD CARD CONTENT */
+
+.gold-card-content {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    padding: 20px 24px;
+
+    color: #153d40;
+}
+
+
+/* GOLD CARD HEADER */
+
+.gold-card-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.gold-brand h2 {
+    font-size: 27px;
+    font-weight: 700;
+    letter-spacing: 3px;
+    line-height: 1.2;
+}
+
+.gold-brand p {
+    margin-top: 4px;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1.4px;
+}
+
+.gold-emblem {
+    width: 48px;
+    height: 48px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    gap: 0;
+
+    border: 2px solid rgba(21, 61, 64, 0.7);
+    border-radius: 50%;
+
+    background: rgba(255, 255, 255, 0.18);
+}
+
+.gold-emblem span {
+    font-size: 14px;
+    margin: 0 -2px;
+}
+
+
+/* GOLD CARD BODY */
+
+.gold-card-body {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    min-height: 0;
+    margin: 10px 0;
+}
+
+
+/* PROFILE PHOTO */
+
+.gold-profile-box {
+    position: relative;
+    display: block;
+
+    width: 108px;
+    height: 132px;
+
+    flex-shrink: 0;
+    overflow: hidden;
+
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    border-radius: 12px;
+
+    background: rgba(255, 255, 255, 0.35);
+
+    cursor: pointer;
+
+    box-shadow:
+        0 5px 15px rgba(0, 0, 0, 0.12);
+}
+
+.gold-profile-box img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.gold-profile-box input {
+    display: none;
+}
+
+.photo-hint {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+
+    padding: 5px 2px;
+
+    background: rgba(21, 61, 64, 0.85);
+    color: white;
+
+    text-align: center;
+    font-size: 8px;
+    font-weight: 600;
+    letter-spacing: 1px;
+}
+
+
+/* GOLD CARD IDENTITY */
+
+.gold-identity {
+    flex: 1;
+    min-width: 0;
+}
+
+.gold-label {
+    margin: 0 0 4px;
+
+    font-size: 9px;
+    font-weight: 600;
+    letter-spacing: 1.3px;
+
+    color: rgba(21, 61, 64, 0.85);
+}
+
+.gold-identity h3 {
+    margin: 0;
+
+    font-size: clamp(16px, 2.5vw, 24px);
+    font-weight: 700;
+    line-height: 1.3;
+
+    overflow-wrap: anywhere;
+    word-break: normal;
+}
+
+.gold-divider {
+    width: 100%;
+    max-width: 240px;
+    height: 1px;
+
+    margin: 9px 0;
+
+    background: rgba(21, 61, 64, 0.35);
+}
+
+.gold-identity .gold-level {
+    margin: 0;
+
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.gold-tagline {
+    margin-top: 12px;
+
+    font-size: 7px;
+    font-weight: 600;
+    letter-spacing: 0.7px;
+    line-height: 1.5;
+
+    color: rgba(21, 61, 64, 0.85);
+}
+
+
+/* GOLD CARD FOOTER */
+
+.gold-card-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+
+    padding-top: 10px;
+
+    border-top: 1px solid rgba(21, 61, 64, 0.3);
+}
+
+.gold-member-status {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.gold-status-dot {
+    width: 9px;
+    height: 9px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #188747;
+
+    box-shadow: 0 0 8px rgba(24, 135, 71, 0.45);
+}
+
+.gold-member-status .gold-label {
+    margin-bottom: 2px;
+    font-size: 8px;
+}
+
+.gold-member-status strong {
+    font-size: 10px;
+    letter-spacing: 1px;
+}
+
+.gold-card-mark {
+    width: 30px;
+    height: 30px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border: 2px solid rgba(21, 61, 64, 0.65);
+    border-radius: 50%;
+
+    font-size: 17px;
+    font-weight: 700;
+}
+
+
+/* =========================
+   USER INFORMATION GRID
+========================= */
+
+.user-info {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.info-box {
+    min-width: 0;
+
+    padding: 22px 18px;
+    border-radius: 26px;
+
+    background: rgba(255, 255, 255, 0.10);
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    backdrop-filter: blur(14px);
+}
+
+.info-box p {
+    color: rgba(255, 255, 255, 0.75);
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.info-box h3 {
+    font-size: 20px;
+    font-weight: 600;
+    line-height: 1.4;
+    overflow-wrap: anywhere;
+}
+
+
+/* =========================
+   SLEEPING BAG STATUS
+========================= */
+
+.sleepingbag-box {
+    width: 100%;
+    padding: 28px;
+    border-radius: 30px;
+
+    background:
+        linear-gradient(
+            135deg,
+            rgba(40, 255, 140, 0.18),
+            rgba(255, 255, 255, 0.08)
+        );
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    position: relative;
+    z-index: 1;
+}
+
+.sleeping-left {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.green-dot {
+    width: 16px;
+    height: 16px;
+
+    flex-shrink: 0;
+
+    border-radius: 50%;
+    background: #22c55e;
+
+    box-shadow: 0 0 16px #22c55e;
+}
+
+.sleeping-label {
+    color: rgba(255, 255, 255, 0.78);
+    margin-bottom: 4px;
+    font-size: 14px;
+}
+
+.sleeping-left h3 {
+    font-size: 24px;
+    font-weight: 600;
+    line-height: 1.4;
+}
+
+.sleeping-icon {
+    font-size: 40px;
+}
+
+
+/* =========================
+   TABLET AND MOBILE
+========================= */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        padding: 20px;
+    }
+
+    .logo {
+        font-size: 26px;
+    }
+
+    .main-container {
+        padding: 15px 14px 40px;
+        align-items: flex-start;
+    }
+
+    .smart-card {
+        padding: 28px;
+        border-radius: 32px;
+    }
+
+    .card-top h2 {
+        font-size: 32px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+    }
+
+    .card-image {
+        height: 260px;
+        min-height: 260px;
+        border-radius: 26px;
+    }
+
+    .gold-card-content {
+        padding: 17px;
+    }
+
+    .gold-card-body {
+        gap: 14px;
+    }
+
+    .gold-profile-box {
+        width: 90px;
+        height: 112px;
+    }
+
+    .gold-brand h2 {
+        font-size: 23px;
+    }
+
+    .gold-identity h3 {
+        font-size: 19px;
+    }
+
+    .gold-identity .gold-level {
+        font-size: 14px;
+    }
+
+    .user-info {
+        grid-template-columns: 1fr;
+    }
+
+    .info-box {
+        padding: 20px;
+    }
+
+    .sleepingbag-box {
+        padding: 24px;
+    }
+
+    .sleeping-left h3 {
+        font-size: 20px;
+    }
+
+}
+
+
+/* =========================
+   SMALL MOBILE SCREENS
+========================= */
+
+@media (max-width: 480px) {
+
+    .navbar {
+        padding: 18px 16px;
+    }
+
+    .back-btn {
+        padding: 10px 16px;
+        font-size: 13px;
+    }
+
+    .smart-card {
+        padding: 20px;
+        border-radius: 26px;
+    }
+
+    .card-top {
+        margin-bottom: 24px;
+    }
+
+    .small-label {
+        font-size: 10px;
+        letter-spacing: 1.4px;
+    }
+
+    .card-top h2 {
+        font-size: 27px;
+    }
+
+    .subtitle {
+        font-size: 12px;
+    }
+
+    .card-image {
+        height: 225px;
+        min-height: 225px;
+        margin-bottom: 24px;
+        border-radius: 22px;
+    }
+
+    .gold-card-content {
+        padding: 13px;
+    }
+
+    .gold-card-header {
+        gap: 8px;
+    }
+
+    .gold-brand h2 {
+        font-size: 20px;
+        letter-spacing: 2px;
+    }
+
+    .gold-brand p {
+        font-size: 6px;
+        letter-spacing: 0.8px;
+    }
+
+    .gold-emblem {
+        width: 36px;
+        height: 36px;
+    }
+
+    .gold-emblem span {
+        font-size: 10px;
+    }
+
+    .gold-card-body {
+        gap: 10px;
+        margin: 6px 0;
+    }
+
+    .gold-profile-box {
+        width: 72px;
+        height: 94px;
+        border-radius: 8px;
+    }
+
+    .photo-hint {
+        font-size: 6px;
+        padding: 4px 1px;
+    }
+
+    .gold-label {
+        font-size: 7px;
+        letter-spacing: 0.8px;
+    }
+
+    .gold-identity h3 {
+        font-size: 15px;
+    }
+
+    .gold-divider {
+        margin: 6px 0;
+    }
+
+    .gold-identity .gold-level {
+        font-size: 12px;
+    }
+
+    .gold-tagline {
+        margin-top: 7px;
+        font-size: 5px;
+        letter-spacing: 0.3px;
+    }
+
+    .gold-card-footer {
+        padding-top: 7px;
+    }
+
+    .gold-member-status {
+        gap: 6px;
+    }
+
+    .gold-member-status .gold-label {
+        font-size: 6px;
+    }
+
+    .gold-member-status strong {
+        font-size: 8px;
+    }
+
+    .gold-status-dot {
+        width: 7px;
+        height: 7px;
+    }
+
+    .gold-card-mark {
+        width: 24px;
+        height: 24px;
+        font-size: 14px;
+    }
+
+    .user-info {
+        gap: 12px;
+        margin-bottom: 20px;
+    }
+
+    .info-box {
+        padding: 17px;
+        border-radius: 20px;
+    }
+
+    .info-box p {
+        font-size: 12px;
+    }
+
+    .info-box h3 {
+        font-size: 18px;
+    }
+
+    .sleepingbag-box {
+        padding: 18px;
+        border-radius: 22px;
+    }
+
+    .sleeping-left {
+        gap: 12px;
+    }
+
+    .sleeping-label {
+        font-size: 12px;
+    }
+
+    .sleeping-left h3 {
+        font-size: 17px;
+    }
+
+    .sleeping-icon {
+        font-size: 32px;
+    }
+
+}
