@@ -749,8 +749,7 @@
            BMKG WEATHER INTEGRATION
         ===================================== */
 
-        const BMKG_URL =
-            "https://api.bmkg.go.id/publik/prakiraan-cuaca?adm4=52.03.13.2014";
+        const BMKG_URL = "https://escort-bmkg-proxy.perdanaadhyasta.workers.dev/";
 
         const weatherElements = {
             icon: document.getElementById("weather-icon"),
@@ -877,8 +876,8 @@
 
             weatherElements.forecast.innerHTML = upcoming.map((row) => {
                 const description =
-                    row.weather_desc ||
                     row.weather_desc_en ||
+                    row.weather_desc ||
                     "Weather data";
 
                 const temperature =
@@ -903,8 +902,8 @@
 
         function updateWeatherDisplay(row, payload) {
             const description =
-                row.weather_desc ||
                 row.weather_desc_en ||
+                row.weather_desc ||
                 "Forecast available";
 
             const temperature =
