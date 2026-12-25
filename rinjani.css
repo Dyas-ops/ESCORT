@@ -1,4 +1,3 @@
-
 /* =========================================
    ESCORT — MOUNT RINJANI
    Emerald Highlands Theme
@@ -2031,3 +2030,220 @@ body {
         transform: none;
     }
 }
+
+/* =========================================
+   INTERACTIVE 3D TERRAIN — RINJANI
+   Added without replacing existing styles.
+========================================= */
+
+.terrain-section {
+    margin-top: 85px;
+}
+
+.terrain-glass-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    border-radius: 27px;
+    border: 1px solid rgba(104, 237, 189, 0.2);
+    background: linear-gradient(145deg, rgba(13, 55, 55, 0.76), rgba(5, 24, 34, 0.88));
+    backdrop-filter: blur(24px);
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.22), inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+.terrain-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+    padding: 5px 5px 19px;
+}
+
+.terrain-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: var(--emerald-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.terrain-format,
+.terrain-footer {
+    color: rgba(226, 246, 239, 0.44);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+.terrain-viewport {
+    position: relative;
+    width: 100%;
+    height: clamp(340px, 48vw, 590px);
+    overflow: hidden;
+    border-radius: 20px;
+    background: radial-gradient(ellipse at 50% 45%, rgba(25, 112, 101, 0.31), rgba(4, 19, 30, 0.96) 75%);
+    border: 1px solid rgba(125, 231, 211, 0.13);
+}
+
+.terrain-viewport canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+.terrain-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+    background: rgba(4, 19, 28, 0.72);
+    backdrop-filter: blur(9px);
+    color: white;
+    text-align: center;
+}
+
+.terrain-loading[hidden] {
+    display: none;
+}
+
+.terrain-loading strong {
+    font-size: 14px;
+}
+
+.terrain-loading span {
+    max-width: 85%;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.terrain-loader {
+    width: 37px;
+    height: 37px;
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: var(--emerald-light);
+    border-radius: 50%;
+    animation: terrainSpin 0.9s linear infinite;
+}
+
+@keyframes terrainSpin {
+    to { transform: rotate(360deg); }
+}
+
+.terrain-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    padding: 20px 5px 14px;
+}
+
+.terrain-instructions strong,
+.terrain-instructions span {
+    display: block;
+}
+
+.terrain-instructions strong {
+    font-size: 11px;
+}
+
+.terrain-instructions span {
+    margin-top: 5px;
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.terrain-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.terrain-buttons button {
+    min-width: 39px;
+    min-height: 38px;
+    padding: 0 12px;
+    border: 1px solid rgba(104, 237, 189, 0.23);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--emerald-light);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.terrain-buttons button:hover:not(:disabled) {
+    background: rgba(32, 201, 151, 0.18);
+    border-color: var(--emerald-light);
+    transform: translateY(-2px);
+}
+
+.terrain-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.terrain-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 15px 5px 2px;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+@media (max-width: 700px) {
+    .terrain-section {
+        margin-top: 55px;
+    }
+
+    .terrain-glass-panel {
+        padding: 13px;
+        border-radius: 21px;
+    }
+
+    .terrain-viewport {
+        height: 360px;
+    }
+
+    .terrain-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .terrain-controls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .terrain-buttons {
+        width: 100%;
+    }
+
+    .terrain-buttons button {
+        flex: 1;
+    }
+
+    .terrain-footer {
+        flex-direction: column;
+        font-size: 7px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .terrain-loader {
+        animation-duration: 2s;
+    }
+}
+
