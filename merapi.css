@@ -1,789 +1,234 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
+/* =========================================
+   ESCORT — MOUNT MERAPI
+   Volcanic Orange Theme
+   Layout inherited from rinjani.css
+========================================= */
+
+@import url("./rinjani.css");
+
+:root {
+    --emerald: #f97316;
+    --emerald-light: #ffad55;
+    --teal: #c65a2e;
+    --cyan: #ffd08a;
+    --gold: #ffc45c;
+    --orange: #ff7a24;
+    --red: #ff6b4a;
+    --white: #fff7f0;
+    --muted: rgba(255, 238, 224, 0.70);
+    --glass: rgba(35, 19, 15, 0.72);
+    --glass-border: rgba(255, 190, 130, 0.16);
 }
 
-body{
-    min-height:100vh;
-
+body {
     background:
-    linear-gradient(
-        rgba(18,10,8,0.74),
-        rgba(18,10,8,0.90)
-    ),
-    url("merapi.jpg");
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    background-attachment:fixed;
-
-    overflow-x:hidden;
-
-    color:white;
-    position:relative;
+        linear-gradient(115deg, rgba(20, 10, 8, 0.91), rgba(31, 15, 10, 0.82), rgba(16, 11, 10, 0.94)),
+        url("merapi.jpg") center / cover fixed no-repeat;
 }
 
+.blur1 { background: rgba(255, 94, 35, 0.19); }
+.blur2 { background: rgba(255, 176, 74, 0.15); }
 
-/* =========================
-   BLUR
-========================= */
-
-.bg-blur{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(120px);
-    z-index:0;
+.ambient-particle {
+    background: #ffb36b;
+    box-shadow: 0 0 12px rgba(255, 133, 61, 0.85);
 }
 
-.blur1{
-    width:340px;
-    height:340px;
-
-    background:rgba(255,120,70,0.14);
-
-    top:-120px;
-    left:-120px;
+.navbar {
+    border-bottom-color: rgba(255, 183, 120, 0.10);
+    background: rgba(25, 13, 10, 0.48);
 }
 
-.blur2{
-    width:360px;
-    height:360px;
-
-    background:rgba(255,170,80,0.10);
-
-    bottom:-120px;
-    right:-120px;
+.logo:hover {
+    filter: drop-shadow(0 0 12px rgba(255, 132, 65, 0.48));
 }
 
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar{
-    width:100%;
-    padding:30px 70px;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    position:relative;
-    z-index:10;
+.status-dot {
+    background: #ff9a52;
+    box-shadow: 0 0 12px rgba(255, 154, 82, 0.85);
 }
 
-.logo{
-    font-size:30px;
-    font-weight:700;
-    letter-spacing:2px;
+.back-btn:hover {
+    background: rgba(249, 115, 22, 0.16);
+    border-color: rgba(255, 173, 85, 0.42);
 }
 
-.nav-right{
-    display:flex;
-    align-items:center;
-    gap:18px;
+.hero-section {
+    background: url("merapi.jpg") center 45% / cover no-repeat;
+    border-color: rgba(255, 180, 120, 0.16);
 }
 
-.user-name{
-    color:rgba(255,255,255,0.72);
+.hero-background {
+    background: linear-gradient(
+        90deg,
+        rgba(25, 12, 9, 0.95) 0%,
+        rgba(35, 16, 10, 0.80) 43%,
+        rgba(40, 20, 12, 0.22) 100%
+    );
 }
 
-.back-btn{
-    text-decoration:none;
-    color:white;
-
-    padding:12px 22px;
-
-    border-radius:16px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    backdrop-filter:blur(14px);
-
-    transition:0.3s;
+.hero-overlay {
+    background: linear-gradient(
+        0deg,
+        rgba(20, 10, 8, 0.76),
+        transparent 48%
+    );
 }
 
-.back-btn:hover{
-    background:rgba(255,255,255,0.14);
-    transform:translateY(-2px);
+.primary-btn {
+    color: #2a1208;
+    background: linear-gradient(120deg, #ffd08a, #ff7a24);
+    box-shadow: 0 10px 30px rgba(255, 112, 36, 0.22);
 }
 
-
-/* =========================
-   MAIN
-========================= */
-
-.main-container{
-    width:100%;
-    min-height:85vh;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-
-    gap:50px;
-
-    padding:0 70px 70px;
-
-    position:relative;
-    z-index:2;
+.primary-btn:hover {
+    box-shadow: 0 15px 35px rgba(255, 112, 36, 0.35);
 }
 
+.tag-icon { color: #ffc45c; }
 
-/* =========================
-   LEFT
-========================= */
-
-.hero-section{
-    width:32%;
-    position:sticky;
-    top:30px;
+.hero-stat-divider {
+    background: rgba(255, 215, 180, 0.28);
 }
 
-.small-text{
-    color:#ffd6a5;
-
-    letter-spacing:3px;
-    font-size:13px;
-
-    margin-bottom:22px;
-}
-
-.hero-section h1{
-    font-size:88px;
-    line-height:1.02;
-
-    margin-bottom:34px;
-}
-
-
-/* =========================
-   BUTTONS
-========================= */
-
-.hero-buttons{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-}
-
-.primary-btn{
-    padding:16px 28px;
-
-    border:none;
-    border-radius:18px;
-
-    background:
-    linear-gradient(
+.weather-section {
+    background: linear-gradient(
         135deg,
-        #ea580c,
-        #f97316
+        rgba(68, 31, 18, 0.80),
+        rgba(30, 18, 15, 0.91)
     );
-
-    color:white;
-
-    font-weight:600;
-
-    box-shadow:
-    0 0 24px rgba(255,110,50,0.24);
+    border-color: rgba(255, 158, 87, 0.22);
 }
 
-.glass-btn{
-    padding:16px 26px;
-
-    border:none;
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    color:white;
-
-    backdrop-filter:blur(14px);
+.bmkg-symbol {
+    color: #ffc078;
+    background: rgba(255, 145, 67, 0.14);
 }
 
-
-/* =========================
-   RIGHT
-========================= */
-
-.info-section{
-    width:64%;
-
-    display:flex;
-    flex-direction:column;
-    gap:24px;
-}
-
-
-/* =========================
-   GRID
-========================= */
-
-.info-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-
-/* =========================
-   CARD BASE
-========================= */
-
-.info-card,
-.detail-box,
-.bottom-panel{
-    position:relative;
-    overflow:hidden;
-
-    border-radius:32px;
-
-    backdrop-filter:blur(20px);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    box-shadow:
-    0 10px 40px rgba(0,0,0,0.22);
-
-    transition:0.35s;
-}
-
-
-/* GLOW */
-
-.info-card::before,
-.detail-box::before,
-.bottom-panel::before{
-    content:"";
-
-    position:absolute;
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    top:-100px;
-    right:-100px;
-
-    opacity:0.45;
-}
-
-
-/* HOVER */
-
-.info-card:hover,
-.detail-box:hover,
-.bottom-panel:hover{
-    transform:translateY(-5px);
-}
-
-
-/* =========================
-   INFO CARD
-========================= */
-
-.info-card{
-    padding:28px;
-}
-
-.info-card span{
-    font-size:32px;
-    margin-bottom:18px;
-    display:block;
-
-    position:relative;
-    z-index:2;
-}
-
-.info-card h3{
-    font-size:26px;
-    margin-bottom:8px;
-
-    position:relative;
-    z-index:2;
-}
-
-.info-card p{
-    color:rgba(255,255,255,0.72);
-
-    position:relative;
-    z-index:2;
-}
-
-
-/* WEATHER */
-
-.info-card:nth-child(1){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(255,140,70,0.26),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* TEMP */
-
-.info-card:nth-child(2){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(255,100,60,0.24),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* ELEVATION */
-
-.info-card:nth-child(3){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(120,90,80,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* DIFFICULTY */
-
-.info-card:nth-child(4){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(180,90,40,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* REQUIRED */
-
-.info-card:nth-child(5){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(170,110,50,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* RISK */
-
-.danger-card{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(255,150,60,0.30),
-        rgba(255,255,255,0.04)
-    ) !important;
-}
-
-
-/* =========================
-   DETAIL
-========================= */
-
-.detail-box{
-    width:100%;
-    padding:32px;
-}
-
-.detail-box h2{
-    font-size:28px;
-    margin-bottom:24px;
-
-    position:relative;
-    z-index:2;
-}
-
-.detail-list{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-
-    position:relative;
-    z-index:2;
-}
-
-.detail-list div{
-    padding:18px 20px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.06);
-
-    border:1px solid rgba(255,255,255,0.08);
-
-    color:rgba(255,255,255,0.86);
-
-    line-height:1.55;
-
-    transition:0.3s;
-}
-
-.detail-list div:hover{
-    transform:translateY(-3px);
-
-    background:rgba(255,255,255,0.10);
-}
-
-
-/* =========================
-   BOX COLORS
-========================= */
-
-.logistics-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(170,90,50,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.rental-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(130,70,45,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.beginner-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(200,120,50,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.master-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(160,80,45,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.danger-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(220,90,40,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.firstaid-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(255,130,60,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   LOST ALONE
-========================= */
-
-.lost-alone-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(145,75,35,0.32),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,170,90,0.12);
-}
-
-.lost-alone-box::before{
-    background:
-    radial-gradient(
+.weather-live { color: #ffc078; }
+
+.weather-condition-icon {
+    color: #ffc45c;
+    background: radial-gradient(
         circle,
-        rgba(255,170,90,0.16),
-        transparent
+        rgba(255, 178, 74, 0.18),
+        rgba(255, 178, 74, 0.025)
     );
+    border-color: rgba(255, 190, 100, 0.20);
+    filter: drop-shadow(0 0 13px rgba(255, 170, 70, 0.25));
 }
 
+.forecast-label { color: #ffb36b; }
 
-/* =========================
-   LOST GROUP
-========================= */
+.source-dot {
+    background: #ff9a52;
+    box-shadow: 0 0 10px rgba(255, 154, 82, 0.7);
+}
 
-.lost-group-box{
-    background:
-    linear-gradient(
+.weather-disclaimer,
+.elevation-context,
+.terrain-glass-panel {
+    border-color: rgba(255, 170, 105, 0.16);
+}
+
+.terrain-glass-panel {
+    background: linear-gradient(
         145deg,
-        rgba(125,75,45,0.30),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,190,120,0.10);
-}
-
-.lost-group-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,190,120,0.15),
-        transparent
+        rgba(58, 28, 18, 0.78),
+        rgba(25, 17, 14, 0.90)
     );
 }
 
-
-/* =========================
-   ERUPTION
-========================= */
-
-.eruption-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(150,45,25,0.36),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,100,60,0.15);
-}
-
-.eruption-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,80,40,0.20),
-        transparent
+.terrain-viewport {
+    background: radial-gradient(
+        ellipse at center,
+        rgba(105, 54, 28, 0.35),
+        rgba(15, 12, 11, 0.72)
     );
 }
 
+.terrain-loader { border-top-color: #ff9a52; }
+.terrain-status { color: #ffc078; }
 
-/* =========================
-   ASH & GAS
-========================= */
+.terrain-buttons button:hover:not(:disabled) {
+    background: rgba(249, 115, 22, 0.20);
+    border-color: rgba(255, 173, 85, 0.48);
+}
 
-.ash-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(105,80,70,0.34),
-        rgba(255,255,255,0.04)
+.info-card { --card-accent: #ff9a52; }
+.weather-summary-card { --card-accent: #ffc45c; }
+.temperature-summary-card { --card-accent: #ff8752; }
+.elevation-summary-card { --card-accent: #d5a17c; }
+.difficulty-summary-card { --card-accent: #ffad55; }
+.equipment-summary-card { --card-accent: #f6c27a; }
+.risk-summary-card { --card-accent: #ff6b4a; }
+
+.logistics-box { --detail-accent: #ffad55; }
+.rental-box { --detail-accent: #d87945; }
+.beginner-box { --detail-accent: #ffc078; }
+.master-box { --detail-accent: #ff8752; }
+.danger-box { --detail-accent: #ff6b4a; }
+.firstaid-box { --detail-accent: #ff9a52; }
+.lost-alone-box { --detail-accent: #d58b55; }
+.lost-group-box { --detail-accent: #c77a4b; }
+.eruption-box { --detail-accent: #f05b36; }
+.ash-box { --detail-accent: #c2a08e; }
+.lahar-box { --detail-accent: #b77a50; }
+.poisoning-box { --detail-accent: #c87570; }
+
+.detail-box {
+    border-color: rgba(255, 180, 120, 0.15);
+}
+
+.detail-list > div {
+    background: rgba(255, 231, 211, 0.055);
+    border-color: rgba(255, 201, 160, 0.09);
+}
+
+.detail-list > div:hover {
+    background: rgba(255, 174, 105, 0.11);
+}
+
+.section-eyebrow { color: #ffad55; }
+
+.section-heading h2 span,
+.weather-heading h2 span {
+    color: #ffad55;
+}
+
+.elevation-context-icon { color: #ffad55; }
+
+.safety-source-note {
+    margin-top: 18px;
+    color: rgba(255, 235, 220, 0.62);
+    font-size: 10px;
+    line-height: 1.8;
+}
+
+.bottom-panel {
+    background: linear-gradient(
+        125deg,
+        rgba(115, 48, 21, 0.78),
+        rgba(45, 23, 16, 0.92)
     );
-
-    border:1px solid rgba(210,190,180,0.12);
+    border-color: rgba(255, 159, 82, 0.25);
 }
 
-.ash-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(220,200,190,0.15),
-        transparent
-    );
+.requirement-dot { color: #ffad55; }
+
+.card-btn {
+    background: linear-gradient(135deg, #fff1dd, #ffb36b);
+    color: #32180c;
 }
 
-
-/* =========================
-   LAHAR
-========================= */
-
-.lahar-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(105,65,40,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(190,130,80,0.13);
+.card-btn:hover {
+    box-shadow: 0 8px 25px rgba(255, 140, 50, 0.25);
 }
 
-.lahar-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(190,130,80,0.16),
-        transparent
-    );
-}
+.footer-mountain { color: rgba(255, 220, 195, 0.52); }
 
+.page-footer a:hover { color: #ffad55; }
 
-/* =========================
-   POISONING
-========================= */
-
-.poisoning-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(105,55,65,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(220,120,120,0.12);
-}
-
-.poisoning-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(220,120,120,0.15),
-        transparent
-    );
-}
-
-
-/* =========================
-   BOTTOM
-========================= */
-
-.bottom-panel{
-    width:100%;
-
-    padding:36px;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(255,140,50,0.32),
-        rgba(255,255,255,0.04)
-    );
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    gap:30px;
-}
-
-.panel-left h3{
-    font-size:30px;
-    margin-bottom:12px;
-}
-
-.panel-left p{
-    color:rgba(255,255,255,0.72);
-    line-height:1.8;
-}
-
-
-/* =========================
-   BUTTON
-========================= */
-
-.card-btn{
-    padding:18px 30px;
-
-    border:none;
-    border-radius:20px;
-
-    background:
-    linear-gradient(
-        135deg,
-        #fff7ed,
-        #fdba74
-    );
-
-    color:#111827;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    transition:0.3s;
-}
-
-.card-btn:hover{
-    transform:translateY(-3px);
-
-    box-shadow:
-    0 8px 25px rgba(255,140,50,0.20);
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:1100px){
-
-    .main-container{
-        flex-direction:column;
-        padding:40px 25px;
-    }
-
-    .hero-section,
-    .info-section{
-        width:100%;
-    }
-
-    .hero-section{
-        position:relative;
-    }
-
-    .hero-section h1{
-        font-size:62px;
-    }
-
-    .info-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .detail-list{
-        grid-template-columns:1fr;
-    }
-
-    .bottom-panel{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-}
-
-
-@media(max-width:700px){
-
-    .navbar{
-        padding:25px;
-    }
-
-    .hero-section h1{
-        font-size:46px;
-    }
-
-    .info-grid{
-        grid-template-columns:1fr;
-    }
-
-    .info-card,
-    .detail-box{
-        padding:24px;
-    }
-
-    .detail-box h2{
-        font-size:22px;
-    }
-
-    .panel-left h3{
-        font-size:24px;
-    }
-
-    .card-btn{
-        width:100%;
-    }
+@media (max-width: 900px) {
+    body { background-attachment: scroll; }
 }
