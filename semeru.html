@@ -1,341 +1,99 @@
 
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-    <title>Mount Semeru | ESCORT</title>
-
-    <link rel="stylesheet" href="semeru.css">
-
-    <link
-        href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
-        rel="stylesheet">
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mount Semeru | ESCORT</title>
+<link rel="stylesheet" href="semeru.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
 </head>
-
 <body>
-
-    <!-- BACKGROUND BLUR -->
-    <div class="bg-blur blur1"></div>
-    <div class="bg-blur blur2"></div>
-
-    <!-- NAVBAR -->
-    <nav class="navbar">
-
-        <div class="logo">
-            ESCORT
-        </div>
-
-        <div class="nav-right">
-
-            <span class="user-name">
-                Mount Semeru
-            </span>
-
-            <a href="dashboard.html" class="back-btn">
-                ← Back to Dashboard
-            </a>
-
-        </div>
-
-    </nav>
-
-    <!-- MAIN -->
-    <section class="main-container">
-
-        <!-- LEFT SECTION -->
-        <div class="hero-section">
-
-            <p class="small-text">
-                EAST JAVA, INDONESIA • 3,676 M ABOVE SEA LEVEL
-            </p>
-
-            <h1>
-                Mount <br>
-                Semeru
-            </h1>
-
-            <div class="hero-buttons">
-
-                <button class="primary-btn">
-                    Extreme Mountain
-                </button>
-
-                <button class="glass-btn">
-                    High Risk
-                </button>
-
-            </div>
-
-        </div>
-
-        <!-- RIGHT SECTION -->
-        <div class="info-section">
-
-            <!-- MOUNTAIN INFORMATION -->
-            <div class="info-grid">
-
-                <div class="info-card">
-                    <span>🌤</span>
-                    <h3>Cold & Windy</h3>
-                    <p>Weather</p>
-                </div>
-
-                <div class="info-card">
-                    <span>🌡</span>
-                    <h3>0–8°C</h3>
-                    <p>Temperature</p>
-                </div>
-
-                <div class="info-card">
-                    <span>⛰</span>
-                    <h3>3,676 m</h3>
-                    <p>Elevation</p>
-                </div>
-
-                <div class="info-card">
-                    <span>🧗</span>
-                    <h3>Hard</h3>
-                    <p>Difficulty</p>
-                </div>
-
-                <div class="info-card">
-                    <span>🎒</span>
-                    <h3>Required</h3>
-                    <p>Sleeping Bag</p>
-                </div>
-
-                <div class="info-card danger-card">
-                    <span>⚠</span>
-                    <h3>High</h3>
-                    <p>Hypothermia Risk</p>
-                </div>
-
-            </div>
-
-            <!-- REQUIRED LOGISTICS -->
-            <div class="detail-box">
-
-                <h2>🎒 Required Logistics</h2>
-
-                <div class="detail-list">
-                    <div>🧥 Insulated Jacket</div>
-                    <div>🥾 Hiking Boots</div>
-                    <div>🧤 Gloves</div>
-                    <div>🧢 Head Covering</div>
-                    <div>🍫 High-Calorie Food</div>
-                    <div>🔥 Sodium Acetate Sleeping Bag</div>
-                </div>
-
-            </div>
-
-            <!-- BASECAMP RENTAL -->
-            <div class="detail-box">
-
-                <h2>🏕 Basecamp Rentals</h2>
-
-                <div class="detail-list">
-                    <div>💰 Sleeping Bag</div>
-                    <div>🧥 Jacket</div>
-                    <div>🔦 Headlamp</div>
-                    <div>⛺ Tent</div>
-                </div>
-
-            </div>
-
-            <!-- BEGINNER RECOMMENDATIONS -->
-            <div class="detail-box warning-detail">
-
-                <h2>👶 Beginner Recommendations</h2>
-
-                <div class="detail-list">
-                    <div>🛌 Bring a Sleeping Bag</div>
-                    <div>🧥 Wear Multiple Warm Layers</div>
-                    <div>🩹 Complete First Aid Kit</div>
-                    <div>🥤 Extra Water Supply</div>
-                    <div>🍫 Emergency Food Supplies</div>
-                    <div>🔦 Headlamp / Flashlight</div>
-                </div>
-
-            </div>
-
-            <!-- ADVANCED RECOMMENDATIONS -->
-            <div class="detail-box">
-
-                <h2>🧗 Advanced Recommendations</h2>
-
-                <div class="detail-list">
-                    <div>🛌 Recommended Sleeping Bag</div>
-                    <div>🎒 Complete Hiking Equipment</div>
-                    <div>⚠ Prepare for Extreme Terrain</div>
-                    <div>🥾 Prepare for Long-Distance Hiking</div>
-                </div>
-
-            </div>
-
-            <!-- SAFETY NOTICE -->
-            <div class="detail-box danger-detail">
-
-                <h2>⚠ Safety Warnings</h2>
-
-                <div class="detail-list">
-                    <div>❄ Extreme Temperatures at High Elevations</div>
-                    <div>🌋 Volcanic Eruption Risk</div>
-                    <div>🥾 Long Hiking Distances</div>
-                    <div>💤 High Risk of Exhaustion</div>
-                </div>
-
-            </div>
-
-            <!-- HYPOTHERMIA FIRST AID -->
-            <div class="detail-box">
-
-                <h2>🚑 Hypothermia First Aid</h2>
-
-                <div class="detail-list">
-                    <div>❄ Recognize Shivering and Confusion</div>
-                    <div>🛑 Move to a Warmer, Sheltered Place</div>
-                    <div>🧥 Add Warm Layers of Clothing</div>
-                    <div>🛌 Use a Sleeping Bag</div>
-                    <div>🔥 Warm the Body Gradually</div>
-                    <div>🚨 Contact the Search and Rescue (SAR) Team</div>
-                </div>
-
-            </div>
-
-            <!-- LOST WHILE HIKING ALONE -->
-            <div class="detail-box lost-alone-box">
-
-                <h2>🧭 Lost While Hiking Alone</h2>
-
-                <div class="detail-list">
-                    <div>🛑 Stop and Stay Calm Before Moving Further</div>
-                    <div>📍 Mark the Last Known Trail Position</div>
-                    <div>🔙 Retrace Your Steps Only if the Previous Trail Is Clearly Recognizable</div>
-                    <div>📱 Try Calling or Using Emergency Communication Channels</div>
-                    <div>👂 Listen for Other Hikers, Guides, or Official Signals</div>
-                    <div>🏕 Stay in a Safe, Visible Location if You Cannot Identify the Route</div>
-                    <div>💧 Conserve Water, Food, Body Heat, and Battery Power</div>
-                    <div>🌊 Never Follow Rivers or Valleys Recklessly</div>
-                </div>
-
-            </div>
-
-            <!-- LOST WHILE HIKING IN A GROUP -->
-            <div class="detail-box lost-group-box">
-
-                <h2>👥 Lost While Hiking in a Group</h2>
-
-                <div class="detail-list">
-                    <div>🛑 Stop the Entire Group and Do Not Split Up</div>
-                    <div>👥 Count All Members and Check for Injuries</div>
-                    <div>📍 Mark the Last Known Trail Position</div>
-                    <div>🧭 Compare Your Position with the Last Known Route</div>
-                    <div>🔙 Retrace Your Steps Only Along a Clear, Safe Trail</div>
-                    <div>📱 Try All Available Communication Methods</div>
-                    <div>🏕 Stay Together if No Safe Route Can Be Identified</div>
-                    <div>💧 Carefully Share Water, Food, Warmth, and Battery Power</div>
-                </div>
-
-            </div>
-
-            <!-- VOLCANIC ERUPTION -->
-            <div class="detail-box eruption-box">
-
-                <h2>🌋 Volcanic Eruption & Pyroclastic Flows</h2>
-
-                <div class="detail-list">
-                    <div>⚠ Stop Hiking Immediately</div>
-                    <div>🏃 Move Away from Exposed Volcanic Areas if Safe</div>
-                    <div>🛑 Never Approach the Crater or Restricted Summit Areas</div>
-                    <div>🌫 Stay Away from Valleys and Volcanic Flow Channels</div>
-                    <div>😷 Protect Your Nose and Mouth from Volcanic Ash</div>
-                    <div>👓 Protect Your Eyes from Ash and Particles</div>
-                    <div>👥 Stay with Your Group During Evacuation</div>
-                    <div>🚨 Follow Official Evacuation Instructions</div>
-                </div>
-
-            </div>
-
-            <!-- LAHAR -->
-            <div class="detail-box lahar-box">
-
-                <h2>🌊 Lahar & Volcanic Floods</h2>
-
-                <div class="detail-list">
-                    <div>⚠ Treat Heavy Rain Near Mount Semeru as a Warning Sign</div>
-                    <div>🛑 Never Wait Inside a River Channel</div>
-                    <div>🏃 Move Away from River Valleys and Low-Lying Areas</div>
-                    <div>⛰ Move to Higher, Safer Ground if Possible</div>
-                    <div>🌧 Never Attempt to Cross Rapidly Rising Water</div>
-                    <div>🪨 Watch for Volcanic Debris and Muddy Floodwater</div>
-                    <div>👥 Stay with Your Group</div>
-                    <div>🚨 Follow Official Evacuation Routes</div>
-                </div>
-
-            </div>
-
-            <!-- SUSPECTED POISONING -->
-            <div class="detail-box poisoning-box">
-
-                <h2>☠️ Suspected Poisoning</h2>
-
-                <div class="detail-list">
-                    <div>🛑 Stop Consuming the Suspected Substance</div>
-                    <div>🚫 Do Not Induce Vomiting</div>
-                    <div>🧪 Keep the Suspected Food or Substance for Identification, if Safe</div>
-                    <div>💧 Do Not Give Anything by Mouth to an Unconscious Person</div>
-                    <div>👀 Monitor Consciousness and Breathing</div>
-                    <div>👥 Keep the Affected Person Under Observation</div>
-                    <div>📱 Contact Medical Assistance or SAR</div>
-                    <div>🚨 Follow Instructions from Medical Professionals</div>
-                </div>
-
-            </div>
-
-            <!-- BOTTOM PANEL -->
-            <div class="bottom-panel">
-
-                <div class="panel-left">
-
-                    <h3>
-                        🔴 Sodium Acetate Sleeping Bag: REQUIRED
-                    </h3>
-
-                    <p>
-                        Extremely cold temperatures, exposure to
-                        harsh environments, and a high risk of
-                        hypothermia make thermal protection essential.
-                    </p>
-
-                </div>
-
-                <button onclick="goToCard()" class="card-btn">
-                    Continue Expedition
-                </button>
-
-            </div>
-
-        </div>
-
-    </section>
-
-    <!-- SCRIPT -->
-    <script>
-
-        function goToCard() {
-
-            localStorage.setItem(
-                "selectedMountain",
-                "Mount Semeru"
-            );
-
-            window.location.href = "hiking.html";
-        }
-
-    </script>
-
+<div class="bg-blur blur1"></div><div class="bg-blur blur2"></div><div class="particle-layer" id="particles"></div>
+<nav class="navbar">
+<a href="index.html" class="logo"><img src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png" alt="ESCORT Official Logo"></a>
+<div class="nav-right"><span class="mountain-label"><span class="status-dot"></span>MOUNT SEMERU</span><a href="dashboard.html" class="back-btn"><span>←</span> Back to Dashboard</a></div>
+</nav>
+<main class="page-container">
+<section class="hero-section reveal"><div class="hero-background"></div><div class="hero-overlay"></div><div class="hero-content">
+<div class="hero-location"><span class="location-line"></span>EAST JAVA, INDONESIA <span class="location-separator">•</span> 3,676 M ABOVE SEA LEVEL</div>
+<p class="hero-eyebrow">THE VOLCANIC DAWN</p><h1>Mount <span>Semeru.</span></h1>
+<p class="hero-description">Explore the volcanic landscape of East Java. Understand mountain conditions, check official access information, and put safety first before every expedition.</p>
+<div class="hero-actions"><a href="#mountain-overview" class="primary-btn">Explore Mountain <span>↘</span></a><div class="hero-tag"><span class="tag-icon">〰</span> Active Volcanic Area</div></div>
+<div class="hero-bottom"><div class="hero-stat"><strong>3,676<span>m</span></strong><small>SUMMIT ELEVATION</small></div><div class="hero-stat-divider"></div><div class="hero-stat"><strong>HARD</strong><small>TRAIL DIFFICULTY</small></div><div class="hero-stat-divider"></div><div class="hero-stat"><strong>EAST JAVA</strong><small>LUMAJANG, INDONESIA</small></div></div>
+</div><div class="hero-scroll"><span></span>SCROLL TO EXPLORE</div></section>
+
+<section class="terrain-section content-section reveal" id="semeru-terrain"><div class="section-heading"><div><span class="section-eyebrow">01 / INTERACTIVE TERRAIN</span><h2>Explore Semeru <span>in 3D</span></h2><p>Explore the geographic terrain of Mount Semeru through an interactive 3D model.</p></div><div class="section-mark">3D TERRAIN / SEMERU</div></div>
+<div class="terrain-glass-panel"><div class="terrain-toolbar"><div class="terrain-status"><span class="status-dot"></span><span id="terrain-status">INITIALIZING 3D VIEWER</span></div><span class="terrain-format">GLB MODEL · THREE.JS</span></div>
+<div class="terrain-viewport" id="semeru3dCanvas"><div class="terrain-loading" id="terrain-loading"><div class="terrain-loader"></div><strong>Loading Semeru Terrain</strong><span id="terrain-progress">Preparing 3D model...</span></div></div>
+<div class="terrain-controls"><div class="terrain-instructions"><strong>Navigation Controls</strong><span>Drag to rotate · Scroll to zoom · Right-click to pan</span></div><div class="terrain-buttons"><button type="button" id="terrain-zoom-out" aria-label="Zoom out" disabled>−</button><button type="button" id="terrain-zoom-in" aria-label="Zoom in" disabled>+</button><button type="button" id="terrain-rotate" aria-label="Toggle automatic rotation" disabled>360°</button><button type="button" id="terrain-reset" disabled>Reset View</button></div></div>
+<div class="terrain-footer"><span>GEOGRAPHIC TERRAIN VISUALIZATION</span><span>MODEL SOURCE: TOPOLU · COPERNICUS GLO-30</span></div></div></section>
+
+<section class="content-section" id="mountain-overview"><div class="section-heading reveal"><div><span class="section-eyebrow">01 / MOUNTAIN PROFILE</span><h2>Mountain <span>Overview</span></h2><p>Essential information before your Semeru expedition.</p></div><div class="section-mark">SEMERU / 01</div></div>
+<div class="info-grid">
+<article class="info-card weather-summary-card reveal"><div class="info-card-top"><span class="info-icon">🌤️</span><span class="card-code">01</span></div><h3 id="overview-weather">Loading...</h3><p>Regional weather forecast</p><span class="card-accent"></span></article>
+<article class="info-card temperature-summary-card reveal"><div class="info-card-top"><span class="info-icon">🌡️</span><span class="card-code">02</span></div><h3 id="overview-temperature">--°C</h3><p>Regional air temperature</p><span class="card-accent"></span></article>
+<article class="info-card elevation-summary-card reveal"><div class="info-card-top"><span class="info-icon">⛰️</span><span class="card-code">03</span></div><h3>3,676 m</h3><p>Summit elevation</p><span class="card-accent"></span></article>
+<article class="info-card difficulty-summary-card reveal"><div class="info-card-top"><span class="info-icon">🧗</span><span class="card-code">04</span></div><h3>Hard</h3><p>Difficulty level</p><span class="card-accent"></span></article>
+<article class="info-card equipment-summary-card reveal"><div class="info-card-top"><span class="info-icon">🎒</span><span class="card-code">05</span></div><h3>Required</h3><p>Sleeping bag</p><span class="card-accent"></span></article>
+<article class="info-card risk-summary-card reveal"><div class="info-card-top"><span class="info-icon">⚠️</span><span class="card-code">06</span></div><h3>High</h3><p>Volcanic and cold-exposure risk</p><span class="card-accent"></span></article>
+</div></section>
+
+<section class="weather-section reveal" id="weather-dashboard"><div class="weather-heading"><div><span class="section-eyebrow">02 / WEATHER MONITORING</span><h2>BMKG Weather <span>Dashboard</span></h2><p>Regional forecast data for the Ranupani area near Mount Semeru.</p></div><div class="bmkg-brand"><span class="bmkg-symbol">◉</span><div><strong>BMKG</strong><small>OFFICIAL WEATHER DATA</small></div></div></div>
+<div class="weather-main-card"><div class="weather-current"><div class="weather-current-top"><span class="weather-live"><span class="status-dot"></span>FORECAST DATA</span><span class="weather-location" id="weather-location">Ranupani, Lumajang, East Java</span></div>
+<div class="weather-current-content"><div class="weather-condition-icon" id="weather-icon">☀️</div><div class="weather-current-text"><h3 id="weather-description">Loading forecast...</h3><p id="weather-time">Waiting for BMKG data</p></div><div class="weather-temperature"><strong id="weather-temperature">--°</strong><span>C</span></div></div>
+<div class="weather-metrics"><div class="weather-metric"><span class="metric-icon">💧</span><div><small>Humidity</small><strong id="weather-humidity">--%</strong></div></div><div class="weather-metric"><span class="metric-icon">🌬️</span><div><small>Wind Speed</small><strong id="weather-wind">-- km/h</strong></div></div><div class="weather-metric"><span class="metric-icon">🧭</span><div><small>Wind Direction</small><strong id="weather-direction">--</strong></div></div><div class="weather-metric"><span class="metric-icon">👁️</span><div><small>Visibility</small><strong id="weather-visibility">--</strong></div></div></div></div>
+<div class="weather-forecast"><div class="forecast-heading"><div><span class="forecast-label">UPCOMING CONDITIONS</span><h3>Forecast Timeline</h3></div><span class="forecast-period">NEXT 3 DAYS</span></div><div class="forecast-list" id="forecast-list"><div class="forecast-placeholder">Retrieving forecast from BMKG...</div></div></div></div>
+<div class="weather-footer"><div class="weather-source"><span class="source-dot"></span><p>Source: <a href="https://www.bmkg.go.id/data/prakiraan-cuaca" target="_blank" rel="noopener noreferrer">BMKG — Badan Meteorologi, Klimatologi, dan Geofisika</a></p></div><p id="weather-updated">Last update: waiting for data</p></div>
+<div class="weather-disclaimer"><span>ⓘ</span><p>BMKG data represents a regional forecast for the selected administrative area. It is not a direct measurement at the Semeru summit. Weather conditions at higher elevations may differ significantly.</p></div>
+<div class="elevation-context"><div class="elevation-context-icon">🏔️</div><div><span class="context-label">MOUNTAIN ELEVATION CONTEXT</span><h3>Conditions can change with altitude</h3><p>Higher elevations may experience colder temperatures, stronger winds, and reduced visibility. Treat this as general mountain context, not a live summit reading.</p></div></div></section>
+
+<section class="content-section"><div class="section-heading reveal"><div><span class="section-eyebrow">03 / EXPEDITION PREPARATION</span><h2>Prepare Your <span>Expedition</span></h2><p>Plan equipment and rental needs before departure.</p></div><div class="section-mark">GEAR / 02</div></div><div class="detail-grid">
+<article class="detail-box logistics-box reveal"><div class="detail-heading"><div class="detail-icon">🎒</div><div><span class="detail-label">EQUIPMENT CHECKLIST</span><h3>Required Logistics</h3></div><span class="detail-number">01</span></div><p class="detail-description">Essential equipment to prepare before starting the expedition.</p><div class="detail-list"><div>🧥 Insulated Jacket</div><div>🥾 Hiking Boots</div><div>🧤 Gloves</div><div>🧢 Head Covering</div><div>🍫 High-Calorie Food</div><div>🔥 Sodium Acetate Sleeping Bag</div><div>🔦 Headlamp / Flashlight</div><div>🩹 First Aid Kit</div></div></article>
+<article class="detail-box rental-box reveal"><div class="detail-heading"><div class="detail-icon">🏕️</div><div><span class="detail-label">BASECAMP SERVICES</span><h3>Basecamp Rentals</h3></div><span class="detail-number">02</span></div><p class="detail-description">Equipment that may be available to rent at the basecamp.</p><div class="detail-list"><div>💰 Sodium Acetate Sleeping Bag</div><div>⛺ Tent</div><div>🧥 Jacket</div><div>🔦 Headlamp</div></div></article>
+</div></section>
+
+<section class="content-section"><div class="section-heading reveal"><div><span class="section-eyebrow">04 / HIKER PREPARATION</span><h2>Choose Your <span>Readiness</span></h2><p>Preparation recommendations for different hiking experience levels.</p></div><div class="section-mark">HIKER / 03</div></div><div class="detail-grid">
+<article class="detail-box beginner-box reveal"><div class="detail-heading"><div class="detail-icon">🌱</div><div><span class="detail-label">STARTER GUIDE</span><h3>Beginner Recommendations</h3></div><span class="detail-number">03</span></div><p class="detail-description">Preparation recommendations for hikers who are new to mountain expeditions.</p><div class="detail-list"><div>🛌 Bring a Sleeping Bag</div><div>🩹 Complete First Aid Kit</div><div>🥤 Extra Water Supply</div><div>🍫 High-Calorie Food</div><div>🔦 Headlamp / Flashlight</div><div>🧥 Warm, Windproof Layers</div><div>🧭 Follow authorized routes with a qualified guide</div></div></article>
+<article class="detail-box master-box reveal"><div class="detail-heading"><div class="detail-icon">🧭</div><div><span class="detail-label">EXPERIENCED HIKER</span><h3>Advanced Recommendations</h3></div><span class="detail-number">04</span></div><p class="detail-description">Gear and preparation reminders for experienced hikers.</p><div class="detail-list"><div>🛌 Recommended Sleeping Bag</div><div>🎒 Standard Hiking Equipment</div><div>⚠️ Adjust Gear to Weather Conditions</div><div>🌫️ Monitor Volcanic and Mountain Conditions</div><div>📢 Check official access restrictions</div></div></article>
+</div></section>
+
+<section class="content-section"><div class="section-heading reveal"><div><span class="section-eyebrow">05 / SAFETY CENTER</span><h2>Mountain <span>Safety Guide</span></h2><p>Understand the environmental risks and prepare for emergencies.</p></div><div class="section-mark">SAFETY / 04</div></div><div class="detail-grid">
+<article class="detail-box danger-box reveal"><div class="detail-heading"><div class="detail-icon">⚠️</div><div><span class="detail-label">ENVIRONMENTAL ALERT</span><h3>Volcanic and High-Risk Areas</h3></div><span class="detail-number">05</span></div><p class="detail-description">Environmental hazards that hikers should be aware of.</p><div class="detail-list"><div>🌋 Active volcanic activity</div><div>🌫️ Volcanic ash exposure</div><div>🌊 Lahar and river-channel hazards</div><div>❄️ Cold temperatures at elevation</div><div>🌧️ Heavy rain and unstable slopes</div></div></article>
+<article class="detail-box firstaid-box reveal"><div class="detail-heading"><div class="detail-icon">🚑</div><div><span class="detail-label">EMERGENCY RESPONSE</span><h3>Hypothermia First Aid</h3></div><span class="detail-number">06</span></div><p class="detail-description">General safety reminders for responding to suspected hypothermia.</p><div class="detail-list"><div>❄️ Recognize shivering and unusual fatigue</div><div>🛑 Move to a warmer, sheltered place</div><div>🧥 Replace wet clothing with dry clothing</div><div>🛌 Add suitable insulation</div><div>🔥 Warm the body gradually</div><div>🚨 Contact SAR or emergency services</div></div></article>
+<article class="detail-box lost-alone-box reveal"><div class="detail-heading"><div class="detail-icon">🧭</div><div><span class="detail-label">NAVIGATION SAFETY</span><h3>Lost While Hiking Alone</h3></div><span class="detail-number">07</span></div><div class="detail-list"><div>🛑 Stop and avoid wandering randomly</div><div>📍 Share your last known location</div><div>📱 Try available emergency communication</div><div>🏕️ Stay in a safe place if the route is unclear</div><div>💧 Conserve water, food, and battery</div><div>🚨 Contact guides, park officials, or SAR</div></div></article>
+<article class="detail-box lost-group-box reveal"><div class="detail-heading"><div class="detail-icon">👥</div><div><span class="detail-label">TEAM SAFETY</span><h3>Lost While Hiking in a Group</h3></div><span class="detail-number">08</span></div><div class="detail-list"><div>🛑 Stop the entire group</div><div>👥 Keep all members together</div><div>🩹 Check for injuries or exhaustion</div><div>📍 Share the last known trail position</div><div>📱 Use available communication methods</div><div>🚨 Contact guides or SAR</div></div></article>
+<article class="detail-box eruption-box reveal"><div class="detail-heading"><div class="detail-icon">🌋</div><div><span class="detail-label">VOLCANIC HAZARD</span><h3>Volcanic Activity, Ash & Lahar</h3></div><span class="detail-number">09</span></div><div class="detail-list"><div>⚠️ Follow current official volcanic advisories</div><div>🛑 Never enter restricted zones</div><div>😷 Use suitable protection if exposed to ash</div><div>🌊 Stay clear of river channels during lahar warnings</div><div>🧭 Follow official evacuation instructions</div><div>🚨 Contact authorities or SAR when needed</div></div></article>
+<article class="detail-box landslide-box reveal"><div class="detail-heading"><div class="detail-icon">🪨</div><div><span class="detail-label">TERRAIN HAZARD</span><h3>Landslide Safety Procedures</h3></div><span class="detail-number">10</span></div><div class="detail-list"><div>⚠️ Stay away from unstable slopes</div><div>🌧️ Be alert during and after heavy rain</div><div>🪨 Avoid standing below unstable cliffs</div><div>👥 Keep the group together</div><div>🚨 Follow local emergency instructions</div></div></article>
+<article class="detail-box earthquake-box reveal"><div class="detail-heading"><div class="detail-icon">🌍</div><div><span class="detail-label">GEOLOGICAL HAZARD</span><h3>Earthquake Safety Procedures</h3></div><span class="detail-number">11</span></div><div class="detail-list"><div>🛑 Stop and protect yourself during shaking</div><div>🪨 Stay away from cliffs and unstable rocks</div><div>👥 Stay with your group after shaking stops</div><div>⚠️ Watch for aftershocks</div><div>🚨 Follow official evacuation instructions</div></div></article>
+<article class="detail-box poisoning-box reveal"><div class="detail-heading"><div class="detail-icon">🧪</div><div><span class="detail-label">HEALTH ALERT</span><h3>Poisoning Safety Procedures</h3></div><span class="detail-number">12</span></div><div class="detail-list"><div>🛑 Stop exposure to the suspected substance</div><div>🚫 Do not induce vomiting</div><div>💧 Do not give anything by mouth to an unconscious person</div><div>📱 Contact medical assistance promptly</div><div>👀 Follow professional medical guidance</div></div></article>
+</div></section>
+
+<section class="bottom-panel reveal"><div class="bottom-panel-content"><span class="panel-eyebrow">ESCORT SAFETY REQUIREMENT</span><h2><span class="requirement-dot">●</span> Sodium Acetate Sleeping Bag: REQUIRED</h2><p>Cold exposure and changing mountain conditions make suitable thermal protection important. Check official access conditions before planning an expedition.</p></div><button onclick="goToCard()" class="card-btn">Continue Expedition <span>→</span></button></section>
+<footer class="page-footer"><div class="footer-brand"><strong>ESCORT</strong><span>Explore. Monitor. Survive.</span></div><span class="footer-mountain">MOUNT SEMERU • EAST JAVA, INDONESIA</span><a href="dashboard.html">Back to Dashboard ↑</a></footer>
+</main>
+
+<script>
+function goToCard(){localStorage.setItem("selectedMountain","Mount Semeru");window.location.href="hiking.html";}
+const revealObserver=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("is-visible");revealObserver.unobserve(entry.target);}});},{threshold:0.12});
+document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+const particleLayer=document.getElementById("particles");for(let i=0;i<24;i++){const p=document.createElement("span");p.className="ambient-particle";p.style.left=`${Math.random()*100}%`;p.style.animationDelay=`${Math.random()*12}s`;p.style.animationDuration=`${10+Math.random()*12}s`;p.style.opacity=`${0.15+Math.random()*0.35}`;particleLayer.appendChild(p);}
+const BMKG_URL="https://escort-semeru-weather.perdanaadhyasta.workers.dev/";
+const w={icon:document.getElementById("weather-icon"),description:document.getElementById("weather-description"),temperature:document.getElementById("weather-temperature"),time:document.getElementById("weather-time"),humidity:document.getElementById("weather-humidity"),wind:document.getElementById("weather-wind"),direction:document.getElementById("weather-direction"),visibility:document.getElementById("weather-visibility"),location:document.getElementById("weather-location"),updated:document.getElementById("weather-updated"),forecast:document.getElementById("forecast-list"),overviewWeather:document.getElementById("overview-weather"),overviewTemperature:document.getElementById("overview-temperature")};
+function weatherIcon(d=""){d=d.toLowerCase();if(d.includes("petir")||d.includes("thunder"))return"⛈️";if(d.includes("hujan")||d.includes("rain"))return"🌧️";if(d.includes("kabut")||d.includes("fog")||d.includes("mist"))return"🌫️";if(d.includes("berawan")||d.includes("cloud"))return"⛅";if(d.includes("cerah")||d.includes("sunny"))return"☀️";return"🌤️";}
+function forecastRows(payload){const rows=[];const root=payload?.data??payload;function walk(n){if(!n)return;if(Array.isArray(n)){n.forEach(walk);return;}if(typeof n!=="object")return;if(n.weather_desc!==undefined||n.t!==undefined||n.local_datetime!==undefined){rows.push(n);return;}Object.values(n).forEach(walk);}walk(root);return rows;}
+function forecastDate(r){return r.local_datetime||r.utc_datetime||r.datetime||r.time||"";}
+function formatTime(v){if(!v)return"Time unavailable";const d=new Date(v.replace(" ","T"));if(Number.isNaN(d.getTime()))return v;return d.toLocaleString("en-GB",{weekday:"short",day:"2-digit",month:"short",hour:"2-digit",minute:"2-digit",timeZone:"Asia/Jakarta"});}
+function renderForecast(rows){const list=rows.slice(0,6);if(!list.length){w.forecast.innerHTML='<div class="forecast-placeholder">Forecast data is currently unavailable.</div>';return;}w.forecast.innerHTML=list.map(r=>{const d=r.weather_desc_en||r.weather_desc||"Weather data";return `<div class="forecast-item"><div class="forecast-item-weather"><span class="forecast-icon">${weatherIcon(d)}</span><div><strong>${d}</strong><small>${formatTime(forecastDate(r))}</small></div></div><strong class="forecast-temp">${r.t!==undefined?`${r.t}°C`:"--°C"}</strong></div>`;}).join("");}
+async function loadBMKGWeather(){try{const res=await fetch(BMKG_URL,{cache:"no-store"});if(!res.ok)throw new Error(`BMKG response: ${res.status}`);const payload=await res.json();const rows=forecastRows(payload).sort((a,b)=>new Date(forecastDate(a))-new Date(forecastDate(b)));if(!rows.length)throw new Error("No forecast rows found in BMKG response.");const now=Date.now();const current=rows.find(r=>{const d=new Date(forecastDate(r).replace(" ","T"));return !Number.isNaN(d.getTime())&&d.getTime()>=now;})||rows[0];const desc=current.weather_desc_en||current.weather_desc||"Forecast available";const temp=current.t!==undefined?`${current.t}`:"--";w.icon.textContent=weatherIcon(desc);w.description.textContent=desc;w.temperature.textContent=temp;w.time.textContent=`Forecast: ${formatTime(forecastDate(current))}`;w.humidity.textContent=current.hu!==undefined?`${current.hu}%`:"--";w.wind.textContent=current.ws!==undefined?`${current.ws} km/h`:"--";w.direction.textContent=current.wd||"--";w.visibility.textContent=current.vs_text||"--";w.overviewWeather.textContent=desc;w.overviewTemperature.textContent=`${temp}°C`;const loc=payload?.lokasi;if(loc){const text=[loc.desa||loc.kelurahan,loc.kecamatan,loc.kotkab||loc.kabupaten].filter(Boolean).join(", ");if(text)w.location.textContent=text;}const analysis=payload?.data?.[0]?.analysis_date||payload?.analysis_date;w.updated.textContent=analysis?`Forecast analysis: ${formatTime(analysis)}`:`Data retrieved: ${new Date().toLocaleString("en-GB",{timeZone:"Asia/Jakarta"})}`;renderForecast(rows);}catch(err){console.error("Semeru BMKG error:",err);w.icon.textContent="🌥️";w.description.textContent="Data unavailable";w.temperature.textContent="--";w.time.textContent="Unable to retrieve BMKG forecast";w.humidity.textContent=w.wind.textContent=w.direction.textContent=w.visibility.textContent="--";w.overviewWeather.textContent="Unavailable";w.overviewTemperature.textContent="--°C";w.updated.textContent="Forecast connection unavailable";w.forecast.innerHTML='<div class="forecast-placeholder">BMKG data could not be loaded. Check your connection and try again. <button type="button" id="retry-weather" class="retry-btn">Retry forecast</button></div>';document.getElementById("retry-weather")?.addEventListener("click",loadBMKGWeather);}}
+loadBMKGWeather();
+</script>
+
+<script type="module">
+import * as THREE from "three";import{OrbitControls}from"three/addons/controls/OrbitControls.js";import{GLTFLoader}from"three/addons/loaders/GLTFLoader.js";
+const MODEL_URL="https://dyas-ops.github.io/ESCORT/assets/3d/semeru.glb",container=document.getElementById("semeru3dCanvas"),loading=document.getElementById("terrain-loading"),status=document.getElementById("terrain-status"),progress=document.getElementById("terrain-progress");
+if(container&&loading&&status&&progress){const buttons=["terrain-zoom-out","terrain-zoom-in","terrain-rotate","terrain-reset"].map(id=>document.getElementById(id));let renderer,camera,controls,autoRotate=false,defaultCamera,defaultTarget;const scene=new THREE.Scene();scene.background=null;try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"});renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setClearColor(0x000000,0);renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=.8;renderer.setSize(container.clientWidth,container.clientHeight,false);container.appendChild(renderer.domElement);camera=new THREE.PerspectiveCamera(38,container.clientWidth/container.clientHeight,.1,1000);camera.position.set(0,4.8,9.5);scene.add(new THREE.HemisphereLight(0xffead8,0x30201b,.85));const key=new THREE.DirectionalLight(0xffffff,1.25);key.position.set(6,9,7);scene.add(key);const fill=new THREE.DirectionalLight(0xffa06b,.35);fill.position.set(-7,4,-5);scene.add(fill);const rim=new THREE.DirectionalLight(0xff7045,.28);rim.position.set(0,5,-8);scene.add(rim);controls=new OrbitControls(camera,renderer.domElement);controls.enableDamping=true;controls.dampingFactor=.055;controls.enablePan=true;controls.enableZoom=true;controls.enableRotate=true;controls.minDistance=2.5;controls.maxDistance=22;controls.target.set(0,0,0);controls.update();defaultCamera=camera.position.clone();defaultTarget=controls.target.clone();status.textContent="LOADING SEMERU TERRAIN";const originalBitmap=window.createImageBitmap;window.createImageBitmap=undefined;const loader=new GLTFLoader();loader.load(MODEL_URL,gltf=>{window.createImageBitmap=originalBitmap;try{const model=gltf.scene,bounds=new THREE.Box3().setFromObject(model),center=bounds.getCenter(new THREE.Vector3()),size=bounds.getSize(new THREE.Vector3()),max=Math.max(size.x,size.y,size.z);if(!Number.isFinite(max)||max<=0)throw new Error("Invalid GLB dimensions");const scale=5.8/max;model.scale.setScalar(scale);model.position.set(-center.x*scale,-center.y*scale,-center.z*scale);const group=new THREE.Group();group.add(model);scene.add(group);controls.target.set(0,0,0);camera.position.set(0,4.8,9.5);controls.update();defaultCamera=camera.position.clone();defaultTarget=controls.target.clone();buttons.forEach(b=>{if(b)b.disabled=false;});loading.hidden=true;status.textContent="TERRAIN LOADED";}catch(e){console.error("Semeru model setup error:",e);status.textContent="MODEL SETUP FAILED";loading.innerHTML="<strong>Could not prepare the 3D model</strong><span>Check the browser console for details.</span>";}},xhr=>{progress.textContent=xhr.total?`Loading model: ${Math.round(xhr.loaded/xhr.total*100)}%`:"Downloading 3D terrain...";},error=>{window.createImageBitmap=originalBitmap;console.error("Semeru 3D loading error:",error);status.textContent="MODEL UNAVAILABLE";loading.innerHTML="<strong>Unable to load Semeru terrain</strong><span>Check the model URL, GitHub Pages deployment, and internet connection.</span>";});
+const rotate=document.getElementById("terrain-rotate");rotate?.addEventListener("click",()=>{autoRotate=!autoRotate;controls.autoRotate=autoRotate;controls.autoRotateSpeed=.9;rotate.textContent=autoRotate?"Pause 360°":"360°";});function zoom(f){const offset=camera.position.clone().sub(controls.target),distance=THREE.MathUtils.clamp(offset.length()*f,controls.minDistance,controls.maxDistance);offset.normalize().multiplyScalar(distance);camera.position.copy(controls.target).add(offset);controls.update();}document.getElementById("terrain-zoom-in")?.addEventListener("click",()=>zoom(.85));document.getElementById("terrain-zoom-out")?.addEventListener("click",()=>zoom(1.18));document.getElementById("terrain-reset")?.addEventListener("click",()=>{autoRotate=false;controls.autoRotate=false;camera.position.copy(defaultCamera);controls.target.copy(defaultTarget);controls.update();if(rotate)rotate.textContent="360°";});const resize=new ResizeObserver(()=>{const width=container.clientWidth,height=container.clientHeight;if(!width||!height)return;camera.aspect=width/height;camera.updateProjectionMatrix();renderer.setSize(width,height,false);});resize.observe(container);function animate(){requestAnimationFrame(animate);controls.update();renderer.render(scene,camera);}animate();}catch(e){console.error("3D viewer initialization error:",e);status.textContent="VIEWER INITIALIZATION FAILED";loading.innerHTML="<strong>3D viewer could not start</strong><span>Your browser may not support WebGL.</span>";}}
+</script>
 </body>
 </html>
