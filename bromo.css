@@ -1,725 +1,343 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
+/* =========================================
+   ESCORT — MOUNT BROMO
+   Golden Sunrise Theme
+   Uses the exact Rinjani layout and components
+========================================= */
+
+@import url("rinjani.css");
+
+:root {
+    --emerald: #e5a72f;
+    --emerald-light: #ffd166;
+    --teal: #f59e0b;
+    --cyan: #ffb45e;
+    --gold: #ffe3a3;
+    --orange: #fb923c;
+    --red: #ff7777;
+
+    --white: #fff8ec;
+    --muted: rgba(255, 241, 220, 0.70);
+
+    --glass: rgba(35, 24, 16, 0.68);
+    --glass-border: rgba(255, 220, 150, 0.16);
 }
 
-body{
-    min-height:100vh;
-
+/* Golden volcanic atmosphere */
+body {
     background:
-    linear-gradient(
-        rgba(15,10,8,0.70),
-        rgba(15,10,8,0.88)
-    ),
-    url("bromo.jpg");
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    background-attachment:fixed;
-
-    overflow-x:hidden;
-
-    color:white;
-    position:relative;
+        linear-gradient(
+            115deg,
+            rgba(18, 15, 13, 0.90),
+            rgba(37, 25, 17, 0.82),
+            rgba(19, 16, 14, 0.92)
+        ),
+        url("bromo.jpg") center / cover fixed no-repeat;
 }
 
-/* BLUR */
-.bg-blur{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(120px);
-    z-index:0;
+.blur1 {
+    background: rgba(255, 174, 55, 0.19);
 }
 
-.blur1{
-    width:320px;
-    height:320px;
-
-    background:rgba(255,180,90,0.14);
-
-    top:-100px;
-    left:-100px;
+.blur2 {
+    background: rgba(232, 91, 35, 0.17);
 }
 
-.blur2{
-    width:360px;
-    height:360px;
-
-    background:rgba(255,120,70,0.12);
-
-    bottom:-120px;
-    right:-120px;
+.ambient-particle {
+    background: #ffd166;
+    box-shadow: 0 0 12px rgba(255, 190, 75, 0.85);
 }
 
-/* NAVBAR */
-.navbar{
-    width:100%;
-    padding:30px 70px;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    position:relative;
-    z-index:10;
+.navbar {
+    border-bottom-color: rgba(255, 220, 160, 0.10);
+    background: rgba(24, 18, 14, 0.42);
 }
 
-.logo{
-    font-size:30px;
-    font-weight:700;
-    letter-spacing:2px;
+.logo:hover {
+    filter: drop-shadow(0 0 12px rgba(255, 190, 75, 0.48));
 }
 
-.nav-right{
-    display:flex;
-    align-items:center;
-    gap:18px;
+.status-dot {
+    background: #ffc857;
+    box-shadow: 0 0 12px rgba(255, 200, 87, 0.85);
 }
 
-.user-name{
-    color:rgba(255,255,255,0.72);
+.back-btn:hover {
+    background: rgba(245, 158, 11, 0.17);
+    border-color: rgba(255, 209, 102, 0.48);
 }
 
-.back-btn{
-    text-decoration:none;
-    color:white;
-
-    padding:12px 22px;
-
-    border-radius:16px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    backdrop-filter:blur(14px);
-
-    transition:0.3s;
+.hero-section {
+    background: url("bromo.jpg") center 48% / cover no-repeat;
 }
 
-.back-btn:hover{
-    background:rgba(255,255,255,0.14);
-    transform:translateY(-2px);
-}
-
-/* MAIN */
-.main-container{
-    width:100%;
-    min-height:85vh;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-
-    gap:50px;
-
-    padding:0 70px 70px;
-
-    position:relative;
-    z-index:2;
-}
-
-/* LEFT */
-.hero-section{
-    width:32%;
-    position:sticky;
-    top:30px;
-}
-
-.small-text{
-    color:#ffd6a5;
-
-    letter-spacing:3px;
-    font-size:13px;
-
-    margin-bottom:22px;
-}
-
-.hero-section h1{
-    font-size:88px;
-    line-height:1.02;
-
-    margin-bottom:34px;
-}
-
-/* BUTTONS */
-.hero-buttons{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
-}
-
-.primary-btn{
-    padding:16px 28px;
-
-    border:none;
-    border-radius:18px;
-
+.hero-background {
     background:
-    linear-gradient(
-        135deg,
-        #f59e0b,
-        #fb923c
-    );
-
-    color:white;
-
-    font-weight:600;
-
-    box-shadow:
-    0 0 24px rgba(255,170,70,0.25);
+        linear-gradient(
+            90deg,
+            rgba(23, 17, 13, 0.94) 0%,
+            rgba(36, 24, 15, 0.78) 43%,
+            rgba(40, 25, 14, 0.18) 100%
+        );
 }
 
-.glass-btn{
-    padding:16px 26px;
-
-    border:none;
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    color:white;
-
-    backdrop-filter:blur(14px);
-}
-
-/* RIGHT */
-.info-section{
-    width:64%;
-
-    display:flex;
-    flex-direction:column;
-    gap:24px;
-}
-
-/* GRID */
-.info-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-/* CARD BASE */
-.info-card,
-.detail-box,
-.bottom-panel{
-    position:relative;
-    overflow:hidden;
-
-    border-radius:32px;
-
-    backdrop-filter:blur(20px);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    box-shadow:
-    0 10px 40px rgba(0,0,0,0.22);
-
-    transition:0.35s;
-}
-
-/* GLOW */
-.info-card::before,
-.detail-box::before,
-.bottom-panel::before{
-    content:"";
-
-    position:absolute;
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    top:-100px;
-    right:-100px;
-
-    opacity:0.45;
-}
-
-.info-card:hover,
-.detail-box:hover,
-.bottom-panel:hover{
-    transform:translateY(-5px);
-}
-
-/* INFO CARD */
-.info-card{
-    padding:28px;
-}
-
-.info-card span{
-    font-size:32px;
-    margin-bottom:18px;
-    display:block;
-
-    position:relative;
-    z-index:2;
-}
-
-.info-card h3{
-    font-size:26px;
-    margin-bottom:8px;
-
-    position:relative;
-    z-index:2;
-}
-
-.info-card p{
-    color:rgba(255,255,255,0.72);
-
-    position:relative;
-    z-index:2;
-}
-
-/* WEATHER */
-.info-card:nth-child(1){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(255,190,90,0.26),
-        rgba(255,255,255,0.04)
+.hero-overlay {
+    background: linear-gradient(
+        0deg,
+        rgba(20, 14, 10, 0.76),
+        transparent 45%
     );
 }
 
-.info-card:nth-child(1)::before{
+.hero-location {
+    color: rgba(255, 237, 205, 0.82);
+}
+
+.location-line {
+    background: var(--emerald-light);
+    box-shadow: 0 0 12px var(--emerald);
+}
+
+.location-separator,
+.hero-eyebrow {
+    color: var(--gold);
+}
+
+.hero-content h1 span {
+    color: var(--emerald-light);
+    text-shadow: 0 0 45px rgba(255, 184, 72, 0.30);
+}
+
+.primary-btn {
+    color: #2b1b0d;
+    background: linear-gradient(120deg, #ffe29a, #f5a623);
+    box-shadow: 0 10px 30px rgba(245, 158, 11, 0.22);
+}
+
+.primary-btn:hover {
+    box-shadow: 0 15px 35px rgba(245, 158, 11, 0.36);
+}
+
+.hero-tag {
+    border-color: rgba(255, 221, 160, 0.18);
+    background: rgba(255, 255, 255, 0.08);
+}
+
+.tag-icon,
+.hero-stat strong span,
+.hero-scroll span {
+    color: var(--cyan);
+}
+
+.hero-scroll span {
+    background: var(--emerald-light);
+}
+
+.section-eyebrow,
+.section-heading h2 span,
+.weather-heading h2 span {
+    color: var(--emerald-light);
+}
+
+.section-mark {
+    color: rgba(255, 230, 190, 0.42);
+}
+
+.info-card {
+    border-color: rgba(255, 220, 160, 0.15);
+}
+
+.weather-summary-card,
+.temperature-summary-card,
+.elevation-summary-card,
+.difficulty-summary-card,
+.equipment-summary-card,
+.risk-summary-card {
+    --card-accent: #ffd166;
+}
+
+.weather-summary-card {
+    --card-accent: #ffd166;
+}
+
+.temperature-summary-card {
+    --card-accent: #ffad5a;
+}
+
+.elevation-summary-card {
+    --card-accent: #d9a36e;
+}
+
+.difficulty-summary-card {
+    --card-accent: #f2c078;
+}
+
+.equipment-summary-card {
+    --card-accent: #f5b94d;
+}
+
+.risk-summary-card {
+    --card-accent: #ff8b61;
+}
+
+.weather-section,
+.terrain-glass-panel {
+    border-color: rgba(255, 220, 160, 0.16);
+}
+
+.bmkg-brand,
+.weather-live,
+.forecast-label,
+.context-label {
+    color: var(--gold);
+}
+
+.weather-main-card,
+.weather-current,
+.weather-forecast {
+    border-color: rgba(255, 220, 160, 0.14);
+}
+
+.weather-condition-icon {
+    filter: drop-shadow(0 0 18px rgba(255, 190, 75, 0.20));
+}
+
+.forecast-item,
+.weather-metric {
+    border-color: rgba(255, 220, 160, 0.13);
+}
+
+.detail-box {
+    border-color: rgba(255, 220, 160, 0.14);
+}
+
+.logistics-box,
+.rental-box,
+.beginner-box,
+.master-box,
+.danger-box,
+.firstaid-box,
+.lost-alone-box,
+.lost-group-box,
+.eruption-box,
+.dust-box,
+.earthquake-box,
+.poisoning-box {
+    --box-accent: #ffd166;
+}
+
+.logistics-box { --box-accent: #f5b94d; }
+.rental-box { --box-accent: #e7a65a; }
+.beginner-box { --box-accent: #ffcf70; }
+.master-box { --box-accent: #f2b66d; }
+.danger-box { --box-accent: #ff9c62; }
+.firstaid-box { --box-accent: #ffc36b; }
+.lost-alone-box { --box-accent: #e9b36b; }
+.lost-group-box { --box-accent: #f2c078; }
+.eruption-box { --box-accent: #ff814d; }
+
+.dust-box {
+    --box-accent: #ffd166;
     background:
-    radial-gradient(
-        circle,
-        rgba(255,220,150,0.18),
-        transparent
-    );
+        linear-gradient(
+            145deg,
+            rgba(175, 125, 55, 0.34),
+            rgba(255, 255, 255, 0.04)
+        );
+    border-color: rgba(255, 205, 120, 0.16);
 }
 
-/* TEMP */
-.info-card:nth-child(2){
+.dust-box::before {
     background:
-    linear-gradient(
-        145deg,
-        rgba(255,140,70,0.24),
-        rgba(255,255,255,0.04)
-    );
+        radial-gradient(
+            circle,
+            rgba(255, 215, 140, 0.18),
+            transparent
+        );
 }
 
-/* ELEVATION */
-.info-card:nth-child(3){
+.earthquake-box { --box-accent: #d9a36e; }
+.poisoning-box { --box-accent: #e8a18a; }
+
+.detail-list div {
+    border-color: rgba(255, 220, 160, 0.11);
+    background: rgba(255, 244, 220, 0.055);
+}
+
+.detail-list div:hover {
+    background: rgba(255, 220, 160, 0.11);
+}
+
+.terrain-glass-panel {
     background:
-    linear-gradient(
-        145deg,
-        rgba(110,90,80,0.30),
-        rgba(255,255,255,0.04)
-    );
+        linear-gradient(
+            145deg,
+            rgba(52, 35, 21, 0.84),
+            rgba(22, 20, 18, 0.82)
+        );
 }
 
-/* DIFFICULTY */
-.info-card:nth-child(4){
+.terrain-viewport {
     background:
-    linear-gradient(
-        145deg,
-        rgba(120,100,70,0.28),
-        rgba(255,255,255,0.04)
-    );
+        radial-gradient(
+            ellipse at center,
+            rgba(255, 174, 55, 0.10),
+            rgba(15, 14, 13, 0.12) 68%
+        );
 }
 
-/* REQUIRED */
-.info-card:nth-child(5){
+.terrain-loader {
+    border-top-color: #ffd166;
+}
+
+.terrain-footer,
+.terrain-format {
+    color: rgba(255, 231, 190, 0.52);
+}
+
+.elevation-context {
+    border-color: rgba(255, 209, 102, 0.18);
+    background: rgba(255, 184, 72, 0.075);
+}
+
+.bottom-panel {
+    border-color: rgba(255, 209, 102, 0.22);
     background:
-    linear-gradient(
-        145deg,
-        rgba(140,100,50,0.30),
-        rgba(255,255,255,0.04)
-    );
+        linear-gradient(
+            120deg,
+            rgba(153, 92, 28, 0.35),
+            rgba(255, 255, 255, 0.045)
+        );
 }
 
-/* RISK */
-.danger-card{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(180,140,40,0.32),
-        rgba(255,255,255,0.04)
-    ) !important;
+.requirement-dot {
+    color: var(--orange);
 }
 
-/* DETAIL */
-.detail-box{
-    width:100%;
-    padding:32px;
+.card-btn {
+    color: #2b1b0d;
+    background: linear-gradient(135deg, #fff3cf, #ffd166);
 }
 
-.detail-box h2{
-    font-size:28px;
-    margin-bottom:24px;
-
-    position:relative;
-    z-index:2;
+.card-btn:hover {
+    box-shadow: 0 8px 25px rgba(255, 190, 75, 0.25);
 }
 
-.detail-list{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-
-    position:relative;
-    z-index:2;
+.page-footer {
+    border-top-color: rgba(255, 220, 160, 0.14);
 }
 
-.detail-list div{
-    padding:18px 20px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.06);
-
-    border:1px solid rgba(255,255,255,0.08);
-
-    color:rgba(255,255,255,0.86);
-
-    transition:0.3s;
-
-    line-height:1.55;
+.page-footer a,
+.footer-mountain {
+    color: rgba(255, 231, 190, 0.72);
 }
 
-.detail-list div:hover{
-    transform:translateY(-3px);
-
-    background:rgba(255,255,255,0.10);
-}
-
-/* BOX COLORS */
-.logistics-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(160,110,55,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.rental-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(130,85,45,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.beginner-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(170,130,50,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.master-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(120,90,60,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.danger-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(160,90,50,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.firstaid-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(190,120,60,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   LOST ALONE
-========================= */
-
-.lost-alone-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(180,125,50,0.30),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,190,100,0.12);
-}
-
-.lost-alone-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,205,120,0.16),
-        transparent
-    );
-}
-
-
-/* =========================
-   LOST GROUP
-========================= */
-
-.lost-group-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(145,100,55,0.30),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,180,100,0.10);
-}
-
-.lost-group-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,190,110,0.15),
-        transparent
-    );
-}
-
-
-/* =========================
-   VOLCANIC ERUPTION
-========================= */
-
-.eruption-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(180,65,30,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,130,70,0.14);
-}
-
-.eruption-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,120,45,0.18),
-        transparent
-    );
-}
-
-
-/* =========================
-   EARTHQUAKE
-========================= */
-
-.earthquake-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(125,85,55,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(220,170,110,0.11);
-}
-
-.earthquake-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(220,170,110,0.15),
-        transparent
-    );
-}
-
-
-/* =========================
-   WIND & DUST
-========================= */
-
-.dust-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(175,125,55,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(255,205,120,0.12);
-}
-
-.dust-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(255,215,140,0.16),
-        transparent
-    );
-}
-
-
-/* =========================
-   POISONING
-========================= */
-
-.poisoning-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(120,75,65,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    border:1px solid rgba(230,150,120,0.12);
-}
-
-.poisoning-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(230,150,120,0.15),
-        transparent
-    );
-}
-
-
-/* BOTTOM */
-.bottom-panel{
-    width:100%;
-
-    padding:36px;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(180,140,40,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    gap:30px;
-}
-
-.panel-left h3{
-    font-size:30px;
-    margin-bottom:12px;
-}
-
-.panel-left p{
-    color:rgba(255,255,255,0.72);
-    line-height:1.8;
-}
-
-/* BUTTON */
-.card-btn{
-    padding:18px 30px;
-
-    border:none;
-    border-radius:20px;
-
-    background:
-    linear-gradient(
-        135deg,
-        #fff7ed,
-        #fde68a
-    );
-
-    color:#111827;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    transition:0.3s;
-}
-
-.card-btn:hover{
-    transform:translateY(-3px);
-
-    box-shadow:
-    0 8px 25px rgba(255,200,80,0.20);
-}
-
-/* RESPONSIVE */
-@media(max-width:1100px){
-
-    .main-container{
-        flex-direction:column;
-        padding:40px 25px;
+/* Keep the Golden Sunrise palette on smaller screens too. */
+@media (max-width: 700px) {
+    body {
+        background-attachment: scroll;
     }
 
-    .hero-section,
-    .info-section{
-        width:100%;
-    }
-
-    .hero-section{
-        position:relative;
-    }
-
-    .hero-section h1{
-        font-size:62px;
-    }
-
-    .info-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .detail-list{
-        grid-template-columns:1fr;
-    }
-
-    .bottom-panel{
-        flex-direction:column;
-        align-items:flex-start;
-    }
-}
-
-@media(max-width:700px){
-
-    .navbar{
-        padding:25px;
-    }
-
-    .hero-section h1{
-        font-size:46px;
-    }
-
-    .info-grid{
-        grid-template-columns:1fr;
-    }
-
-    .info-card,
-    .detail-box{
-        padding:24px;
-    }
-
-    .detail-box h2{
-        font-size:22px;
-    }
-
-    .panel-left h3{
-        font-size:24px;
-    }
-
-    .card-btn{
-        width:100%;
+    .hero-section {
+        background-position: 58% center;
     }
 }
