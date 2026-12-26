@@ -1,796 +1,572 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
+
+/* =========================================
+   ESCORT — PUNCAK JAYA
+   ARCTIC SUMMIT THEME
+   Base layout: rinjani.css
+========================================= */
+
+/* Import layout and component styles from Rinjani */
+@import url("./rinjani.css");
+
+/* =========================================
+   ARCTIC COLOR PALETTE
+========================================= */
+
+:root {
+    --emerald: #54c9ed;
+    --emerald-light: #a8eaff;
+    --teal: #39b9d8;
+    --cyan: #8be8ff;
+    --gold: #d8f5ff;
+    --orange: #8bc9e8;
+    --red: #ff879f;
+
+    --white: #f4fbff;
+    --muted: rgba(222, 241, 255, 0.7);
+
+    --glass: rgba(9, 27, 48, 0.72);
+    --glass-border: rgba(172, 224, 255, 0.17);
 }
 
-body{
-    min-height:100vh;
+/* =========================================
+   PAGE BACKGROUND
+========================================= */
 
+body {
     background:
-    linear-gradient(
-        rgba(6,14,25,0.76),
-        rgba(6,14,25,0.92)
-    ),
-    url("jaya.jpg");
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    background-attachment:fixed;
-
-    overflow-x:hidden;
-
-    color:white;
-    position:relative;
+        linear-gradient(
+            115deg,
+            rgba(3, 13, 30, 0.91),
+            rgba(7, 29, 52, 0.84),
+            rgba(4, 16, 36, 0.93)
+        ),
+        url("jaya.jpg") center / cover fixed no-repeat;
 }
 
+/* =========================================
+   ARCTIC AMBIENT LIGHT
+========================================= */
 
-/* =========================
-   BLUR
-========================= */
-
-.bg-blur{
-    position:absolute;
-    border-radius:50%;
-    filter:blur(120px);
-    pointer-events:none;
+.blur1 {
+    background: rgba(63, 190, 245, 0.2);
 }
 
-.blur1{
-    width:340px;
-    height:340px;
-
-    background:rgba(80,190,255,0.12);
-
-    top:-120px;
-    left:-120px;
+.blur2 {
+    background: rgba(128, 222, 255, 0.17);
 }
 
-.blur2{
-    width:360px;
-    height:360px;
-
-    background:rgba(130,210,255,0.10);
-
-    bottom:-120px;
-    right:-120px;
+.ambient-particle {
+    width: 4px;
+    height: 4px;
+    background: #e2f8ff;
+    box-shadow: 0 0 13px rgba(174, 232, 255, 0.95);
 }
 
+.logo:hover {
+    filter: drop-shadow(0 0 13px rgba(133, 220, 255, 0.55));
+}
 
-/* =========================
+/* =========================================
    NAVBAR
-========================= */
+========================================= */
 
-.navbar{
-    width:100%;
-    padding:30px 70px;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    position:relative;
-    z-index:10;
+.navbar {
+    border-bottom-color: rgba(190, 232, 255, 0.1);
+    background: rgba(4, 18, 38, 0.48);
 }
 
-.logo{
-    font-size:30px;
-    font-weight:700;
-    letter-spacing:2px;
+.status-dot {
+    background: #83e5ff;
+    box-shadow: 0 0 12px rgba(131, 229, 255, 0.85);
 }
 
-.nav-right{
-    display:flex;
-    align-items:center;
-    gap:18px;
+.back-btn:hover {
+    background: rgba(74, 184, 229, 0.17);
+    border-color: rgba(151, 224, 255, 0.5);
 }
 
-.user-name{
-    color:rgba(255,255,255,0.72);
+/* =========================================
+   HERO — ARCTIC SUMMIT
+========================================= */
+
+.hero-section {
+    background:
+        url("jaya.jpg") center 45% / cover no-repeat;
+    border-color: rgba(187, 231, 255, 0.18);
 }
 
-.back-btn{
-    text-decoration:none;
-    color:white;
-
-    padding:12px 22px;
-
-    border-radius:16px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    backdrop-filter:blur(14px);
-
-    transition:0.3s;
+.hero-background {
+    background:
+        linear-gradient(
+            90deg,
+            rgba(3, 15, 34, 0.96) 0%,
+            rgba(5, 27, 49, 0.8) 43%,
+            rgba(8, 36, 60, 0.18) 100%
+        );
 }
 
-.back-btn:hover{
-    background:rgba(255,255,255,0.14);
-    transform:translateY(-2px);
+.hero-overlay {
+    background:
+        linear-gradient(
+            0deg,
+            rgba(2, 14, 31, 0.78),
+            transparent 48%
+        );
 }
 
-
-/* =========================
-   MAIN
-========================= */
-
-.main-container{
-    width:100%;
-    min-height:85vh;
-
-    display:flex;
-    justify-content:space-between;
-    align-items:flex-start;
-
-    gap:50px;
-
-    padding:0 70px 70px;
-
-    position:relative;
-    z-index:2;
+.hero-location {
+    color: rgba(222, 245, 255, 0.8);
 }
 
-
-/* =========================
-   LEFT
-========================= */
-
-.hero-section{
-    width:32%;
-    position:sticky;
-    top:30px;
+.location-line {
+    background: var(--emerald-light);
+    box-shadow: 0 0 13px var(--cyan);
 }
 
-.small-text{
-    color:#bae6fd;
-
-    letter-spacing:3px;
-    font-size:13px;
-
-    margin-bottom:22px;
+.location-separator {
+    color: #b8eaff;
 }
 
-.hero-section h1{
-    font-size:88px;
-    line-height:1.02;
-
-    margin-bottom:34px;
+.hero-eyebrow {
+    color: #b7edff;
 }
 
-
-/* =========================
-   BUTTONS
-========================= */
-
-.hero-buttons{
-    display:flex;
-    gap:16px;
-    flex-wrap:wrap;
+.hero-content h1 span {
+    color: var(--emerald-light);
+    text-shadow: 0 0 45px rgba(99, 204, 255, 0.35);
 }
 
-.primary-btn{
-    padding:16px 28px;
+.hero-description {
+    color: rgba(233, 247, 255, 0.78);
+}
 
-    border:none;
-    border-radius:18px;
+.primary-btn {
+    color: #08253b;
+    background: linear-gradient(120deg, #d7f6ff, #75d8f4);
+    box-shadow: 0 10px 30px rgba(77, 191, 237, 0.2);
+}
+
+.primary-btn:hover {
+    box-shadow: 0 15px 35px rgba(77, 191, 237, 0.34);
+}
+
+.hero-tag {
+    border-color: rgba(190, 232, 255, 0.2);
+    background: rgba(220, 245, 255, 0.08);
+}
+
+.tag-icon {
+    color: #a5eaff;
+}
+
+.hero-stat strong span {
+    color: var(--emerald-light);
+}
+
+.hero-stat small {
+    color: rgba(224, 243, 255, 0.65);
+}
+
+.hero-scroll span {
+    background: var(--emerald-light);
+}
+
+/* =========================================
+   SECTION HEADINGS
+========================================= */
+
+.section-eyebrow {
+    color: var(--emerald-light);
+}
+
+.section-heading h2 span,
+.weather-heading h2 span {
+    color: var(--emerald-light);
+}
+
+.section-heading p,
+.weather-heading > div > p {
+    color: var(--muted);
+}
+
+.section-mark {
+    color: rgba(214, 240, 255, 0.42);
+}
+
+/* =========================================
+   OVERVIEW CARDS
+========================================= */
+
+.info-card {
+    border-color:
+        color-mix(in srgb, var(--card-accent) 28%, transparent);
+}
+
+.weather-summary-card {
+    --card-accent: #b9edff;
+}
+
+.temperature-summary-card {
+    --card-accent: #69d8ff;
+}
+
+.elevation-summary-card {
+    --card-accent: #d8f4ff;
+}
+
+.difficulty-summary-card {
+    --card-accent: #9bc9ff;
+}
+
+.equipment-summary-card {
+    --card-accent: #8be8e8;
+}
+
+.risk-summary-card {
+    --card-accent: #ff91a9;
+}
+
+/* =========================================
+   BMKG WEATHER DASHBOARD
+========================================= */
+
+.weather-section {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(13, 51, 81, 0.82),
+            rgba(5, 22, 45, 0.91)
+        );
+
+    border-color: rgba(126, 211, 255, 0.22);
+}
+
+.bmkg-symbol {
+    color: #a6eaff;
+    background: rgba(91, 194, 238, 0.15);
+}
+
+.weather-current,
+.weather-forecast {
+    background: rgba(3, 17, 38, 0.48);
+    border-color: rgba(181, 225, 255, 0.13);
+}
+
+.weather-live {
+    color: #a6ebff;
+}
+
+.weather-condition-icon {
+    color: #c8f2ff;
 
     background:
-    linear-gradient(
-        135deg,
-        #0284c7,
-        #67e8f9
-    );
+        radial-gradient(
+            circle,
+            rgba(122, 215, 255, 0.2),
+            rgba(122, 215, 255, 0.025)
+        );
 
-    color:white;
+    border-color: rgba(153, 224, 255, 0.22);
+    filter: drop-shadow(0 0 13px rgba(122, 215, 255, 0.3));
+}
 
-    font-weight:600;
+.weather-temperature span {
+    color: #b7edff;
+}
+
+.forecast-label {
+    color: #a5eaff;
+}
+
+.forecast-period {
+    color: rgba(224, 244, 255, 0.72);
+    border-color: rgba(176, 226, 255, 0.15);
+}
+
+.weather-metric {
+    background: rgba(198, 235, 255, 0.055);
+    border-color: rgba(198, 235, 255, 0.09);
+}
+
+/* =========================================
+   FORECAST ITEMS
+========================================= */
+
+.forecast-item {
+    border-color: rgba(186, 226, 255, 0.1);
+    background: rgba(190, 230, 255, 0.045);
+}
+
+.forecast-icon {
+    color: #bceeff;
+}
+
+.forecast-temp {
+    color: #d4f4ff;
+}
+
+.forecast-placeholder {
+    color: rgba(224, 243, 255, 0.65);
+}
+
+.retry-btn {
+    color: #09263c;
+    background: linear-gradient(120deg, #d7f6ff, #75d8f4);
+}
+
+/* =========================================
+   WEATHER FOOTER AND DISCLAIMER
+========================================= */
+
+.weather-source a {
+    color: #a9eaff;
+}
+
+.weather-footer > p {
+    color: rgba(220, 241, 255, 0.55);
+}
+
+.weather-disclaimer {
+    border-color: rgba(149, 218, 255, 0.16);
+    background: rgba(100, 180, 225, 0.08);
+}
+
+.weather-disclaimer > span {
+    color: #a6eaff;
+}
+
+.elevation-context {
+    border-color: rgba(157, 221, 255, 0.17);
+    background: rgba(116, 192, 231, 0.08);
+}
+
+.elevation-context-icon {
+    color: #b8efff;
+}
+
+.context-label {
+    color: #a6eaff;
+}
+
+/* =========================================
+   DETAIL BOXES
+========================================= */
+
+.detail-box {
+    border-color:
+        color-mix(in srgb, var(--box-accent) 28%, transparent);
+}
+
+.logistics-box {
+    --box-accent: #80dfff;
+}
+
+.rental-box {
+    --box-accent: #c1eaff;
+}
+
+.beginner-box {
+    --box-accent: #9de5d8;
+}
+
+.master-box {
+    --box-accent: #8dbfff;
+}
+
+.danger-box {
+    --box-accent: #ff91a9;
+}
+
+.firstaid-box {
+    --box-accent: #9bdcff;
+}
+
+.lost-alone-box {
+    --box-accent: #76dce8;
+}
+
+.lost-group-box {
+    --box-accent: #9bbcff;
+}
+
+.eruption-box {
+    --box-accent: #80cfff;
+}
+
+.landslide-box {
+    --box-accent: #b9d9ef;
+}
+
+.earthquake-box {
+    --box-accent: #a8c8ff;
+}
+
+.poisoning-box {
+    --box-accent: #b7b8ed;
+}
+
+/* =========================================
+   BOTTOM SLEEPING BAG PANEL
+========================================= */
+
+.bottom-panel {
+    background:
+        linear-gradient(
+            115deg,
+            rgba(22, 91, 125, 0.62),
+            rgba(14, 43, 72, 0.84) 60%,
+            rgba(6, 24, 47, 0.92)
+        );
+
+    border-color: rgba(140, 220, 255, 0.28);
+}
+
+.bottom-panel::before {
+    background: rgba(91, 198, 245, 0.2);
+}
+
+.panel-eyebrow {
+    color: #b8edff;
+}
+
+.requirement-dot {
+    color: #a9eaff;
+    text-shadow: 0 0 12px rgba(143, 224, 255, 0.75);
+}
+
+.bottom-panel-content p {
+    color: rgba(229, 246, 255, 0.75);
+}
+
+.card-btn {
+    color: #08263d;
+    background: linear-gradient(120deg, #e0f8ff, #8bdcf5);
+    box-shadow: 0 8px 25px rgba(99, 202, 244, 0.18);
+}
+
+.card-btn:hover {
+    box-shadow: 0 13px 30px rgba(99, 202, 244, 0.32);
+}
+
+/* =========================================
+   FOOTER
+========================================= */
+
+.footer-brand strong {
+    color: var(--emerald-light);
+}
+
+.footer-brand span,
+.footer-mountain {
+    color: rgba(218, 241, 255, 0.5);
+}
+
+.page-footer {
+    border-top-color: rgba(184, 228, 255, 0.12);
+}
+
+.page-footer > a:hover {
+    color: var(--emerald-light);
+}
+
+/* =========================================
+   INTERACTIVE 3D TERRAIN
+========================================= */
+
+.terrain-glass-panel {
+    border-color: rgba(143, 220, 255, 0.24);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(15, 57, 88, 0.82),
+            rgba(5, 23, 48, 0.93)
+        );
 
     box-shadow:
-    0 0 24px rgba(56,189,248,0.22);
+        0 25px 65px rgba(0, 0, 0, 0.25),
+        inset 0 1px rgba(255, 255, 255, 0.07);
 }
 
-.glass-btn{
-    padding:16px 26px;
-
-    border:none;
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    color:white;
-
-    backdrop-filter:blur(14px);
+.terrain-status {
+    color: #a8eaff;
 }
 
-
-/* =========================
-   RIGHT
-========================= */
-
-.info-section{
-    width:64%;
-
-    display:flex;
-    flex-direction:column;
-    gap:24px;
+.terrain-format,
+.terrain-footer {
+    color: rgba(221, 243, 255, 0.5);
 }
 
-
-/* =========================
-   GRID
-========================= */
-
-.info-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-    gap:22px;
-}
-
-
-/* =========================
-   CARD BASE
-========================= */
-
-.info-card,
-.detail-box,
-.bottom-panel{
-    position:relative;
-    overflow:hidden;
-
-    border-radius:32px;
-
-    backdrop-filter:blur(20px);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    box-shadow:
-    0 10px 40px rgba(0,0,0,0.22);
-
-    transition:0.35s;
-}
-
-.info-card::before,
-.detail-box::before,
-.bottom-panel::before{
-    content:"";
-
-    position:absolute;
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    top:-100px;
-    right:-100px;
-
-    opacity:0.45;
-
-    pointer-events:none;
-}
-
-.info-card:hover,
-.detail-box:hover,
-.bottom-panel:hover{
-    transform:translateY(-5px);
-}
-
-
-/* =========================
-   INFO CARD
-========================= */
-
-.info-card{
-    padding:28px;
-}
-
-.info-card span{
-    font-size:32px;
-    margin-bottom:18px;
-    display:block;
-
-    position:relative;
-    z-index:2;
-}
-
-.info-card h3{
-    font-size:26px;
-    margin-bottom:8px;
-
-    position:relative;
-    z-index:2;
-}
-
-.info-card p{
-    color:rgba(255,255,255,0.72);
-
-    position:relative;
-    z-index:2;
-}
-
-
-/* =========================
-   INFO CARD COLORS
-========================= */
-
-.info-card:nth-child(1){
+.terrain-viewport {
     background:
-    linear-gradient(
-        145deg,
-        rgba(80,190,255,0.24),
-        rgba(255,255,255,0.04)
-    );
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(69, 159, 207, 0.3),
+            rgba(4, 17, 39, 0.97) 75%
+        );
+
+    border-color: rgba(147, 219, 255, 0.17);
 }
 
-.info-card:nth-child(2){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(70,160,220,0.26),
-        rgba(255,255,255,0.04)
-    );
+.terrain-loading {
+    background: rgba(4, 19, 40, 0.76);
 }
 
-.info-card:nth-child(3){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(100,150,190,0.28),
-        rgba(255,255,255,0.04)
-    );
+.terrain-loader {
+    border-top-color: #a8eaff;
 }
 
-.info-card:nth-child(4){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(60,120,180,0.28),
-        rgba(255,255,255,0.04)
-    );
+.terrain-buttons button {
+    color: #b5edff;
+    border-color: rgba(143, 220, 255, 0.27);
+    background: rgba(193, 234, 255, 0.07);
 }
 
-.info-card:nth-child(5){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(30,110,170,0.30),
-        rgba(255,255,255,0.04)
-    );
+.terrain-buttons button:hover:not(:disabled) {
+    background: rgba(77, 180, 229, 0.2);
+    border-color: #a8eaff;
 }
 
-.danger-card{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(180,60,80,0.32),
-        rgba(255,255,255,0.04)
-    ) !important;
+.terrain-footer {
+    border-top-color: rgba(189, 230, 255, 0.12);
 }
 
-
-/* =========================
-   DETAIL BOX
-========================= */
-
-.detail-box{
-    width:100%;
-    padding:32px;
-}
-
-.detail-box h2{
-    font-size:28px;
-    margin-bottom:24px;
-
-    position:relative;
-    z-index:2;
-}
-
-.detail-list{
-    display:grid;
-    grid-template-columns:repeat(2,1fr);
-    gap:18px;
-
-    position:relative;
-    z-index:2;
-}
-
-.detail-list div{
-    padding:18px 20px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.06);
-
-    border:1px solid rgba(255,255,255,0.08);
-
-    color:rgba(255,255,255,0.86);
-
-    line-height:1.55;
-
-    transition:0.3s;
-}
-
-.detail-list div:hover{
-    transform:translateY(-3px);
-
-    background:rgba(255,255,255,0.10);
-}
-
-
-/* =========================
-   EXISTING BOX COLORS
-========================= */
-
-.logistics-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(40,120,180,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.rental-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(60,140,200,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.beginner-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(50,160,210,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.master-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(70,100,190,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.danger-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(170,65,75,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.firstaid-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(80,120,220,0.28),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   LOST ALONE
-========================= */
-
-.lost-alone-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(20,120,150,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.lost-alone-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(80,220,255,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   LOST GROUP
-========================= */
-
-.lost-group-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(35,100,165,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.lost-group-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(100,200,255,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   ROCKFALL
-========================= */
-
-.rockfall-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(100,95,90,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.rockfall-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(190,190,190,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   ICEFALL / CREVASSE
-========================= */
-
-.icefall-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(40,145,190,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.icefall-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(130,230,255,0.16),
-        transparent
-    );
-}
-
-
-/* =========================
-   EXTREME WEATHER
-========================= */
-
-.weather-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(80,100,170,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.weather-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(150,190,255,0.15),
-        transparent
-    );
-}
-
-
-/* =========================
-   EARTHQUAKE
-========================= */
-
-.earthquake-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(75,75,110,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.earthquake-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(170,180,230,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   POISONING
-========================= */
-
-.poisoning-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(105,55,105,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-.poisoning-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(220,130,220,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   BOTTOM
-========================= */
-
-.bottom-panel{
-    width:100%;
-
-    padding:36px;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(30,120,190,0.32),
-        rgba(255,255,255,0.04)
-    );
-
-    display:flex;
-    justify-content:space-between;
-    align-items:center;
-
-    gap:30px;
-}
-
-.panel-left h3{
-    font-size:30px;
-    margin-bottom:12px;
-}
-
-.panel-left p{
-    color:rgba(255,255,255,0.72);
-    line-height:1.8;
-}
-
-
-/* =========================
-   BUTTON
-========================= */
-
-.card-btn{
-    padding:18px 30px;
-
-    border:none;
-    border-radius:20px;
-
-    background:
-    linear-gradient(
-        135deg,
-        #ecfeff,
-        #7dd3fc
-    );
-
-    color:#082f49;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    transition:0.3s;
-}
-
-.card-btn:hover{
-    transform:translateY(-3px);
-
-    box-shadow:
-    0 8px 25px rgba(80,190,255,0.20);
-}
-
-
-/* =========================
-   RESPONSIVE
-========================= */
-
-@media(max-width:1100px){
-
-    .main-container{
-        flex-direction:column;
-        padding:40px 25px;
+/* =========================================
+   RESPONSIVE TERRAIN
+========================================= */
+
+@media (max-width: 700px) {
+    .hero-section {
+        background-position: 58% center;
     }
 
-    .hero-section,
-    .info-section{
-        width:100%;
+    .hero-background {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(3, 15, 34, 0.94),
+                rgba(5, 27, 49, 0.62)
+            );
     }
 
-    .hero-section{
-        position:relative;
-    }
-
-    .hero-section h1{
-        font-size:62px;
-    }
-
-    .info-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-    .detail-list{
-        grid-template-columns:1fr;
-    }
-
-    .bottom-panel{
-        flex-direction:column;
-        align-items:flex-start;
+    .terrain-viewport {
+        background:
+            radial-gradient(
+                ellipse at 50% 45%,
+                rgba(69, 159, 207, 0.25),
+                rgba(4, 17, 39, 0.97) 75%
+            );
     }
 }
 
+/* =========================================
+   ACCESSIBILITY
+========================================= */
 
-@media(max-width:700px){
-
-    .navbar{
-        padding:25px;
+@media (prefers-reduced-motion: reduce) {
+    .ambient-particle,
+    .bg-blur,
+    .weather-condition-icon {
+        animation: none !important;
     }
-
-    .nav-right{
-        gap:10px;
-    }
-
-    .user-name{
-        font-size:13px;
-    }
-
-    .back-btn{
-        padding:10px 15px;
-    }
-
-    .hero-section h1{
-        font-size:46px;
-    }
-
-    .info-grid{
-        grid-template-columns:1fr;
-    }
-
-    .info-card,
-    .detail-box{
-        padding:24px;
-    }
-
-    .detail-box h2{
-        font-size:22px;
-    }
-
-    .panel-left h3{
-        font-size:24px;
-    }
-
-    .card-btn{
-        width:100%;
-    }
-
 }
