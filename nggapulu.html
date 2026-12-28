@@ -1,401 +1,1286 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#071522">
 
-<title>Ngga Pulu | ESCORT</title>
+    <title>Ngga Pulu | ESCORT</title>
 
-<link rel="stylesheet" href="nggapulu.css">
+    <link rel="stylesheet" href="nggapulu.css">
 
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
+
 <body>
 
-<!-- BLUR -->
-<div class="bg-blur blur1"></div>
-<div class="bg-blur blur2"></div>
+    <!-- ATMOSPHERE -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="particle-layer" id="particles"></div>
 
-
-<!-- NAVBAR -->
-<nav class="navbar">
-
-    <div class="logo">
-        ESCORT
-    </div>
-
-    <div class="nav-right">
-
-        <span class="user-name">
-            Ngga Pulu
-        </span>
-
-        <a href="dashboard.html" class="back-btn">
-            ← Back
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo" aria-label="ESCORT Home">
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+            >
         </a>
 
-    </div>
+        <div class="nav-right">
+            <span class="mountain-label">
+                <span class="status-dot"></span>
+                MOUNTAIN PROFILE
+            </span>
 
-</nav>
-
-
-<!-- MAIN -->
-<section class="main-container">
-
-
-    <!-- LEFT -->
-    <div class="hero-section">
-
-        <p class="small-text">
-            PAPUA, INDONESIA • 4,862 MASL
-        </p>
-
-        <h1>
-            Ngga <br>
-            Pulu
-        </h1>
-
-        <div class="hero-buttons">
-
-            <button class="primary-btn">
-                Legendary Ice Peak
-            </button>
-
-            <button class="glass-btn">
-                Extreme Elevation
-            </button>
-
+            <a href="dashboard.html" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
         </div>
-
-    </div>
-
-
-    <!-- RIGHT -->
-    <div class="info-section">
-
-
-        <!-- INFO GRID -->
-        <div class="info-grid">
-
-            <div class="info-card">
-                <span>🌨</span>
-                <h3>Cold & Snowy</h3>
-                <p>Weather</p>
-            </div>
-
-            <div class="info-card">
-                <span>🌡</span>
-                <h3>-5°C</h3>
-                <p>Temperature</p>
-            </div>
-
-            <div class="info-card">
-                <span>⛰</span>
-                <h3>4,862 MASL</h3>
-                <p>Elevation</p>
-            </div>
-
-            <div class="info-card">
-                <span>🧗</span>
-                <h3>Extreme</h3>
-                <p>Difficulty</p>
-            </div>
-
-            <div class="info-card">
-                <span>🎒</span>
-                <h3>Required</h3>
-                <p>Sleeping Bag</p>
-            </div>
-
-            <div class="info-card danger-card">
-                <span>⚠</span>
-                <h3>VERY HIGH</h3>
-                <p>Hypothermia Risk</p>
-            </div>
-
-        </div>
-
-
-        <!-- LOGISTICS -->
-        <div class="detail-box logistics-box">
-
-            <h2>🎒 Required Equipment</h2>
-
-            <div class="detail-list">
-
-                <div>🧥 Extreme-Cold-Weather Jacket</div>
-                <div>🥾 Mountaineering Boots</div>
-                <div>🧤 Insulated Gloves</div>
-                <div>🧢 Warm Head Covering</div>
-                <div>🕶 Ice / Snow Protection</div>
-                <div>🔥 Sodium Acetate Sleeping Bag</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- RENTAL -->
-        <div class="detail-box rental-box">
-
-            <h2>🏕 Basecamp Rentals</h2>
-
-            <div class="detail-list">
-
-                <div>💰 Sodium Acetate Sleeping Bag</div>
-                <div>🧥 Cold-Weather Jacket</div>
-                <div>🔦 Headlamp</div>
-                <div>⛺ High-Altitude Tent</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- BEGINNER -->
-        <div class="detail-box beginner-box">
-
-            <h2>👶 Beginner Recommendations</h2>
-
-            <div class="detail-list">
-
-                <div>🛌 Sleeping Bag Required</div>
-                <div>🧥 Protection Against Extreme Cold</div>
-                <div>🩹 Complete First Aid Kit</div>
-                <div>🥤 Adequate Water and Energy Supplies</div>
-                <div>🍫 High-Calorie Emergency Food</div>
-                <div>🔦 Headlamp / Flashlight</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- MASTER -->
-        <div class="detail-box master-box">
-
-            <h2>🧗 Advanced Recommendations</h2>
-
-            <div class="detail-list">
-
-                <div>🛌 Sleeping Bag Required</div>
-                <div>🎒 Complete Mountaineering Equipment</div>
-                <div>🧗 Technical Climbing Equipment</div>
-                <div>⚠ High-Altitude Experience Required</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- NOTICE -->
-        <div class="detail-box danger-box">
-
-            <h2>⚠ Important Safety Notice</h2>
-
-            <div class="detail-list">
-
-                <div>🏔 Extreme-Altitude Environment</div>
-                <div>❄ Exposure to Ice and Freezing Snow</div>
-                <div>🧗 Difficult Technical Terrain</div>
-                <div>🌪 Rapid Weather Changes</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- HYPOTHERMIA -->
-        <div class="detail-box firstaid-box">
-
-            <h2>🚑 Hypothermia First Aid</h2>
-
-            <div class="detail-list">
-
-                <div>❄ Recognize Shivering and Confusion</div>
-                <div>🛑 Move to a Sheltered Area</div>
-                <div>🧥 Add Warm, Dry Layers of Clothing</div>
-                <div>🛌 Use a Sleeping Bag</div>
-                <div>🔥 Warm the Body Gradually</div>
-                <div>🚨 Contact the Search and Rescue (SAR) Team</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- LOST ALONE -->
-        <div class="detail-box lost-alone-box">
-
-            <h2>🧭 Getting Lost While Hiking Alone</h2>
-
-            <div class="detail-list">
-
-                <div>🛑 Stop and Avoid Wandering Aimlessly</div>
-                <div>🔙 Turn Back Only if You Can Clearly Recognize the Trail</div>
-                <div>📍 Mark Your Last Known Location</div>
-                <div>📱 Try Calling or Using an Emergency Communication Channel</div>
-                <div>🏕 Stay in a Sheltered and Visible Area</div>
-                <div>💧 Conserve Water, Food, and Energy</div>
-                <div>🔦 Use Light or Sound to Signal Your Location</div>
-                <div>❄ Avoid Crossing Unknown Snow or Ice Terrain</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- LOST GROUP -->
-        <div class="detail-box lost-group-box">
-
-            <h2>👥 Getting Lost While Hiking in a Group</h2>
-
-            <div class="detail-list">
-
-                <div>🛑 Stop the Entire Group</div>
-                <div>👥 Make Sure Everyone Stays Together</div>
-                <div>🩹 Check for Injuries or Exhaustion</div>
-                <div>📍 Mark the Last Known Position on the Trail</div>
-                <div>🧭 Turn Back Only Along a Clearly Identifiable Safe Route</div>
-                <div>📱 Try All Available Communication Methods</div>
-                <div>🏕 Stay Together if the Route Is Unknown</div>
-                <div>💧 Distribute Water and Food Carefully</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- AVALANCHE -->
-        <div class="detail-box avalanche-box">
-
-            <h2>❄ Avalanches and Ice Falls</h2>
-
-            <div class="detail-list">
-
-                <div>⚠ Watch for Unstable Snow and Ice</div>
-                <div>🛑 Stop When Avalanche Risk Increases</div>
-                <div>🏃 Move Away from Dangerous Areas if It Is Safe</div>
-                <div>🧗 Avoid Exposed Icefall Zones</div>
-                <div>👥 Stay Together as a Group</div>
-                <div>🧭 Follow a Known Safe Route</div>
-                <div>📍 Remember the Last Known Safe Location</div>
-                <div>🚨 Contact the SAR Team if Communication Is Available</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- ROCKFALL -->
-        <div class="detail-box rockfall-box">
-
-            <h2>🪨 Rockfalls and Unstable Terrain</h2>
-
-            <div class="detail-list">
-
-                <div>⚠ Watch for Loose Rocks Above the Trail</div>
-                <div>🛑 Avoid Stopping Beneath Unstable Cliffs</div>
-                <div>🪖 Protect Your Head from Falling Objects</div>
-                <div>🏃 Move Away from Dangerous Zones if It Is Safe</div>
-                <div>🧗 Avoid Unstable Climbing Sections</div>
-                <div>👥 Stay Together as a Group</div>
-                <div>🛤 Check the Route Before Continuing</div>
-                <div>🚨 Contact the SAR Team if the Route Becomes Unsafe</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- WHITEOUT -->
-        <div class="detail-box whiteout-box">
-
-            <h2>🌨 Whiteout and Extreme Weather</h2>
-
-            <div class="detail-list">
-
-                <div>🛑 Stop When Visibility Becomes Extremely Poor</div>
-                <div>🧭 Do Not Continue into Unknown Terrain</div>
-                <div>👥 Stay Close to Your Group</div>
-                <div>🏕 Move to a Sheltered Location if Possible</div>
-                <div>🧥 Protect Yourself from Wind and Cold</div>
-                <div>📍 Mark Your Current Safe Location</div>
-                <div>📱 Try to Contact Emergency Services</div>
-                <div>🚨 Follow Instructions from SAR Teams or Authorities</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- POISONING -->
-        <div class="detail-box poisoning-box">
-
-            <h2>☠️ Suspected Poisoning</h2>
-
-            <div class="detail-list">
-
-                <div>🛑 Stop Consuming the Suspected Food or Substance</div>
-                <div>🚫 Do Not Force the Person to Vomit</div>
-                <div>🧪 Keep the Suspected Food or Plant for Identification</div>
-                <div>💧 Do Not Give Anything by Mouth if the Person Is Unconscious</div>
-                <div>📱 Contact Medical Assistance / SAR as Soon as Possible</div>
-                <div>👀 Monitor Breathing and Consciousness</div>
-                <div>⚫ Activated Charcoal Is Not a Universal Antidote</div>
-                <div>🚨 Use It Only When Specifically Advised by a Medical Professional</div>
-
-            </div>
-
-        </div>
-
-
-        <!-- FINAL -->
-        <div class="bottom-panel">
-
-            <div class="panel-left">
-
-                <h3>
-                    🔴 Sodium Acetate Sleeping Bag:
-                    REQUIRED
-                </h3>
-
-                <p>
-                    Extreme elevation, snowy conditions,
-                    freezing temperatures, and harsh mountain
-                    environments make thermal protection
-                    critically important.
+    </nav>
+
+    <main class="page-container">
+
+        <!-- HERO -->
+        <section class="hero-section reveal">
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-location">
+                    <span class="location-line"></span>
+                    PAPUA HIGHLANDS, INDONESIA
+                    <span class="location-separator">•</span>
+                    4,862 M ABOVE SEA LEVEL
+                </div>
+
+                <p class="hero-eyebrow">THE GLACIAL HIGHLANDS</p>
+
+                <h1>
+                    Ngga
+                    <span>Pulu.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover one of the remarkable high-altitude peaks
+                    of the Sudirman Range in Papua. Explore its rugged
+                    terrain, understand the mountain environment, and
+                    prepare carefully for an expedition in remote
+                    high-altitude conditions.
                 </p>
 
+                <div class="hero-actions">
+                    <a href="#mountain-overview" class="primary-btn">
+                        Explore Mountain <span>↘</span>
+                    </a>
+
+                    <div class="hero-tag">
+                        <span class="tag-icon">❄</span>
+                        HIGH-ALTITUDE ENVIRONMENT
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+
+                    <div class="hero-stat">
+                        <strong>4,862<span>m</span></strong>
+                        <small>SUMMIT ELEVATION</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>EXTREME</strong>
+                        <small>EXPEDITION DIFFICULTY</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>PAPUA</strong>
+                        <small>INDONESIA</small>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="hero-scroll">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+        </section>
+
+
+        <!-- INTERACTIVE 3D TERRAIN -->
+        <section class="terrain-section content-section reveal" id="nggapulu-terrain">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">01 / INTERACTIVE TERRAIN</span>
+                    <h2>Explore Ngga Pulu <span>in 3D</span></h2>
+                    <p>
+                        Explore the mountain terrain through an interactive
+                        3D model.
+                    </p>
+                </div>
+
+                <div class="section-mark">3D TERRAIN / NGGA PULU</div>
+            </div>
+
+            <div class="terrain-glass-panel">
+
+                <div class="terrain-toolbar">
+                    <div class="terrain-status">
+                        <span class="status-dot"></span>
+                        <span id="terrain-status">INITIALIZING 3D VIEWER</span>
+                    </div>
+
+                    <span class="terrain-format">GLB MODEL · THREE.JS</span>
+                </div>
+
+                <div class="terrain-viewport" id="nggapulu3dCanvas">
+
+                    <div class="terrain-loading" id="terrain-loading">
+                        <div class="terrain-loader"></div>
+                        <strong>Loading Ngga Pulu Terrain</strong>
+                        <span id="terrain-progress">Preparing 3D model...</span>
+                    </div>
+
+                </div>
+
+                <div class="terrain-controls">
+
+                    <div class="terrain-instructions">
+                        <strong>Navigation Controls</strong>
+                        <span>Drag to rotate · Scroll to zoom · Right-click to pan</span>
+                    </div>
+
+                    <div class="terrain-buttons">
+                        <button type="button" id="terrain-zoom-out" aria-label="Zoom out" disabled>−</button>
+                        <button type="button" id="terrain-zoom-in" aria-label="Zoom in" disabled>+</button>
+                        <button type="button" id="terrain-rotate" aria-label="Toggle automatic rotation" disabled>360°</button>
+                        <button type="button" id="terrain-reset" disabled>Reset View</button>
+                    </div>
+
+                </div>
+
+                <div class="terrain-footer">
+                    <span>GEOGRAPHIC TERRAIN VISUALIZATION</span>
+                    <span>MODEL SOURCE: LOCAL GLB ASSET</span>
+                </div>
+
+            </div>
+        </section>
+
+
+        <!-- MOUNTAIN OVERVIEW -->
+        <section class="content-section" id="mountain-overview">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">02 / MOUNTAIN PROFILE</span>
+                    <h2>Mountain <span>Overview</span></h2>
+                    <p>Essential information before your Ngga Pulu expedition.</p>
+                </div>
+
+                <div class="section-mark">NGGA PULU / 02</div>
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card weather-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🌨️</span>
+                        <span class="card-code">01</span>
+                    </div>
+                    <h3 id="overview-weather">Waiting for data</h3>
+                    <p>Regional weather forecast</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card temperature-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🌡️</span>
+                        <span class="card-code">02</span>
+                    </div>
+                    <h3 id="overview-temperature">--°C</h3>
+                    <p>Regional air temperature</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card elevation-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">⛰️</span>
+                        <span class="card-code">03</span>
+                    </div>
+                    <h3>4,862 m</h3>
+                    <p>Summit elevation</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card difficulty-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🧗</span>
+                        <span class="card-code">04</span>
+                    </div>
+                    <h3>Extreme</h3>
+                    <p>Expedition difficulty</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card equipment-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🎒</span>
+                        <span class="card-code">05</span>
+                    </div>
+                    <h3>Required</h3>
+                    <p>ESCORT sleeping bag rule</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card risk-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">⚠️</span>
+                        <span class="card-code">06</span>
+                    </div>
+                    <h3>Very High</h3>
+                    <p>Hypothermia risk awareness</p>
+                    <span class="card-accent"></span>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- BMKG WEATHER DASHBOARD -->
+        <section class="weather-section reveal" id="weather-dashboard">
+
+            <div class="weather-heading">
+                <div>
+                    <span class="section-eyebrow">03 / WEATHER MONITORING</span>
+                    <h2>BMKG Weather <span>Dashboard</span></h2>
+                    <p>Regional forecast data for the area around Ngga Pulu.</p>
+                </div>
+
+                <div class="bmkg-brand">
+                    <span class="bmkg-symbol">◉</span>
+                    <div>
+                        <strong>BMKG</strong>
+                        <small>OFFICIAL WEATHER DATA</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weather-main-card">
+
+                <div class="weather-current">
+                    <div class="weather-current-top">
+                        <span class="weather-live">
+                            <span class="status-dot"></span>
+                            FORECAST DATA
+                        </span>
+                        <span class="weather-location" id="weather-location">
+                            Tembagapura, Papua Tengah
+                        </span>
+                    </div>
+
+                    <div class="weather-current-content">
+                        <div class="weather-condition-icon" id="weather-icon">☀️</div>
+
+                        <div class="weather-current-text">
+                            <h3 id="weather-description">Loading forecast...</h3>
+                            <p id="weather-time">Waiting for BMKG data</p>
+                        </div>
+
+                        <div class="weather-temperature">
+                            <strong id="weather-temperature">--°</strong>
+                            <span>C</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-metrics">
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">💧</span>
+                            <div>
+                                <small>Humidity</small>
+                                <strong id="weather-humidity">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🌬️</span>
+                            <div>
+                                <small>Wind Speed</small>
+                                <strong id="weather-wind">-- km/h</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🧭</span>
+                            <div>
+                                <small>Wind Direction</small>
+                                <strong id="weather-direction">--</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">👁️</span>
+                            <div>
+                                <small>Visibility</small>
+                                <strong id="weather-visibility">--</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="weather-forecast">
+                    <div class="forecast-heading">
+                        <div>
+                            <span class="forecast-label">UPCOMING CONDITIONS</span>
+                            <h3>Forecast Timeline</h3>
+                        </div>
+
+                        <span class="forecast-period">NEXT 3 DAYS</span>
+                    </div>
+
+                    <div class="forecast-list" id="forecast-list">
+                        <div class="forecast-placeholder">
+                            Retrieving forecast from BMKG...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="weather-footer">
+                <div class="weather-source">
+                    <span class="source-dot"></span>
+                    <p>
+                        Source:
+                        <a href="https://www.bmkg.go.id/data/prakiraan-cuaca"
+                           target="_blank" rel="noopener noreferrer">
+                            BMKG — Badan Meteorologi, Klimatologi, dan Geofisika
+                        </a>
+                    </p>
+                </div>
+
+                <p id="weather-updated">Last update: waiting for data</p>
+            </div>
+
+            <div class="weather-disclaimer">
+                <span>ⓘ</span>
+                <p>
+                    BMKG data represents a regional forecast for the selected
+                    administrative area. It is not a direct measurement at the
+                    Ngga Pulu summit. Weather conditions at higher elevations may
+                    differ significantly.
+                </p>
+            </div>
+
+            <div class="elevation-context">
+                <div class="elevation-context-icon">🏔️</div>
+                <div>
+                    <span class="context-label">MOUNTAIN ELEVATION CONTEXT</span>
+                    <h3>Conditions can change with altitude</h3>
+                    <p>
+                        Higher elevations may experience colder temperatures,
+                        stronger winds, and reduced visibility. Treat this as
+                        general mountain context, not a live summit reading.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+
+
+        <!-- EXPEDITION PREPARATION -->
+        <section class="content-section" id="expedition-prep">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">03 / EXPEDITION PREPARATION</span>
+                    <h2>Prepare Your <span>Expedition</span></h2>
+                    <p>Plan equipment and rental needs before departure.</p>
+                </div>
+                <div class="section-mark">GEAR / 02</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box logistics-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🎒</div>
+                        <div>
+                            <span class="detail-label">EQUIPMENT CHECKLIST</span>
+                            <h3>Required Logistics</h3>
+                        </div>
+                        <span class="detail-number">01</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Essential equipment for a remote, cold,
+                        high-altitude mountain environment.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🧥 Insulated Cold-Weather Jacket</div>
+                        <div>🥾 Mountaineering Boots</div>
+                        <div>🧤 Insulated Gloves</div>
+                        <div>🧢 Warm Head Covering</div>
+                        <div>🕶 Eye Protection</div>
+                        <div>🔥 Sodium Acetate Sleeping Bag</div>
+                        <div>🎒 Technical Mountaineering Backpack</div>
+                        <div>🔦 Headlamp / Flashlight</div>
+                    </div>
+                </article>
+
+                <article class="detail-box rental-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🏕️</div>
+                        <div>
+                            <span class="detail-label">BASECAMP SERVICES</span>
+                            <h3>Basecamp Rentals</h3>
+                        </div>
+                        <span class="detail-number">02</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Equipment that may be available through
+                        local expedition providers.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>💰 Sodium Acetate Sleeping Bag</div>
+                        <div>🧥 Cold-Weather Jacket</div>
+                        <div>🔦 Headlamp</div>
+                        <div>⛺ High-Altitude Tent</div>
+                        <div>🎒 Mountaineering Backpack</div>
+                        <div>🧤 Insulated Gloves</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- HIKER RECOMMENDATIONS -->
+        <section class="content-section" id="hiker-preparation">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">04 / HIKER PREPARATION</span>
+                    <h2>Choose Your <span>Readiness</span></h2>
+                    <p>Preparation recommendations for different hiking experience levels.</p>
+                </div>
+                <div class="section-mark">HIKER / 03</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box beginner-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌱</div>
+                        <div>
+                            <span class="detail-label">STARTER GUIDE</span>
+                            <h3>Beginner Recommendations</h3>
+                        </div>
+                        <span class="detail-number">03</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Beginners should receive proper preparation
+                        and experienced supervision before attempting
+                        demanding high-altitude terrain.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🛌 Sleeping Bag Required</div>
+                        <div>🧥 Protection Against Cold Conditions</div>
+                        <div>🩹 Complete First Aid Kit</div>
+                        <div>🥤 Adequate Water Supply</div>
+                        <div>🍫 High-Energy Food</div>
+                        <div>🔦 Headlamp / Flashlight</div>
+                        <div>👥 Appropriate Experienced Guidance</div>
+                    </div>
+                </article>
+
+                <article class="detail-box master-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧭</div>
+                        <div>
+                            <span class="detail-label">EXPERIENCED HIKER</span>
+                            <h3>Master Recommendations</h3>
+                        </div>
+                        <span class="detail-number">04</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Experienced hikers should still review
+                        equipment condition, weather information,
+                        and expedition requirements.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🛌 Sleeping Bag Required</div>
+                        <div>🎒 Complete Mountaineering Equipment</div>
+                        <div>🧗 Appropriate Technical Equipment</div>
+                        <div>⚠️ Review Weather and Route Conditions</div>
+                        <div>🧭 Navigation and Communication Tools</div>
+                        <div>👥 Expedition Team Coordination</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- SAFETY CENTER -->
+        <section class="content-section" id="safety-center">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">05 / SAFETY CENTER</span>
+                    <h2>Mountain <span>Safety Guide</span></h2>
+                    <p>Understand the environmental risks and prepare for emergencies.</p>
+                </div>
+                <div class="section-mark danger-mark">SAFETY / 04</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box danger-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">⚠️</div>
+                        <div>
+                            <span class="detail-label">ENVIRONMENTAL ALERT</span>
+                            <h3>High-Altitude Risks</h3>
+                        </div>
+                        <span class="detail-number">05</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Environmental hazards that hikers should be aware of.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Reduced oxygen availability at high elevation</div>
+                        <div>Risk of altitude-related illness</div>
+                        <div>Cold temperatures and wind exposure</div>
+                        <div>Rapid weather and visibility changes</div>
+                        <div>Remote access to emergency assistance</div>
+                    </div>
+                </article>
+
+                <article class="detail-box firstaid-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🚑</div>
+                        <div>
+                            <span class="detail-label">EMERGENCY RESPONSE</span>
+                            <h3>Hypothermia First Aid</h3>
+                        </div>
+                        <span class="detail-number">06</span>
+                    </div>
+
+                    <p class="detail-description">
+                        General safety reminders for responding to suspected hypothermia.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>❄️ Recognize shivering, confusion, and unusual fatigue</div>
+                        <div>🛑 Move the person to a sheltered, warmer place</div>
+                        <div>🧥 Replace wet clothing with dry clothing</div>
+                        <div>🛌 Insulate the person and warm them gradually</div>
+                        <div>🚨 Seek emergency medical or SAR assistance</div>
+                    </div>
+                </article>
+
+                <article class="detail-box lost-alone-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧭</div>
+                        <div>
+                            <span class="detail-label">NAVIGATION SAFETY</span>
+                            <h3>Lost While Hiking Alone</h3>
+                        </div>
+                        <span class="detail-number">07</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop and avoid wandering randomly</div>
+                        <div>Do not continue into unknown terrain</div>
+                        <div>📍 Mark your last known location</div>
+                        <div>📱 Try available emergency communication channels</div>
+                        <div>Stay in a safe and visible location</div>
+                        <div>💧 Conserve water, food, and energy</div>
+                        <div>Contact the expedition team or SAR</div>
+                    </div>
+                </article>
+
+                <article class="detail-box lost-group-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">👥</div>
+                        <div>
+                            <span class="detail-label">TEAM SAFETY</span>
+                            <h3>Lost While Hiking in a Group</h3>
+                        </div>
+                        <span class="detail-number">08</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop the group and stay together</div>
+                        <div>Check for injuries or exhaustion</div>
+                        <div>📍 Mark the last known trail position</div>
+                        <div>Use available communication methods</div>
+                        <div>Do not split the group unnecessarily</div>
+                        <div>Share supplies carefully</div>
+                        <div>Follow instructions from SAR personnel</div>
+                    </div>
+                </article>
+
+                <article class="detail-box glacial-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">❄️</div>
+                        <div>
+                            <span class="detail-label">GLACIAL HAZARD</span>
+                            <h3>Ice and Snow Conditions</h3>
+                        </div>
+                        <span class="detail-number">09</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>Be aware of unstable ice and snow conditions</div>
+                        <div>Follow current local route information</div>
+                        <div>Do not enter closed or restricted areas</div>
+                        <div>Use appropriate professional guidance</div>
+                        <div>Follow official safety instructions</div>
+                    </div>
+                </article>
+
+                <article class="detail-box rockfall-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🪨</div>
+                        <div>
+                            <span class="detail-label">TERRAIN HAZARD</span>
+                            <h3>Rockfall and Unstable Terrain</h3>
+                        </div>
+                        <span class="detail-number">10</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>Be alert around loose rocks and unstable slopes</div>
+                        <div>Avoid stopping beneath unstable cliffs</div>
+                        <div>Protect yourself from falling objects</div>
+                        <div>Do not cross terrain that appears unstable</div>
+                        <div>Follow local authority guidance</div>
+                    </div>
+                </article>
+
+                <article class="detail-box whiteout-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌨️</div>
+                        <div>
+                            <span class="detail-label">WEATHER HAZARD</span>
+                            <h3>Whiteout and Poor Visibility</h3>
+                        </div>
+                        <span class="detail-number">11</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>Stop when visibility becomes dangerously poor</div>
+                        <div>Do not continue into unfamiliar terrain</div>
+                        <div>Stay with the expedition group</div>
+                        <div>Seek a safe sheltered location when possible</div>
+                        <div>Contact emergency services if necessary</div>
+                        <div>Follow instructions from SAR teams</div>
+                    </div>
+                </article>
+
+                <article class="detail-box poisoning-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧪</div>
+                        <div>
+                            <span class="detail-label">HEALTH ALERT</span>
+                            <h3>Suspected Poisoning</h3>
+                        </div>
+                        <span class="detail-number">12</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>Stop exposure to the suspected substance</div>
+                        <div>Do not force the person to vomit</div>
+                        <div>Keep the suspected substance for identification if safe</div>
+                        <div>Do not give anything by mouth to an unconscious person</div>
+                        <div>Contact medical assistance or SAR immediately</div>
+                        <div>Use activated charcoal only when advised by a medical professional</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+
+        <!-- SLEEPING BAG REQUIREMENT -->
+        <section class="bottom-panel reveal">
+            <div class="bottom-panel-content">
+                <span class="panel-eyebrow">ESCORT SAFETY REQUIREMENT</span>
+                <h2><span class="requirement-dot">●</span> Sodium Acetate Sleeping Bag: REQUIRED</h2>
+                <p>
+                    Cold temperatures, wind exposure, and high-altitude
+                    conditions make thermal protection important.
+                    Use suitable insulation and follow the heat-pack
+                    product instructions. Avoid direct skin contact
+                    with heat packs.
+                </p>
             </div>
 
             <button onclick="goToCard()" class="card-btn">
-                Continue Expedition
+                Continue Expedition <span>→</span>
             </button>
+        </section>
 
-        </div>
+        <footer class="page-footer">
+            <div class="footer-brand">
+                <strong>ESCORT</strong>
+                <span>Explore. Monitor. Survive.</span>
+            </div>
 
-    </div>
+            <span class="footer-mountain">NGGA PULU • PAPUA, INDONESIA</span>
 
-</section>
+            <a href="dashboard.html">Back to Dashboard ↑</a>
+        </footer>
+
+    </main>
 
 
-<script>
+    <!-- THREE.JS TERRAIN VIEWER -->
+    <script type="module">
 
-function goToCard(){
+        import * as THREE from "three";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
 
-    localStorage.setItem(
-        "selectedMountain",
-        "Ngga Pulu"
-    );
+        const MODEL_URL = "./assets/3d/nggapulu.glb";
 
-    window.location.href = "hiking.html";
+        const container = document.getElementById("nggapulu3dCanvas");
+        const loadingPanel = document.getElementById("terrain-loading");
+        const progressText = document.getElementById("terrain-progress");
+        const statusText = document.getElementById("terrain-status");
 
-}
+        const zoomInButton = document.getElementById("terrain-zoom-in");
+        const zoomOutButton = document.getElementById("terrain-zoom-out");
+        const rotateButton = document.getElementById("terrain-rotate");
+        const resetButton = document.getElementById("terrain-reset");
 
-</script>
+        let scene;
+        let camera;
+        let renderer;
+        let controls;
+        let modelGroup;
+        let animationFrame;
+        let autoRotate = false;
+
+        let initialCameraPosition;
+        let initialTarget;
+
+        function setTerrainStatus(message) {
+            statusText.textContent = message;
+        }
+
+        function showTerrainError(message) {
+            loadingPanel.innerHTML = `
+                <strong>3D Model Could Not Be Loaded</strong>
+                <span>${message}</span>
+                <small>Check the GLB filename and asset path.</small>
+            `;
+
+            setTerrainStatus("MODEL LOAD ERROR");
+        }
+
+        function initTerrain() {
+
+            scene = new THREE.Scene();
+            scene.background = new THREE.Color("#071522");
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera = new THREE.PerspectiveCamera(
+                40,
+                width / height,
+                0.1,
+                1000
+            );
+
+            camera.position.set(0, 4.8, 9.5);
+
+            renderer = new THREE.WebGLRenderer({
+                antialias: true,
+                alpha: false
+            });
+
+            renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+            renderer.setSize(width, height);
+            renderer.outputColorSpace = THREE.SRGBColorSpace;
+            renderer.toneMapping = THREE.ACESFilmicToneMapping;
+            renderer.toneMappingExposure = 1.15;
+
+            container.appendChild(renderer.domElement);
+
+            scene.add(new THREE.AmbientLight(0xd8eaff, 1.25));
+
+            const keyLight = new THREE.DirectionalLight(0xffffff, 2.1);
+            keyLight.position.set(5, 8, 9);
+            scene.add(keyLight);
+
+            const fillLight = new THREE.DirectionalLight(0x8ccfff, 0.75);
+            fillLight.position.set(-7, 3, -5);
+            scene.add(fillLight);
+
+            const rimLight = new THREE.DirectionalLight(0xd9f4ff, 0.55);
+            rimLight.position.set(0, 5, -8);
+            scene.add(rimLight);
+
+            controls = new OrbitControls(camera, renderer.domElement);
+            controls.enableDamping = true;
+            controls.dampingFactor = 0.055;
+            controls.enablePan = true;
+            controls.minDistance = 2;
+            controls.maxDistance = 22;
+            controls.maxPolarAngle = Math.PI * 0.49;
+            controls.target.set(0, 0, 0);
+
+            modelGroup = new THREE.Group();
+            scene.add(modelGroup);
+
+            loadTerrainModel();
+
+            zoomInButton.addEventListener("click", () => {
+                camera.position.multiplyScalar(0.88);
+                controls.update();
+            });
+
+            zoomOutButton.addEventListener("click", () => {
+                camera.position.multiplyScalar(1.12);
+                controls.update();
+            });
+
+            rotateButton.addEventListener("click", () => {
+                autoRotate = !autoRotate;
+                controls.autoRotate = autoRotate;
+                controls.autoRotateSpeed = 1.0;
+
+                rotateButton.classList.toggle("active", autoRotate);
+                rotateButton.textContent = autoRotate ? "STOP" : "360°";
+            });
+
+            resetButton.addEventListener("click", () => {
+                camera.position.copy(initialCameraPosition);
+                controls.target.copy(initialTarget);
+                controls.update();
+            });
+
+            animateTerrain();
+        }
+
+
+        function loadTerrainModel() {
+
+            const loader = new GLTFLoader();
+
+            loader.load(
+                MODEL_URL,
+
+                (gltf) => {
+
+                    const model = gltf.scene;
+
+                    const box = new THREE.Box3().setFromObject(model);
+                    const size = box.getSize(new THREE.Vector3());
+                    const center = box.getCenter(new THREE.Vector3());
+
+                    model.position.sub(center);
+
+                    const maxDimension = Math.max(
+                        size.x,
+                        size.y,
+                        size.z
+                    );
+
+                    if (!maxDimension || !Number.isFinite(maxDimension)) {
+                        showTerrainError("The model has invalid dimensions.");
+                        return;
+                    }
+
+                    const scale = 5.8 / maxDimension;
+                    model.scale.setScalar(scale);
+
+                    modelGroup.add(model);
+
+                    const scaledBox = new THREE.Box3().setFromObject(model);
+                    const scaledCenter = scaledBox.getCenter(new THREE.Vector3());
+
+                    model.position.sub(scaledCenter);
+
+                    controls.target.set(0, 0, 0);
+
+                    camera.position.set(0, 4.8, 9.5);
+                    camera.lookAt(0, 0, 0);
+
+                    controls.update();
+
+                    initialCameraPosition = camera.position.clone();
+                    initialTarget = controls.target.clone();
+
+                    loadingPanel.hidden = true;
+
+                    setTerrainStatus("3D TERRAIN LOADED");
+
+                    zoomInButton.disabled = false;
+                    zoomOutButton.disabled = false;
+                    rotateButton.disabled = false;
+                    resetButton.disabled = false;
+
+                },
+
+                (xhr) => {
+
+                    if (xhr.total) {
+                        const percent = Math.round(
+                            (xhr.loaded / xhr.total) * 100
+                        );
+
+                        progressText.textContent = `Loading model... ${percent}%`;
+                    }
+
+                },
+
+                (error) => {
+
+                    console.error("Ngga Pulu GLB loading error:", error);
+
+                    showTerrainError(
+                        "Unable to load ./assets/3d/nggapulu.glb"
+                    );
+
+                }
+            );
+        }
+
+
+        function animateTerrain() {
+
+            animationFrame = requestAnimationFrame(animateTerrain);
+
+            if (controls) {
+                controls.update();
+            }
+
+            if (renderer && scene && camera) {
+                renderer.render(scene, camera);
+            }
+        }
+
+
+        function resizeTerrain() {
+
+            if (!camera || !renderer) return;
+
+            const width = container.clientWidth;
+            const height = container.clientHeight;
+
+            camera.aspect = width / height;
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+        }
+
+
+        try {
+
+            initTerrain();
+
+            window.addEventListener("resize", resizeTerrain);
+
+        } catch (error) {
+
+            console.error("3D viewer initialization error:", error);
+
+            showTerrainError(
+                "The browser could not initialize the 3D viewer."
+            );
+
+        }
+
+    </script>
+
+
+    <!-- PAGE INTERACTIONS + WEATHER -->
+    <script>
+
+        function goToCard() {
+            localStorage.setItem("selectedMountain", "Ngga Pulu");
+            window.location.href = "hiking.html";
+        }
+
+
+        // =========================================
+        // WEATHER CONFIGURATION
+        // =========================================
+
+        const WEATHER_API = "https://escort-nggapulu-weather.perdanaadhyasta.workers.dev/api/weather";
+
+
+        // =========================================
+        // WEATHER HELPERS
+        // =========================================
+
+        function weatherSymbol(description = "") {
+            const text = description.toLowerCase();
+
+            if (text.includes("thunder") || text.includes("petir")) return "⛈️";
+            if (text.includes("rain") || text.includes("hujan")) return "🌧️";
+            if (text.includes("fog") || text.includes("mist") || text.includes("kabut")) return "🌫️";
+            if (text.includes("cloud") || text.includes("berawan")) return "☁️";
+            if (text.includes("sunny") || text.includes("cerah")) return "☀️";
+
+            return "🌤️";
+        }
+
+
+        function getForecastDate(row) {
+            return row.utc_datetime || row.datetime || row.local_datetime || "";
+        }
+
+
+        function parseForecastDate(value) {
+            if (!value) return null;
+
+            // BMKG utc_datetime is UTC but is returned without a trailing Z.
+            // Prefer it and explicitly mark it as UTC before formatting/comparing.
+            const normalized = String(value).replace(" ", "T");
+            const hasZone = /(?:Z|[+\-]\d{2}:?\d{2})$/i.test(normalized);
+            const date = new Date(hasZone ? normalized : `${normalized}Z`);
+
+            return Number.isNaN(date.getTime()) ? null : date;
+        }
+
+
+        function formatWeatherTime(value) {
+            const date = parseForecastDate(value);
+            if (!date) return value || "Time not provided";
+
+            return new Intl.DateTimeFormat("en-GB", {
+                weekday: "short",
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "Asia/Jayapura"
+            }).format(date) + " WIT";
+        }
+
+
+        function extractForecastRows(payload) {
+            const rows = [];
+            const root = payload?.data?.data ?? payload?.data ?? payload;
+            const locationBlocks = Array.isArray(root) ? root : [];
+
+            locationBlocks.forEach(locationBlock => {
+                const days = Array.isArray(locationBlock?.cuaca)
+                    ? locationBlock.cuaca
+                    : [];
+
+                days.forEach(dayBlock => {
+                    if (Array.isArray(dayBlock)) {
+                        rows.push(...dayBlock.filter(row => row && typeof row === "object"));
+                    } else if (dayBlock && typeof dayBlock === "object") {
+                        rows.push(dayBlock);
+                    }
+                });
+            });
+
+            return rows;
+        }
+
+
+        // =========================================
+        // RENDER WEATHER
+        // =========================================
+
+        function renderWeather(rows, analysisDate) {
+            if (!rows.length) {
+                throw new Error("No forecast rows found in the response.");
+            }
+
+            const sorted = rows
+                .filter(row => parseForecastDate(getForecastDate(row)))
+                .sort((a, b) => parseForecastDate(getForecastDate(a)) - parseForecastDate(getForecastDate(b)));
+
+            if (!sorted.length) {
+                throw new Error("No valid forecast timestamps found.");
+            }
+
+            const now = Date.now();
+            const upcoming = sorted.filter(row => parseForecastDate(getForecastDate(row)).getTime() >= now);
+            const current = upcoming[0] || sorted[sorted.length - 1];
+            const description = current.weather_desc_en || current.weather_desc || "Forecast available";
+            const temperature = current.t ?? "--";
+
+            document.getElementById("weather-icon").textContent = weatherSymbol(description);
+            document.getElementById("weather-description").textContent = description;
+            document.getElementById("weather-temperature").textContent = temperature;
+            document.getElementById("weather-humidity").textContent = current.hu != null ? `${current.hu}%` : "--%";
+            document.getElementById("weather-wind").textContent = current.ws != null ? `${current.ws} m/s` : "-- m/s";
+            document.getElementById("weather-direction").textContent = current.wd || "--";
+            document.getElementById("weather-visibility").textContent = current.vs_text || (current.vs != null ? `${current.vs}` : "--");
+            document.getElementById("weather-time").textContent = `Forecast time: ${formatWeatherTime(getForecastDate(current))}`;
+            document.getElementById("weather-updated").textContent = analysisDate
+                ? `Last update: ${formatWeatherTime(analysisDate)}`
+                : "Last update: BMKG forecast data loaded";
+
+            const location = payloadLocationName;
+            if (location) document.getElementById("weather-location").textContent = location;
+
+            document.getElementById("overview-weather").textContent = description;
+            document.getElementById("overview-temperature").textContent = `${temperature}°C`;
+
+            const forecastList = document.getElementById("forecast-list");
+            const forecastRows = (upcoming.length ? upcoming : sorted).slice(0, 6);
+
+            forecastList.innerHTML = forecastRows.map(row => {
+                const forecastDescription = row.weather_desc_en || row.weather_desc || "Forecast";
+                return `
+                    <div class="forecast-item">
+                        <div class="forecast-item-weather">
+                            <span class="forecast-icon">${weatherSymbol(forecastDescription)}</span>
+                            <div>
+                                <strong>${forecastDescription}</strong>
+                                <small>${formatWeatherTime(getForecastDate(row))}</small>
+                            </div>
+                        </div>
+                        <strong class="forecast-temp">${row.t ?? "--"}°C</strong>
+                    </div>
+                `;
+            }).join("");
+        }
+
+
+        // =========================================
+        // LOAD BMKG DATA
+        // =========================================
+
+        let payloadLocationName = "Tembagapura, Papua Tengah";
+
+        async function loadWeather() {
+            try {
+                const response = await fetch(WEATHER_API, { cache: "no-store" });
+                if (!response.ok) throw new Error(`HTTP ${response.status}`);
+
+                const payload = await response.json();
+                if (payload?.success === false) {
+                    throw new Error(payload?.message || "BMKG Worker returned an unsuccessful response.");
+                }
+
+                payloadLocationName = payload?.location || payload?.data?.lokasi?.kecamatan || "Tembagapura, Papua Tengah";
+
+                const rows = extractForecastRows(payload);
+                const root = payload?.data?.data ?? payload?.data ?? payload;
+                const analysisDate = root?.[0]?.cuaca?.[0]?.[0]?.analysis_date || rows[0]?.analysis_date;
+
+                renderWeather(rows, analysisDate);
+            } catch (error) {
+                console.error("Ngga Pulu weather error:", error);
+
+                document.getElementById("weather-description").textContent = "Forecast temporarily unavailable";
+                document.getElementById("weather-time").textContent = "Please check the official BMKG page.";
+                document.getElementById("weather-updated").textContent = "Could not retrieve regional weather data.";
+                document.getElementById("forecast-list").innerHTML = `
+                    <div class="forecast-placeholder">
+                        BMKG forecast is currently unavailable. Please try again later.
+                    </div>
+                `;
+            }
+        }
+
+
+        loadWeather();
+
+
+        // =========================================
+        // REVEAL ANIMATION
+        // =========================================
+
+        const revealElements = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+
+            const revealObserver = new IntersectionObserver(
+                entries => {
+
+                    entries.forEach(entry => {
+
+                        if (entry.isIntersecting) {
+                            entry.target.classList.add("active");
+                            revealObserver.unobserve(entry.target);
+                        }
+
+                    });
+
+                },
+                { threshold: 0.12 }
+            );
+
+            revealElements.forEach(element => {
+                revealObserver.observe(element);
+            });
+
+        } else {
+
+            revealElements.forEach(element => {
+                element.classList.add("active");
+            });
+
+        }
+
+
+        // =========================================
+        // AMBIENT PARTICLES
+        // =========================================
+
+        const particleLayer = document.getElementById("particles");
+
+        if (particleLayer) {
+
+            for (let i = 0; i < 24; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.className = "ambient-particle";
+
+                particle.style.left = `${Math.random() * 100}%`;
+                particle.style.animationDuration = `${8 + Math.random() * 12}s`;
+                particle.style.animationDelay = `${Math.random() * 10}s`;
+                particle.style.opacity = `${0.25 + Math.random() * 0.6}`;
+
+                particleLayer.appendChild(particle);
+
+            }
+
+        }
+
+    </script>
 
 </body>
 </html>
