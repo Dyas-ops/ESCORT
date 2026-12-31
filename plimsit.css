@@ -1,919 +1,628 @@
-*{
-    margin:0;
-    padding:0;
-    box-sizing:border-box;
-    font-family:'Poppins', sans-serif;
+
+/* =====================================================
+   ESCORT — NGGA PLIMSIT
+   Glacier Blue Theme
+   Base layout: RINJANI.CSS
+===================================================== */
+
+@import url("./rinjani.css");
+
+
+/* =====================================================
+   01. GLACIER BLUE COLOR PALETTE
+===================================================== */
+
+:root {
+    --emerald: #63c9f5;
+    --emerald-light: #bfeaff;
+    --teal: #318fc4;
+    --cyan: #8be8ff;
+    --gold: #d8f5ff;
+    --orange: #8bc9e8;
+    --red: #ff879f;
+
+    --white: #f3f8fc;
+    --muted: rgba(226, 239, 249, 0.70);
+
+    --glass: rgba(16, 37, 56, 0.82);
+    --glass-border: rgba(195, 226, 246, 0.13);
 }
 
 
-body{
-    min-height:100vh;
+/* =====================================================
+   02. MAIN BACKGROUND
+===================================================== */
+
+body {
+    color: var(--white);
 
     background:
-    linear-gradient(
-        rgba(8,10,16,0.76),
-        rgba(8,10,16,0.92)
-    ),
-    url("plimsit.jpg");
-
-    background-size:cover;
-    background-position:center;
-    background-repeat:no-repeat;
-    background-attachment:fixed;
-
-    overflow-x:hidden;
-
-    color:white;
-    position:relative;
+        linear-gradient(
+            115deg,
+            rgba(3, 17, 30, 0.90),
+            rgba(5, 29, 48, 0.84),
+            rgba(4, 19, 35, 0.92)
+        ),
+        url("plimsit.jpg") center / cover fixed no-repeat;
 }
 
 
-/* =========================
-   BLUR
-========================= */
+/* =====================================================
+   03. ATMOSPHERE
+===================================================== */
 
-.bg-blur{
-    position:absolute;
-
-    border-radius:50%;
-
-    filter:blur(120px);
-
-    z-index:0;
-
-    pointer-events:none;
+.blur1 {
+    background: rgba(93, 190, 245, 0.19);
 }
 
-
-.blur1{
-    width:340px;
-    height:340px;
-
-    background:rgba(80,180,255,0.13);
-
-    top:-120px;
-    left:-120px;
+.blur2 {
+    background: rgba(145, 218, 255, 0.16);
 }
 
-
-.blur2{
-    width:360px;
-    height:360px;
-
-    background:rgba(120,220,255,0.10);
-
-    bottom:-120px;
-    right:-120px;
-}
-
-
-/* =========================
-   NAVBAR
-========================= */
-
-.navbar{
-    width:100%;
-
-    padding:30px 70px;
-
-    display:flex;
-
-    justify-content:space-between;
-    align-items:center;
-
-    position:relative;
-
-    z-index:10;
-}
-
-
-.logo{
-    font-size:30px;
-
-    font-weight:700;
-
-    letter-spacing:2px;
-}
-
-
-.nav-right{
-    display:flex;
-
-    align-items:center;
-
-    gap:18px;
-}
-
-
-.user-name{
-    color:rgba(255,255,255,0.72);
-}
-
-
-.back-btn{
-    text-decoration:none;
-
-    color:white;
-
-    padding:12px 22px;
-
-    border-radius:16px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    backdrop-filter:blur(14px);
-
-    transition:0.3s;
-}
-
-
-.back-btn:hover{
-    background:rgba(255,255,255,0.14);
-
-    transform:translateY(-2px);
-}
-
-
-/* =========================
-   MAIN
-========================= */
-
-.main-container{
-    width:100%;
-
-    min-height:85vh;
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:flex-start;
-
-    gap:50px;
-
-    padding:0 70px 70px;
-
-    position:relative;
-
-    z-index:2;
-}
-
-
-/* =========================
-   LEFT
-========================= */
-
-.hero-section{
-    width:32%;
-
-    position:sticky;
-
-    top:30px;
-}
-
-
-.small-text{
-    color:#bae6fd;
-
-    letter-spacing:3px;
-
-    font-size:13px;
-
-    margin-bottom:22px;
-}
-
-
-.hero-section h1{
-    font-size:88px;
-
-    line-height:1.02;
-
-    margin-bottom:34px;
-}
-
-
-/* =========================
-   BUTTONS
-========================= */
-
-.hero-buttons{
-    display:flex;
-
-    gap:16px;
-
-    flex-wrap:wrap;
-}
-
-
-.primary-btn{
-    padding:16px 28px;
-
-    border:none;
-
-    border-radius:18px;
-
-    background:
-    linear-gradient(
-        135deg,
-        #0ea5e9,
-        #67e8f9
-    );
-
-    color:white;
-
-    font-weight:600;
+.ambient-particle {
+    background: #d9f3ff;
 
     box-shadow:
-    0 0 24px rgba(56,189,248,0.22);
+        0 0 12px rgba(145, 218, 255, 0.8);
 }
 
 
-.glass-btn{
-    padding:16px 26px;
+/* =====================================================
+   04. NAVBAR
+===================================================== */
 
-    border:none;
+.navbar {
+    border-bottom-color: rgba(195, 226, 246, 0.08);
 
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.08);
-
-    border:1px solid rgba(255,255,255,0.10);
-
-    color:white;
-
-    backdrop-filter:blur(14px);
+    background: rgba(5, 22, 39, 0.38);
 }
 
-
-/* =========================
-   RIGHT
-========================= */
-
-.info-section{
-    width:64%;
-
-    display:flex;
-
-    flex-direction:column;
-
-    gap:24px;
+.logo:hover {
+    filter:
+        drop-shadow(0 0 12px rgba(139, 232, 255, 0.42));
 }
 
-
-/* =========================
-   GRID
-========================= */
-
-.info-grid{
-    display:grid;
-
-    grid-template-columns:repeat(3,1fr);
-
-    gap:22px;
-}
-
-
-/* =========================
-   BASE
-========================= */
-
-.info-card,
-.detail-box,
-.bottom-panel{
-    position:relative;
-
-    overflow:hidden;
-
-    border-radius:32px;
-
-    backdrop-filter:blur(20px);
-
-    border:1px solid rgba(255,255,255,0.10);
+.status-dot {
+    background: #8be8ff;
 
     box-shadow:
-    0 10px 40px rgba(0,0,0,0.22);
+        0 0 12px rgba(139, 232, 255, 0.85);
+}
 
-    transition:0.35s;
+@keyframes statusPulse {
+    50% {
+        opacity: 0.45;
+
+        box-shadow:
+            0 0 3px rgba(139, 232, 255, 0.4);
+    }
+}
+
+.back-btn:hover {
+    background: rgba(99, 201, 245, 0.16);
+
+    border-color: rgba(139, 232, 255, 0.42);
 }
 
 
-.info-card::before,
-.detail-box::before,
-.bottom-panel::before{
-    content:"";
+/* =====================================================
+   05. HERO SECTION
+===================================================== */
 
-    position:absolute;
-
-    width:220px;
-    height:220px;
-
-    border-radius:50%;
-
-    top:-100px;
-    right:-100px;
-
-    opacity:0.45;
-
-    pointer-events:none;
-}
-
-
-.info-card:hover,
-.detail-box:hover,
-.bottom-panel:hover{
-    transform:translateY(-5px);
-}
-
-
-/* =========================
-   INFO CARD
-========================= */
-
-.info-card{
-    padding:28px;
-}
-
-
-.info-card span{
-    font-size:32px;
-
-    margin-bottom:18px;
-
-    display:block;
-
-    position:relative;
-
-    z-index:2;
-}
-
-
-.info-card h3{
-    font-size:26px;
-
-    margin-bottom:8px;
-
-    position:relative;
-
-    z-index:2;
-}
-
-
-.info-card p{
-    color:rgba(255,255,255,0.72);
-
-    position:relative;
-
-    z-index:2;
-}
-
-
-/* =========================
-   WEATHER
-========================= */
-
-.info-card:nth-child(1){
+.hero-section {
     background:
-    linear-gradient(
-        145deg,
-        rgba(100,190,255,0.25),
-        rgba(255,255,255,0.04)
-    );
+        url("plimsit.jpg") center 45% / cover no-repeat;
 }
 
-
-.info-card:nth-child(1)::before{
+.hero-background {
     background:
-    radial-gradient(
-        circle,
-        rgba(180,240,255,0.16),
-        transparent
-    );
+        linear-gradient(
+            90deg,
+            rgba(3, 18, 32, 0.94) 0%,
+            rgba(3, 22, 40, 0.78) 43%,
+            rgba(4, 25, 45, 0.18) 100%
+        );
 }
 
-
-/* =========================
-   TEMPERATURE
-========================= */
-
-.info-card:nth-child(2){
+.hero-overlay {
     background:
-    linear-gradient(
-        145deg,
-        rgba(70,150,230,0.27),
-        rgba(255,255,255,0.04)
-    );
+        linear-gradient(
+            0deg,
+            rgba(2, 16, 30, 0.72),
+            transparent 45%
+        );
 }
 
-
-.info-card:nth-child(2)::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(150,220,255,0.16),
-        transparent
-    );
-}
-
-
-/* =========================
-   ELEVATION
-========================= */
-
-.info-card:nth-child(3){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(80,110,160,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   DIFFICULTY
-========================= */
-
-.info-card:nth-child(4){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(70,120,180,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   REQUIRED
-========================= */
-
-.info-card:nth-child(5){
-    background:
-    linear-gradient(
-        145deg,
-        rgba(50,120,190,0.32),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   RISK
-========================= */
-
-.danger-card{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(190,60,70,0.34),
-        rgba(255,255,255,0.04)
-    ) !important;
-}
-
-
-/* =========================
-   DETAIL
-========================= */
-
-.detail-box{
-    width:100%;
-
-    padding:32px;
-}
-
-
-.detail-box h2{
-    font-size:28px;
-
-    margin-bottom:24px;
-
-    position:relative;
-
-    z-index:2;
-}
-
-
-.detail-list{
-    display:grid;
-
-    grid-template-columns:repeat(2,1fr);
-
-    gap:18px;
-
-    position:relative;
-
-    z-index:2;
-}
-
-
-.detail-list div{
-    padding:18px 20px;
-
-    border-radius:18px;
-
-    background:rgba(255,255,255,0.06);
-
-    border:1px solid rgba(255,255,255,0.08);
-
-    color:rgba(255,255,255,0.86);
-
-    line-height:1.55;
-
-    transition:0.3s;
-}
-
-
-.detail-list div:hover{
-    transform:translateY(-3px);
-
-    background:rgba(255,255,255,0.10);
-}
-
-
-/* =========================
-   BOX COLORS
-========================= */
-
-.logistics-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(50,110,180,0.32),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.rental-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(70,130,195,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.beginner-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(60,140,215,0.32),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.master-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(70,110,185,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.danger-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(185,65,70,0.32),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.firstaid-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(80,130,210,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-/* =========================
-   LOST ALONE
-========================= */
-
-.lost-alone-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(20,120,150,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.lost-alone-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(80,220,255,0.15),
-        transparent
-    );
-}
-
-
-/* =========================
-   LOST GROUP
-========================= */
-
-.lost-group-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(40,100,170,0.30),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.lost-group-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(100,190,255,0.15),
-        transparent
-    );
-}
-
-
-/* =========================
-   CREVASSE & ICEFALL
-========================= */
-
-.crevasse-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(70,145,190,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.crevasse-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(150,235,255,0.18),
-        transparent
-    );
-}
-
-
-/* =========================
-   ROCKFALL
-========================= */
-
-.rockfall-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(105,95,80,0.32),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.rockfall-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(190,180,160,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   WHITEOUT
-========================= */
-
-.whiteout-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(100,120,155,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.whiteout-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(210,235,255,0.16),
-        transparent
-    );
-}
-
-
-/* =========================
-   POISONING
-========================= */
-
-.poisoning-box{
-    background:
-    linear-gradient(
-        145deg,
-        rgba(105,55,105,0.34),
-        rgba(255,255,255,0.04)
-    );
-}
-
-
-.poisoning-box::before{
-    background:
-    radial-gradient(
-        circle,
-        rgba(220,130,220,0.14),
-        transparent
-    );
-}
-
-
-/* =========================
-   BOTTOM
-========================= */
-
-.bottom-panel{
-    width:100%;
-
-    padding:36px;
-
-    background:
-    linear-gradient(
-        145deg,
-        rgba(190,60,70,0.34),
-        rgba(255,255,255,0.04)
-    );
-
-    display:flex;
-
-    justify-content:space-between;
-
-    align-items:center;
-
-    gap:30px;
-}
-
-
-.panel-left h3{
-    font-size:30px;
-
-    margin-bottom:12px;
-}
-
-
-.panel-left p{
-    color:rgba(255,255,255,0.72);
-
-    line-height:1.8;
-}
-
-
-/* =========================
-   BUTTON
-========================= */
-
-.card-btn{
-    padding:18px 30px;
-
-    border:none;
-
-    border-radius:20px;
-
-    background:
-    linear-gradient(
-        135deg,
-        #eff6ff,
-        #93c5fd
-    );
-
-    color:#111827;
-
-    font-weight:700;
-
-    cursor:pointer;
-
-    transition:0.3s;
-}
-
-
-.card-btn:hover{
-    transform:translateY(-3px);
+.location-line {
+    background: var(--emerald-light);
 
     box-shadow:
-    0 8px 25px rgba(120,170,255,0.20);
+        0 0 12px var(--emerald);
+}
+
+.location-separator {
+    color: var(--gold);
+}
+
+.hero-eyebrow {
+    color: var(--gold);
+}
+
+.hero-content h1 span {
+    color: var(--emerald-light);
+
+    text-shadow:
+        0 0 45px rgba(99, 201, 245, 0.30);
+}
+
+.hero-description {
+    color: rgba(235, 247, 255, 0.75);
+}
+
+.primary-btn {
+    color: #082b40;
+
+    background:
+        linear-gradient(
+            120deg,
+            #c8f4ff,
+            #45bde8
+        );
+
+    box-shadow:
+        0 10px 30px rgba(99, 201, 245, 0.20);
+}
+
+.primary-btn:hover {
+    box-shadow:
+        0 15px 35px rgba(99, 201, 245, 0.35);
+}
+
+.hero-tag {
+    background: rgba(255, 255, 255, 0.08);
+
+    border-color: rgba(195, 226, 246, 0.18);
+}
+
+.tag-icon {
+    color: var(--cyan);
+}
+
+.hero-stat strong span {
+    color: var(--emerald-light);
+}
+
+.hero-stat small {
+    color: rgba(226, 239, 249, 0.60);
+}
+
+.hero-scroll span {
+    background: var(--emerald-light);
 }
 
 
-/* =========================
-   RESPONSIVE
-========================= */
+/* =====================================================
+   06. SECTION HEADINGS
+===================================================== */
 
-@media(max-width:1100px){
+.section-eyebrow {
+    color: var(--emerald-light);
+}
 
-    .main-container{
-        flex-direction:column;
+.section-heading h2 span,
+.weather-heading h2 span {
+    color: var(--emerald-light);
+}
 
-        padding:40px 25px;
-    }
-
-
-    .hero-section,
-    .info-section{
-        width:100%;
-    }
-
-
-    .hero-section{
-        position:relative;
-    }
-
-
-    .hero-section h1{
-        font-size:62px;
-    }
-
-
-    .info-grid{
-        grid-template-columns:repeat(2,1fr);
-    }
-
-
-    .detail-list{
-        grid-template-columns:1fr;
-    }
-
-
-    .bottom-panel{
-        flex-direction:column;
-
-        align-items:flex-start;
-    }
-
+.section-mark {
+    color: rgba(195, 226, 246, 0.42);
 }
 
 
-@media(max-width:700px){
+/* =====================================================
+   07. MOUNTAIN OVERVIEW CARDS
+===================================================== */
 
-    .navbar{
-        padding:25px;
+.info-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(24, 67, 94, 0.78),
+            rgba(8, 27, 44, 0.90)
+        );
+}
+
+.info-card:hover {
+    border-color: rgba(139, 232, 255, 0.45);
+
+    box-shadow:
+        0 18px 40px rgba(0, 0, 0, 0.23),
+        0 0 25px rgba(99, 201, 245, 0.15);
+}
+
+.weather-summary-card {
+    --card-accent: #8be8ff;
+}
+
+.temperature-summary-card {
+    --card-accent: #73dafa;
+}
+
+.elevation-summary-card {
+    --card-accent: #bfeaff;
+}
+
+.difficulty-summary-card {
+    --card-accent: #8bc9e8;
+}
+
+.equipment-summary-card {
+    --card-accent: #63c9f5;
+}
+
+.risk-summary-card {
+    --card-accent: #ff879f;
+}
+
+
+/* =====================================================
+   08. BMKG WEATHER DASHBOARD
+===================================================== */
+
+.weather-section {
+    background:
+        linear-gradient(
+            135deg,
+            rgba(16, 55, 82, 0.82),
+            rgba(8, 29, 48, 0.92)
+        );
+
+    border-color: rgba(139, 232, 255, 0.20);
+}
+
+.weather-current,
+.weather-forecast {
+    background: rgba(5, 23, 40, 0.48);
+
+    border-color: rgba(195, 226, 246, 0.12);
+}
+
+.bmkg-symbol {
+    color: #8be8ff;
+
+    background: rgba(139, 232, 255, 0.13);
+}
+
+.weather-live {
+    color: #8be8ff;
+}
+
+.weather-condition-icon {
+    color: #d8f5ff;
+
+    background:
+        radial-gradient(
+            circle,
+            rgba(139, 232, 255, 0.17),
+            rgba(139, 232, 255, 0.025)
+        );
+
+    border-color: rgba(139, 232, 255, 0.18);
+
+    filter:
+        drop-shadow(0 0 13px rgba(139, 232, 255, 0.23));
+}
+
+.weather-temperature span {
+    color: var(--ice, #8be8ff);
+}
+
+.forecast-label {
+    color: var(--cyan);
+}
+
+.forecast-item:hover {
+    background: rgba(139, 232, 255, 0.08);
+
+    border-color: rgba(139, 232, 255, 0.20);
+}
+
+.weather-disclaimer {
+    border-color: rgba(139, 232, 255, 0.15);
+
+    background: rgba(99, 201, 245, 0.055);
+}
+
+.weather-disclaimer > span {
+    color: var(--ice, #8be8ff);
+}
+
+.weather-disclaimer p {
+    color: rgba(226, 239, 249, 0.72);
+}
+
+.elevation-context {
+    border-color: rgba(139, 232, 255, 0.16);
+
+    background:
+        linear-gradient(
+            110deg,
+            rgba(50, 135, 170, 0.16),
+            rgba(255, 255, 255, 0.025)
+        );
+}
+
+.elevation-context-icon {
+    background: rgba(139, 232, 255, 0.12);
+}
+
+.context-label {
+    color: var(--ice, #8be8ff);
+}
+
+
+/* =====================================================
+   09. EXPEDITION DETAIL BOXES
+===================================================== */
+
+.detail-box {
+    background:
+        linear-gradient(
+            125deg,
+            rgba(19, 52, 76, 0.82),
+            rgba(8, 24, 42, 0.88) 72%
+        );
+
+    border-color: rgba(195, 226, 246, 0.14);
+}
+
+.detail-box:hover {
+    border-color: rgba(139, 232, 255, 0.35);
+}
+
+.logistics-box {
+    --box-accent: #73dafa;
+}
+
+.rental-box {
+    --box-accent: #bfeaff;
+}
+
+.beginner-box {
+    --box-accent: #8be8ff;
+}
+
+.master-box {
+    --box-accent: #72baff;
+}
+
+.danger-box {
+    --box-accent: #ff879f;
+}
+
+.firstaid-box {
+    --box-accent: #8bc9e8;
+}
+
+.lost-alone-box {
+    --box-accent: #55d6d1;
+}
+
+.lost-group-box {
+    --box-accent: #83aaff;
+}
+
+.eruption-box {
+    --box-accent: #ff879f;
+}
+
+.landslide-box {
+    --box-accent: #a9c9dc;
+}
+
+.earthquake-box {
+    --box-accent: #b4a4e8;
+}
+
+.poisoning-box {
+    --box-accent: #d48bd9;
+}
+
+
+/* =====================================================
+   10. PLIMSIT-SPECIFIC HAZARDS
+===================================================== */
+
+/* Glacier crevasses */
+
+.crevasse-box {
+    --box-accent: #8be8ff;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(45, 125, 164, 0.38),
+            rgba(8, 27, 43, 0.92)
+        );
+
+    border-color: rgba(139, 232, 255, 0.20);
+}
+
+/* Falling rocks */
+
+.rockfall-box {
+    --box-accent: #a9c9dc;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(83, 112, 133, 0.35),
+            rgba(8, 27, 43, 0.92)
+        );
+
+    border-color: rgba(169, 201, 220, 0.20);
+}
+
+/* Snowstorm and whiteout */
+
+.whiteout-box {
+    --box-accent: #d8f5ff;
+
+    background:
+        linear-gradient(
+            125deg,
+            rgba(104, 151, 180, 0.36),
+            rgba(8, 27, 43, 0.92)
+        );
+
+    border-color: rgba(216, 245, 255, 0.20);
+}
+
+
+/* =====================================================
+   11. SLEEPING BAG REQUIREMENT PANEL
+===================================================== */
+
+.bottom-panel {
+    background:
+        linear-gradient(
+            115deg,
+            rgba(27, 100, 139, 0.68),
+            rgba(18, 55, 82, 0.85) 60%,
+            rgba(8, 30, 48, 0.92)
+        );
+
+    border-color: rgba(139, 232, 255, 0.24);
+}
+
+.bottom-panel::before {
+    background: rgba(99, 201, 245, 0.17);
+}
+
+.panel-eyebrow {
+    color: var(--ice, #8be8ff);
+}
+
+.requirement-dot {
+    color: #8be8ff;
+
+    text-shadow:
+        0 0 12px rgba(139, 232, 255, 0.7);
+}
+
+.bottom-panel-content p {
+    color: rgba(226, 239, 249, 0.75);
+}
+
+.card-btn {
+    color: #082b40;
+
+    background:
+        linear-gradient(
+            120deg,
+            #d8f5ff,
+            #73dafa
+        );
+
+    box-shadow:
+        0 8px 25px rgba(99, 201, 245, 0.18);
+}
+
+.card-btn:hover {
+    box-shadow:
+        0 13px 30px rgba(99, 201, 245, 0.30);
+}
+
+
+/* =====================================================
+   12. FOOTER
+===================================================== */
+
+.footer-brand strong {
+    color: var(--emerald-light);
+}
+
+.page-footer > a:hover {
+    color: var(--emerald-light);
+}
+
+
+/* =====================================================
+   13. INTERACTIVE 3D TERRAIN
+===================================================== */
+
+.terrain-glass-panel {
+    border-color: rgba(139, 232, 255, 0.20);
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13, 48, 70, 0.88),
+            rgba(5, 24, 42, 0.94)
+        );
+}
+
+.terrain-status {
+    color: var(--emerald-light);
+}
+
+.terrain-format,
+.terrain-footer {
+    color: rgba(226, 239, 249, 0.48);
+}
+
+.terrain-viewport {
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(45, 125, 164, 0.31),
+            rgba(4, 19, 30, 0.96) 75%
+        );
+
+    border-color: rgba(139, 232, 255, 0.16);
+}
+
+.terrain-loading {
+    background: rgba(4, 19, 32, 0.76);
+}
+
+.terrain-loader {
+    border-color: rgba(139, 232, 255, 0.16);
+
+    border-top-color: var(--emerald-light);
+}
+
+.terrain-buttons button {
+    border-color: rgba(139, 232, 255, 0.23);
+
+    color: var(--emerald-light);
+}
+
+.terrain-buttons button:hover:not(:disabled) {
+    background: rgba(99, 201, 245, 0.18);
+
+    border-color: var(--emerald-light);
+}
+
+
+/* =====================================================
+   14. RESPONSIVE
+   Layout and dimensions remain inherited from RINJANI.CSS.
+===================================================== */
+
+@media (max-width: 700px) {
+
+    .hero-section {
+        background-position: 58% center;
     }
 
-
-    .nav-right{
-        gap:10px;
-    }
-
-
-    .user-name{
-        font-size:13px;
-    }
-
-
-    .back-btn{
-        padding:10px 15px;
-    }
-
-
-    .hero-section h1{
-        font-size:46px;
-    }
-
-
-    .info-grid{
-        grid-template-columns:1fr;
-    }
-
-
-    .info-card,
-    .detail-box{
-        padding:24px;
-    }
-
-
-    .detail-box h2{
-        font-size:22px;
-    }
-
-
-    .panel-left h3{
-        font-size:24px;
-    }
-
-
-    .card-btn{
-        width:100%;
+    .hero-background {
+        background:
+            linear-gradient(
+                90deg,
+                rgba(3, 18, 32, 0.91),
+                rgba(3, 22, 40, 0.56)
+            );
     }
 
 }

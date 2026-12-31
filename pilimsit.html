@@ -2,762 +2,2263 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ngga Plimsit | ESCORT</title>
 
-<title>Ngga Pilimsit | ESCORT</title>
+    <link rel="stylesheet" href="plimsit.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
 
-<link rel="stylesheet" href="plimsit.css">
-
-<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
 </head>
 
 <body>
 
-<!-- BLUR -->
-<div class="bg-blur blur1"></div>
-<div class="bg-blur blur2"></div>
+    <!-- ATMOSPHERE -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="particle-layer" id="particles"></div>
 
-
-<!-- NAVBAR -->
-<nav class="navbar">
-
-    <div class="logo">
-        ESCORT
-    </div>
-
-    <div class="nav-right">
-
-        <span class="user-name">
-            Ngga Pilimsit
-        </span>
-
-        <a href="dashboard.html" class="back-btn">
-            ← Back
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+            >
         </a>
 
-    </div>
+        <div class="nav-right">
+            <span class="mountain-label">
+                <span class="status-dot"></span>
+                NGGA PLIMSIT
+            </span>
 
-</nav>
+            <a href="dashboard.html" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <!-- HERO -->
+        <section class="hero-section reveal">
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-location">
+                    <span class="location-line"></span>
+                    PAPUA, INDONESIA
+                    <span class="location-separator">•</span>
+                    4,717 M ABOVE SEA LEVEL
+                </div>
+
+                <p class="hero-eyebrow">
+                    THE REMOTE HIGHLANDS
+                </p>
+
+                <h1>
+                    Ngga
+                    <span>Plimsit.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover the remote highlands of Papua.
+                    Explore the rugged mountain terrain, understand
+                    high-altitude environmental conditions, and
+                    prepare your expedition with safety as a priority.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#mountain-overview" class="primary-btn">
+                        Explore Mountain <span>↘</span>
+                    </a>
+
+                    <div class="hero-tag">
+                        <span class="tag-icon">❄</span>
+                        High-Altitude Expedition
+                    </div>
+
+                </div>
+
+                <div class="hero-bottom">
+
+                    <div class="hero-stat">
+                        <strong>4,717<span>m</span></strong>
+                        <small>SUMMIT ELEVATION</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>EXTREME</strong>
+                        <small>EXPEDITION DIFFICULTY</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>PAPUA</strong>
+                        <small>MAOKE MOUNTAINS</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-scroll">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+
+        </section>
 
 
-<!-- MAIN -->
-<section class="main-container">
+        <!-- INTERACTIVE 3D NGGA PLIMSIT TERRAIN -->
+        <section class="terrain-section content-section reveal" id="plimsit-terrain">
+
+            <div class="section-heading">
+
+                <div>
+                    <span class="section-eyebrow">
+                        01 / INTERACTIVE TERRAIN
+                    </span>
+
+                    <h2>
+                        Explore Ngga Plimsit
+                        <span>in 3D</span>
+                    </h2>
+
+                    <p>
+                        Explore the geographic terrain of Ngga Plimsit
+                        through an interactive 3D mountain model.
+                    </p>
+                </div>
+
+                <div class="section-mark">
+                    3D TERRAIN / NGGA PLIMSIT
+                </div>
+
+            </div>
 
 
-    <!-- LEFT -->
-    <div class="hero-section">
+            <div class="terrain-glass-panel">
 
-        <p class="small-text">
-            PAPUA, INDONESIA • 4,717 MASL
-        </p>
+                <div class="terrain-toolbar">
 
-        <h1>
-            Ngga <br>
-            Pilimsit
-        </h1>
+                    <div class="terrain-status">
+                        <span class="status-dot"></span>
+                        <span id="terrain-status">
+                            INITIALIZING 3D VIEWER
+                        </span>
+                    </div>
 
-        <div class="hero-buttons">
+                    <span class="terrain-format">
+                        GLB MODEL · THREE.JS
+                    </span>
 
-            <button class="primary-btn">
-                High-Altitude Mountain Expedition
+                </div>
+
+
+                <div class="terrain-viewport" id="plimsit3dCanvas">
+
+                    <div class="terrain-loading" id="terrain-loading">
+
+                        <div class="terrain-loader"></div>
+
+                        <strong>
+                            Loading Ngga Plimsit Terrain
+                        </strong>
+
+                        <span id="terrain-progress">
+                            Preparing 3D model...
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terrain-controls">
+
+                    <div class="terrain-instructions">
+
+                        <strong>
+                            Navigation Controls
+                        </strong>
+
+                        <span>
+                            Drag to rotate · Scroll to zoom · Right-click to pan
+                        </span>
+
+                    </div>
+
+
+                    <div class="terrain-buttons">
+
+                        <button
+                            type="button"
+                            id="terrain-zoom-out"
+                            aria-label="Zoom out"
+                            disabled
+                        >
+                            −
+                        </button>
+
+                        <button
+                            type="button"
+                            id="terrain-zoom-in"
+                            aria-label="Zoom in"
+                            disabled
+                        >
+                            +
+                        </button>
+
+                        <button
+                            type="button"
+                            id="terrain-rotate"
+                            aria-label="Toggle automatic rotation"
+                            disabled
+                        >
+                            360°
+                        </button>
+
+                        <button
+                            type="button"
+                            id="terrain-reset"
+                            disabled
+                        >
+                            Reset View
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terrain-footer">
+
+                    <span>
+                        GEOGRAPHIC TERRAIN VISUALIZATION
+                    </span>
+
+                    <span>
+                        MODEL FILE: PLIMSIT.GLB
+                    </span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOUNTAIN OVERVIEW -->
+        <section class="content-section" id="mountain-overview">
+
+            <div class="section-heading reveal">
+
+                <div>
+                    <span class="section-eyebrow">
+                        01 / MOUNTAIN PROFILE
+                    </span>
+
+                    <h2>
+                        Mountain
+                        <span>Overview</span>
+                    </h2>
+
+                    <p>
+                        Essential information before your Ngga Plimsit expedition.
+                    </p>
+                </div>
+
+                <div class="section-mark">
+                    PLIMSIT / 01
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <article class="info-card weather-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🌨️</span>
+                        <span class="card-code">01</span>
+                    </div>
+
+                    <h3 id="overview-weather">
+                        Loading...
+                    </h3>
+
+                    <p>Regional weather forecast</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card temperature-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🌡️</span>
+                        <span class="card-code">02</span>
+                    </div>
+
+                    <h3 id="overview-temperature">
+                        --°C
+                    </h3>
+
+                    <p>Regional air temperature</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card elevation-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">⛰️</span>
+                        <span class="card-code">03</span>
+                    </div>
+
+                    <h3>4,717 m</h3>
+
+                    <p>Summit elevation</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card difficulty-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🧗</span>
+                        <span class="card-code">04</span>
+                    </div>
+
+                    <h3>Extreme</h3>
+
+                    <p>Expedition difficulty</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card equipment-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🎒</span>
+                        <span class="card-code">05</span>
+                    </div>
+
+                    <h3>Required</h3>
+
+                    <p>Sleeping bag</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card risk-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">⚠️</span>
+                        <span class="card-code">06</span>
+                    </div>
+
+                    <h3>Very High</h3>
+
+                    <p>Hypothermia risk</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- BMKG WEATHER DASHBOARD -->
+        <section class="weather-section reveal" id="weather-dashboard">
+
+            <div class="weather-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        02 / WEATHER MONITORING
+                    </span>
+
+                    <h2>
+                        BMKG Weather
+                        <span>Dashboard</span>
+                    </h2>
+
+                    <p>
+                        Regional forecast data for the area around Ngga Plimsit.
+                    </p>
+
+                </div>
+
+
+                <div class="bmkg-brand">
+
+                    <span class="bmkg-symbol">◉</span>
+
+                    <div>
+                        <strong>BMKG</strong>
+                        <small>OFFICIAL WEATHER DATA</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="weather-main-card">
+
+                <div class="weather-current">
+
+                    <div class="weather-current-top">
+
+                        <span class="weather-live">
+                            <span class="status-dot"></span>
+                            FORECAST DATA
+                        </span>
+
+                        <span
+                            class="weather-location"
+                            id="weather-location"
+                        >
+                            Tembagapura, Papua
+                        </span>
+
+                    </div>
+
+
+                    <div class="weather-current-content">
+
+                        <div
+                            class="weather-condition-icon"
+                            id="weather-icon"
+                        >
+                            🌨️
+                        </div>
+
+                        <div class="weather-current-text">
+
+                            <h3 id="weather-description">
+                                Loading forecast...
+                            </h3>
+
+                            <p id="weather-time">
+                                Waiting for BMKG data
+                            </p>
+
+                        </div>
+
+                        <div class="weather-temperature">
+
+                            <strong id="weather-temperature">
+                                --°
+                            </strong>
+
+                            <span>C</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="weather-metrics">
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">💧</span>
+
+                            <div>
+                                <small>Humidity</small>
+                                <strong id="weather-humidity">--%</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">🌬️</span>
+
+                            <div>
+                                <small>Wind Speed</small>
+                                <strong id="weather-wind">-- km/h</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">🧭</span>
+
+                            <div>
+                                <small>Wind Direction</small>
+                                <strong id="weather-direction">--</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">👁️</span>
+
+                            <div>
+                                <small>Visibility</small>
+                                <strong id="weather-visibility">--</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+                <div class="weather-forecast">
+
+                    <div class="forecast-heading">
+
+                        <div>
+                            <span class="forecast-label">
+                                UPCOMING CONDITIONS
+                            </span>
+
+                            <h3>Forecast Timeline</h3>
+                        </div>
+
+                        <span class="forecast-period">
+                            NEXT 3 DAYS
+                        </span>
+
+                    </div>
+
+
+                    <div class="forecast-list" id="forecast-list">
+
+                        <div class="forecast-placeholder">
+                            Retrieving forecast from BMKG...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="weather-footer">
+
+                <div class="weather-source">
+
+                    <span class="source-dot"></span>
+
+                    <p>
+                        Source:
+                        <a
+                            href="https://www.bmkg.go.id/data/prakiraan-cuaca"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            BMKG — Badan Meteorologi, Klimatologi, dan Geofisika
+                        </a>
+                    </p>
+
+                </div>
+
+                <p id="weather-updated">
+                    Last update: waiting for data
+                </p>
+
+            </div>
+
+
+            <div class="weather-disclaimer">
+
+                <span>ⓘ</span>
+
+                <p>
+                    BMKG data represents a regional forecast for the selected
+                    administrative area. It is not a direct measurement at the
+                    Ngga Plimsit summit. Weather conditions at higher elevations
+                    may differ significantly.
+                </p>
+
+            </div>
+
+
+            <div class="elevation-context">
+
+                <div class="elevation-context-icon">
+                    🏔️
+                </div>
+
+                <div>
+
+                    <span class="context-label">
+                        MOUNTAIN ELEVATION CONTEXT
+                    </span>
+
+                    <h3>
+                        Conditions can change with altitude
+                    </h3>
+
+                    <p>
+                        Higher elevations may experience colder temperatures,
+                        stronger winds, and reduced visibility. Treat this as
+                        general mountain context, not a live summit reading.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPEDITION PREPARATION -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        03 / EXPEDITION PREPARATION
+                    </span>
+
+                    <h2>
+                        Prepare Your
+                        <span>Expedition</span>
+                    </h2>
+
+                    <p>
+                        Plan equipment and rental needs before departure.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    GEAR / 02
+                </div>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+                <article class="detail-box logistics-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🎒</div>
+
+                        <div>
+                            <span class="detail-label">
+                                EQUIPMENT CHECKLIST
+                            </span>
+
+                            <h3>Required Logistics</h3>
+                        </div>
+
+                        <span class="detail-number">01</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Essential equipment to prepare before starting the expedition.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🧥 Heavy Insulated Jacket</div>
+                        <div>🥾 Mountaineering Boots</div>
+                        <div>🧤 Thermal Gloves</div>
+                        <div>🧢 Warm Headwear</div>
+                        <div>🥽 Eye Protection Against Ice & UV Radiation</div>
+                        <div>🔥 Sodium Acetate Sleeping Bag</div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="detail-box rental-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🏕️</div>
+
+                        <div>
+                            <span class="detail-label">
+                                BASECAMP SERVICES
+                            </span>
+
+                            <h3>Basecamp Rentals</h3>
+                        </div>
+
+                        <span class="detail-number">02</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Equipment that may be available to rent at the basecamp.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>💰 Sodium Acetate Sleeping Bag</div>
+                        <div>🧥 Heavy Insulated Jacket</div>
+                        <div>🧤 Thermal Gloves</div>
+                        <div>🔦 Headlamp</div>
+                        <div>⛺ High-Altitude Expedition Tent</div>
+                        <div>🧗 Mountaineering Equipment</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- HIKER RECOMMENDATIONS -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        04 / HIKER PREPARATION
+                    </span>
+
+                    <h2>
+                        Choose Your
+                        <span>Readiness</span>
+                    </h2>
+
+                    <p>
+                        Preparation recommendations for different hiking experience levels.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    HIKER / 03
+                </div>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+                <article class="detail-box beginner-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🌱</div>
+
+                        <div>
+                            <span class="detail-label">
+                                STARTER GUIDE
+                            </span>
+
+                            <h3>Beginner Recommendations</h3>
+                        </div>
+
+                        <span class="detail-number">03</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Important preparation reminders for hikers who are new
+                        to high-altitude mountain environments.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🛌 Sleeping Bag HIGHLY RECOMMENDED</div>
+                        <div>🧥 Adequate Insulated Clothing</div>
+                        <div>🩹 Comprehensive First Aid Kit</div>
+                        <div>🥤 Extra Water & Hydration Supplies</div>
+                        <div>🍫 High-Energy Emergency Food</div>
+                        <div>🔦 Headlamp / Flashlight</div>
+                        <div>🧭 An Experienced Guide Is Recommended</div>
+                        <div>👥 Avoid Hiking Alone</div>
+
+                    </div>
+
+                </article>
+
+
+                <article class="detail-box master-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🧭</div>
+
+                        <div>
+                            <span class="detail-label">
+                                EXPERIENCED HIKER
+                            </span>
+
+                            <h3>Advanced Recommendations</h3>
+                        </div>
+
+                        <span class="detail-number">04</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Preparation reminders for experienced hikers
+                        in demanding mountain environments.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🛌 Sleeping Bag REQUIRED</div>
+                        <div>🧥 Complete Thermal Protection</div>
+                        <div>🥾 Technical Mountaineering Equipment</div>
+                        <div>🧗 High-Altitude Mountaineering Experience</div>
+                        <div>🧭 An Experienced Guide Is Recommended</div>
+                        <div>⚠ Monitor Weather Conditions</div>
+                        <div>🥤 Maintain Hydration & Energy</div>
+                        <div>📱 Emergency Communication Device</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY CENTER -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        05 / SAFETY CENTER
+                    </span>
+
+                    <h2>
+                        Mountain
+                        <span>Safety Guide</span>
+                    </h2>
+
+                    <p>
+                        Understand the environmental risks and prepare for emergencies.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    SAFETY / 04
+                </div>
+
+            </div>
+
+
+            <div class="detail-grid">
+
+
+                <!-- HIGH RISK ENVIRONMENT -->
+                <article class="detail-box danger-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">⚠️</div>
+
+                        <div>
+                            <span class="detail-label">
+                                ENVIRONMENTAL ALERT
+                            </span>
+
+                            <h3>High-Risk Environment</h3>
+                        </div>
+
+                        <span class="detail-number">05</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Environmental hazards that hikers should be aware of.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🏔 Extreme High-Altitude Environment</div>
+                        <div>❄ Exposure to Ice & Freezing Snow</div>
+                        <div>😵 Risk of Altitude Illness</div>
+                        <div>🌪 Strong Mountain Winds</div>
+                        <div>🌨 Rapid Weather Changes</div>
+                        <div>🚫 Remote & Difficult Terrain</div>
+                        <div>🧊 Glacier & Crevasse Hazards</div>
+                        <div>⚠ Limited Visibility During Storms</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- HYPOTHERMIA -->
+                <article class="detail-box firstaid-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🚑</div>
+
+                        <div>
+                            <span class="detail-label">
+                                EMERGENCY RESPONSE
+                            </span>
+
+                            <h3>Hypothermia First Aid</h3>
+                        </div>
+
+                        <span class="detail-number">06</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        General safety reminders for responding to suspected hypothermia.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>❄ Recognize Shivering and Confusion</div>
+                        <div>🛑 Move to a Warmer, Sheltered Location</div>
+                        <div>🧥 Add Dry, Warm Layers of Clothing</div>
+                        <div>🛌 Use a Sleeping Bag for Insulation</div>
+                        <div>🔥 Warm the Person Gradually</div>
+                        <div>🥤 Offer a Warm Drink Only If Fully Alert and Able to Swallow</div>
+                        <div>🚨 Contact Search and Rescue (SAR)</div>
+                        <div>🏥 Arrange Evacuation if the Condition Worsens</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- LOST ALONE -->
+                <article class="detail-box lost-alone-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🧭</div>
+
+                        <div>
+                            <span class="detail-label">
+                                NAVIGATION SAFETY
+                            </span>
+
+                            <h3>Getting Lost While Hiking Alone</h3>
+                        </div>
+
+                        <span class="detail-number">07</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>🛑 Stop and Avoid Wandering Aimlessly</div>
+                        <div>🔙 Retrace Your Steps Only If the Route Is Clearly Identifiable</div>
+                        <div>📍 Mark Your Last Known Location</div>
+                        <div>📱 Try Calling or Using Emergency Communication Channels</div>
+                        <div>🏕 Stay in a Safe, Visible Location</div>
+                        <div>💧 Conserve Water, Food, and Energy</div>
+                        <div>🔦 Use Light or Sound to Signal Your Location</div>
+                        <div>🧊 Avoid Unknown Ice Fields and Crevasses</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- LOST GROUP -->
+                <article class="detail-box lost-group-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">👥</div>
+
+                        <div>
+                            <span class="detail-label">
+                                TEAM SAFETY
+                            </span>
+
+                            <h3>Getting Lost While Hiking in a Group</h3>
+                        </div>
+
+                        <span class="detail-number">08</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>🛑 Stop the Entire Group</div>
+                        <div>👥 Keep Everyone Together</div>
+                        <div>🩹 Check for Injuries or Exhaustion</div>
+                        <div>📍 Mark the Last Known Position on the Route</div>
+                        <div>🧭 Retrace Your Steps Only Along a Clear, Safe Route</div>
+                        <div>📱 Try All Available Communication Methods</div>
+                        <div>🏕 Stay Together if No Known Route Is Available</div>
+                        <div>💧 Distribute Water and Food Carefully</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- CREVASSE -->
+                <article class="detail-box crevasse-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🧊</div>
+
+                        <div>
+                            <span class="detail-label">
+                                GLACIAL HAZARD
+                            </span>
+
+                            <h3>Crevasse & Icefall Hazards</h3>
+                        </div>
+
+                        <span class="detail-number">09</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>⚠ Watch for Cracks and Unstable Ice</div>
+                        <div>🛑 Stop if the Route Becomes Unsafe</div>
+                        <div>🧭 Follow Designated Safe Routes</div>
+                        <div>🧗 Avoid Unstable Ice Sections</div>
+                        <div>👥 Keep the Group Together</div>
+                        <div>📍 Remember the Last Known Safe Location</div>
+                        <div>🚫 Never Cross Unknown Ice Terrain</div>
+                        <div>🚨 Contact SAR if Communication Is Available</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- ROCKFALL -->
+                <article class="detail-box rockfall-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🪨</div>
+
+                        <div>
+                            <span class="detail-label">
+                                TERRAIN HAZARD
+                            </span>
+
+                            <h3>Rockfall & Unstable Terrain</h3>
+                        </div>
+
+                        <span class="detail-number">10</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>⚠ Watch for Loose Rocks Above the Trail</div>
+                        <div>🛑 Avoid Stopping Beneath Unstable Cliffs</div>
+                        <div>🪖 Protect Your Head from Falling Objects</div>
+                        <div>🏃 Move Away from Hazardous Areas if It Is Safe</div>
+                        <div>🧗 Avoid Unstable Climbing Sections</div>
+                        <div>👥 Keep the Group Together</div>
+                        <div>🛤 Check the Route Before Continuing</div>
+                        <div>🚨 Contact SAR if the Route Becomes Unsafe</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- WHITEOUT -->
+                <article class="detail-box whiteout-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🌨️</div>
+
+                        <div>
+                            <span class="detail-label">
+                                EXTREME WEATHER
+                            </span>
+
+                            <h3>Whiteout & Extreme Weather</h3>
+                        </div>
+
+                        <span class="detail-number">11</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>🛑 Stop When Visibility Becomes Extremely Poor</div>
+                        <div>🧭 Do Not Continue into Unknown Terrain</div>
+                        <div>👥 Stay Close to Your Group</div>
+                        <div>🏕 Move to a Sheltered Location if Possible</div>
+                        <div>🧥 Protect Yourself from Wind and Cold</div>
+                        <div>📍 Mark Your Current Safe Location</div>
+                        <div>📱 Attempt Emergency Communication</div>
+                        <div>🚨 Follow Instructions from SAR or Local Authorities</div>
+
+                    </div>
+
+                </article>
+
+
+                <!-- POISONING -->
+                <article class="detail-box poisoning-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">☠️</div>
+
+                        <div>
+                            <span class="detail-label">
+                                HEALTH ALERT
+                            </span>
+
+                            <h3>Suspected Poisoning Procedures</h3>
+                        </div>
+
+                        <span class="detail-number">12</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>🛑 Stop Consuming the Suspected Food or Substance</div>
+                        <div>🚫 Do Not Induce Vomiting</div>
+                        <div>🧪 Keep the Suspected Food or Plant for Identification, if Safe</div>
+                        <div>💧 Do Not Give Anything by Mouth to an Unconscious Person</div>
+                        <div>📱 Contact Medical Assistance or SAR Immediately</div>
+                        <div>👀 Monitor Breathing and Consciousness</div>
+                        <div>⚫ Activated Charcoal Is Not a Universal Antidote</div>
+                        <div>🚨 Use Activated Charcoal Only When Specifically Directed by a Medical Professional</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SLEEPING BAG REQUIREMENT -->
+        <section class="bottom-panel reveal">
+
+            <div class="bottom-panel-content">
+
+                <span class="panel-eyebrow">
+                    ESCORT SAFETY REQUIREMENT
+                </span>
+
+                <h2>
+                    <span class="requirement-dot">●</span>
+                    Sodium Acetate Sleeping Bag: REQUIRED
+                </h2>
+
+                <p>
+                    Extreme altitude, freezing conditions, strong winds,
+                    icy terrain, and the remote mountain environment make
+                    thermal protection essential during a Ngga Plimsit expedition.
+                </p>
+
+            </div>
+
+
+            <button onclick="goToCard()" class="card-btn">
+                Continue Expedition <span>→</span>
             </button>
 
-            <button class="glass-btn">
-                Maoke Mountains
-            </button>
-
-        </div>
-
-    </div>
+        </section>
 
 
-    <!-- RIGHT -->
-    <div class="info-section">
+        <!-- FOOTER -->
+        <footer class="page-footer">
 
-
-        <!-- INFO GRID -->
-        <div class="info-grid">
-
-            <div class="info-card">
-
-                <span>🌨</span>
-
-                <h3>
-                    Cold & Snowy
-                </h3>
-
-                <p>
-                    Weather
-                </p>
-
+            <div class="footer-brand">
+                <strong>ESCORT</strong>
+                <span>Explore. Monitor. Survive.</span>
             </div>
 
+            <span class="footer-mountain">
+                NGGA PLIMSIT • PAPUA, INDONESIA
+            </span>
 
-            <div class="info-card">
+            <a href="dashboard.html">
+                Back to Dashboard ↑
+            </a>
 
-                <span>🌡</span>
+        </footer>
 
-                <h3>
-                    0–8°C
-                </h3>
+    </main>
 
-                <p>
-                    Temperature
-                </p>
 
-            </div>
+    <!-- NAVIGATION -->
+    <script>
 
+        function goToCard() {
 
-            <div class="info-card">
+            localStorage.setItem(
+                "selectedMountain",
+                "Ngga Plimsit"
+            );
 
-                <span>⛰</span>
+            window.location.href = "hiking.html";
 
-                <h3>
-                    4,717 MASL
-                </h3>
+        }
 
-                <p>
-                    Elevation
-                </p>
+    </script>
 
-            </div>
 
+    <!-- SCROLL REVEAL -->
+    <script>
 
-            <div class="info-card">
+        const revealObserver = new IntersectionObserver((entries) => {
 
-                <span>🧗</span>
+            entries.forEach((entry) => {
 
-                <h3>
-                    Extreme
-                </h3>
+                if (entry.isIntersecting) {
 
-                <p>
-                    Difficulty
-                </p>
+                    entry.target.classList.add("is-visible");
 
-            </div>
+                    revealObserver.unobserve(entry.target);
 
+                }
 
-            <div class="info-card">
+            });
 
-                <span>🎒</span>
+        }, {
+            threshold: 0.12
+        });
 
-                <h3>
-                    Required
-                </h3>
 
-                <p>
-                    Sleeping Bag
-                </p>
+        document.querySelectorAll(".reveal").forEach((element) => {
+            revealObserver.observe(element);
+        });
 
-            </div>
+    </script>
 
 
-            <div class="info-card danger-card">
+    <!-- CARD TILT -->
+    <script>
 
-                <span>⚠</span>
+        if (
+            window.matchMedia("(hover: hover) and (pointer: fine)").matches
+        ) {
 
-                <h3>
-                    VERY HIGH
-                </h3>
+            document.querySelectorAll(".info-card, .detail-box").forEach((card) => {
 
-                <p>
-                    Hypothermia Risk
-                </p>
+                card.addEventListener("mousemove", (event) => {
 
-            </div>
+                    const rect = card.getBoundingClientRect();
 
-        </div>
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
 
+                    const rotateY = ((x / rect.width) - 0.5) * 3;
+                    const rotateX = (0.5 - y / rect.height) * 3;
 
-        <!-- LOGISTICS -->
-        <div class="detail-box logistics-box">
+                    card.style.setProperty("--rotate-x", `${rotateX}deg`);
+                    card.style.setProperty("--rotate-y", `${rotateY}deg`);
 
-            <h2>
-                🎒 Required Logistics
-            </h2>
+                });
 
-            <div class="detail-list">
 
-                <div>
-                    🧥 Heavy Insulated Jacket
-                </div>
+                card.addEventListener("mouseleave", () => {
 
-                <div>
-                    🥾 Mountaineering Boots
-                </div>
+                    card.style.setProperty("--rotate-x", "0deg");
+                    card.style.setProperty("--rotate-y", "0deg");
 
-                <div>
-                    🧤 Thermal Gloves
-                </div>
+                });
 
-                <div>
-                    🧢 Warm Headwear
-                </div>
+            });
 
-                <div>
-                    🥽 Eye Protection Against Ice & UV Radiation
-                </div>
+        }
 
-                <div>
-                    🔥 Sodium Acetate Sleeping Bag
-                </div>
+    </script>
 
-            </div>
 
-        </div>
+    <!-- AMBIENT PARTICLES -->
+    <script>
 
+        const particleLayer = document.getElementById("particles");
 
-        <!-- RENTAL -->
-        <div class="detail-box rental-box">
+        for (let i = 0; i < 24; i++) {
 
-            <h2>
-                🏕 Base Camp Rentals
-            </h2>
+            const particle = document.createElement("span");
 
-            <div class="detail-list">
+            particle.className = "ambient-particle";
 
-                <div>
-                    💰 Sodium Acetate Sleeping Bag
-                </div>
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 12}s`;
+            particle.style.animationDuration = `${10 + Math.random() * 12}s`;
+            particle.style.opacity = `${0.15 + Math.random() * 0.35}`;
 
-                <div>
-                    🧥 Heavy Insulated Jacket
-                </div>
+            particleLayer.appendChild(particle);
 
-                <div>
-                    🧤 Thermal Gloves
-                </div>
+        }
 
-                <div>
-                    🔦 Headlamp
-                </div>
+    </script>
 
-                <div>
-                    ⛺ High-Altitude Expedition Tent
-                </div>
 
-                <div>
-                    🧗 Mountaineering Equipment
-                </div>
+    <!-- BMKG WEATHER INTEGRATION -->
+    <script>
 
-            </div>
+        const BMKG_URL =
+            "https://escort-nggaplimsit-weather.perdanaadhyasta.workers.dev/api/weather";
 
-        </div>
 
+        const weatherElements = {
 
-        <!-- BEGINNER -->
-        <div class="detail-box beginner-box">
+            icon: document.getElementById("weather-icon"),
+            description: document.getElementById("weather-description"),
+            temperature: document.getElementById("weather-temperature"),
+            time: document.getElementById("weather-time"),
 
-            <h2>
-                👶 Beginner Recommendations
-            </h2>
+            humidity: document.getElementById("weather-humidity"),
+            wind: document.getElementById("weather-wind"),
+            direction: document.getElementById("weather-direction"),
+            visibility: document.getElementById("weather-visibility"),
 
-            <div class="detail-list">
+            location: document.getElementById("weather-location"),
+            updated: document.getElementById("weather-updated"),
 
-                <div>
-                    🛌 Sleeping Bag HIGHLY RECOMMENDED
-                </div>
+            forecast: document.getElementById("forecast-list"),
 
-                <div>
-                    🧥 Adequate Insulated Clothing
-                </div>
+            overviewWeather: document.getElementById("overview-weather"),
+            overviewTemperature: document.getElementById("overview-temperature")
 
-                <div>
-                    🩹 Comprehensive First Aid Kit
-                </div>
+        };
 
-                <div>
-                    🥤 Extra Water & Hydration Supplies
-                </div>
 
-                <div>
-                    🍫 High-Energy Emergency Food
-                </div>
+        function getWeatherIcon(description = "") {
 
-                <div>
-                    🔦 Headlamp / Flashlight
-                </div>
+            const weather = description.toLowerCase();
 
-                <div>
-                    🧭 An Experienced Guide Is Recommended
-                </div>
+            if (
+                weather.includes("petir") ||
+                weather.includes("thunder")
+            ) {
+                return "⛈️";
+            }
 
-                <div>
-                    👥 Avoid Hiking Alone
-                </div>
+            if (
+                weather.includes("hujan") ||
+                weather.includes("rain")
+            ) {
+                return "🌧️";
+            }
 
-            </div>
+            if (
+                weather.includes("kabut") ||
+                weather.includes("fog") ||
+                weather.includes("asap") ||
+                weather.includes("mist")
+            ) {
+                return "🌫️";
+            }
 
-        </div>
+            if (
+                weather.includes("berawan") ||
+                weather.includes("cloud")
+            ) {
+                return "⛅";
+            }
 
+            if (
+                weather.includes("cerah") ||
+                weather.includes("sunny")
+            ) {
+                return "☀️";
+            }
 
-        <!-- ADVANCED -->
-        <div class="detail-box master-box">
+            return "🌤️";
 
-            <h2>
-                🧗 Advanced Recommendations
-            </h2>
+        }
 
-            <div class="detail-list">
 
-                <div>
-                    🛌 Sleeping Bag REQUIRED
-                </div>
+        function formatForecastTime(value) {
 
-                <div>
-                    🧥 Complete Thermal Protection
-                </div>
+            if (!value) return "Time unavailable";
 
-                <div>
-                    🥾 Technical Mountaineering Equipment
-                </div>
+            const date = new Date(value.replace(" ", "T"));
 
-                <div>
-                    🧗 High-Altitude Mountaineering Experience
-                </div>
+            if (Number.isNaN(date.getTime())) {
+                return value;
+            }
 
-                <div>
-                    🧭 An Experienced Guide Is Recommended
-                </div>
+            return date.toLocaleString("en-GB", {
+                weekday: "short",
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "Asia/Makassar"
+            });
 
-                <div>
-                    ⚠ Monitor Weather Conditions
-                </div>
+        }
 
-                <div>
-                    🥤 Maintain Hydration & Energy
-                </div>
 
-                <div>
-                    📱 Emergency Communication Device
-                </div>
+        function getForecastRows(payload) {
 
-            </div>
+            const rows = [];
 
-        </div>
+            const root = payload?.data ?? payload;
 
+            function collect(node) {
 
-        <!-- NOTICE -->
-        <div class="detail-box danger-box">
+                if (!node) return;
 
-            <h2>
-                ⚠ High-Risk Environment
-            </h2>
+                if (Array.isArray(node)) {
 
-            <div class="detail-list">
+                    node.forEach(collect);
 
-                <div>
-                    🏔 Extreme High-Altitude Environment
-                </div>
+                    return;
 
-                <div>
-                    ❄ Exposure to Ice & Freezing Snow
-                </div>
+                }
 
-                <div>
-                    😵 Risk of Altitude Illness
-                </div>
+                if (typeof node !== "object") return;
 
-                <div>
-                    🌪 Strong Mountain Winds
-                </div>
+                const hasWeatherFields =
+                    node.weather_desc !== undefined ||
+                    node.t !== undefined ||
+                    node.local_datetime !== undefined;
 
-                <div>
-                    🌨 Rapid Weather Changes
-                </div>
+                if (hasWeatherFields) {
 
-                <div>
-                    🚫 Remote & Difficult Terrain
-                </div>
+                    rows.push(node);
 
-                <div>
-                    🧊 Glacier & Crevasse Hazards
-                </div>
+                    return;
 
-                <div>
-                    ⚠ Limited Visibility During Storms
-                </div>
+                }
 
-            </div>
+                if (node.cuaca) collect(node.cuaca);
+                if (node.data) collect(node.data);
+                if (node.prakiraan) collect(node.prakiraan);
 
-        </div>
+            }
 
+            collect(root);
 
-        <!-- HYPOTHERMIA -->
-        <div class="detail-box firstaid-box">
+            return rows;
 
-            <h2>
-                🚑 Hypothermia First Aid
-            </h2>
+        }
 
-            <div class="detail-list">
 
-                <div>
-                    ❄ Recognize Shivering and Confusion
-                </div>
+        function getForecastDate(row) {
 
-                <div>
-                    🛑 Move to a Warmer, Sheltered Location
-                </div>
+            return row.local_datetime ||
+                   row.utc_datetime ||
+                   row.datetime ||
+                   row.time ||
+                   "";
 
-                <div>
-                    🧥 Add Dry, Warm Layers of Clothing
-                </div>
+        }
 
-                <div>
-                    🛌 Use a Sleeping Bag for Insulation
-                </div>
 
-                <div>
-                    🔥 Warm the Person Gradually
-                </div>
+        function renderForecast(rows) {
 
-                <div>
-                    🥤 Offer a Warm Drink Only If Fully Alert and Able to Swallow
-                </div>
+            const upcoming = rows.slice(0, 6);
 
-                <div>
-                    🚨 Contact Search and Rescue (SAR)
-                </div>
+            if (!upcoming.length) {
 
-                <div>
-                    🏥 Arrange Evacuation if the Condition Worsens
-                </div>
+                weatherElements.forecast.innerHTML =
+                    '<div class="forecast-placeholder">Forecast data is currently unavailable.</div>';
 
-            </div>
+                return;
 
-        </div>
+            }
 
 
-        <!-- LOST ALONE -->
-        <div class="detail-box lost-alone-box">
+            weatherElements.forecast.innerHTML = upcoming.map((row) => {
 
-            <h2>
-                🧭 Getting Lost While Hiking Alone
-            </h2>
+                const description =
+                    row.weather_desc_en ||
+                    row.weather_desc ||
+                    "Weather data";
 
-            <div class="detail-list">
+                const temperature =
+                    row.t !== undefined ? `${row.t}°C` : "--°C";
 
-                <div>
-                    🛑 Stop and Avoid Wandering Aimlessly
-                </div>
+                const dateText = formatForecastTime(getForecastDate(row));
 
-                <div>
-                    🔙 Retrace Your Steps Only If the Route Is Clearly Identifiable
-                </div>
+                return `
+                    <div class="forecast-item">
 
-                <div>
-                    📍 Mark Your Last Known Location
-                </div>
+                        <div class="forecast-item-weather">
 
-                <div>
-                    📱 Try Calling or Using Emergency Communication Channels
-                </div>
+                            <span class="forecast-icon">
+                                ${getWeatherIcon(description)}
+                            </span>
 
-                <div>
-                    🏕 Stay in a Safe, Visible Location
-                </div>
+                            <div>
+                                <strong>${description}</strong>
+                                <small>${dateText}</small>
+                            </div>
 
-                <div>
-                    💧 Conserve Water, Food, and Energy
-                </div>
+                        </div>
 
-                <div>
-                    🔦 Use Light or Sound to Signal Your Location
-                </div>
+                        <strong class="forecast-temp">
+                            ${temperature}
+                        </strong>
 
-                <div>
-                    🧊 Avoid Unknown Ice Fields and Crevasses
-                </div>
+                    </div>
+                `;
 
-            </div>
+            }).join("");
 
-        </div>
+        }
 
 
-        <!-- LOST GROUP -->
-        <div class="detail-box lost-group-box">
+        function updateWeatherDisplay(row, payload) {
 
-            <h2>
-                👥 Getting Lost While Hiking in a Group
-            </h2>
+            const description =
+                row.weather_desc_en ||
+                row.weather_desc ||
+                "Forecast available";
 
-            <div class="detail-list">
+            const temperature =
+                row.t !== undefined ? `${row.t}` : "--";
 
-                <div>
-                    🛑 Stop the Entire Group
-                </div>
 
-                <div>
-                    👥 Keep Everyone Together
-                </div>
+            weatherElements.icon.textContent =
+                getWeatherIcon(description);
 
-                <div>
-                    🩹 Check for Injuries or Exhaustion
-                </div>
+            weatherElements.description.textContent =
+                description;
 
-                <div>
-                    📍 Mark the Last Known Position on the Route
-                </div>
+            weatherElements.temperature.textContent =
+                temperature;
 
-                <div>
-                    🧭 Retrace Your Steps Only Along a Clear, Safe Route
-                </div>
+            weatherElements.time.textContent =
+                `Forecast: ${formatForecastTime(getForecastDate(row))}`;
 
-                <div>
-                    📱 Try All Available Communication Methods
-                </div>
 
-                <div>
-                    🏕 Stay Together if No Known Route Is Available
-                </div>
+            weatherElements.humidity.textContent =
+                row.hu !== undefined ? `${row.hu}%` : "--";
 
-                <div>
-                    💧 Distribute Water and Food Carefully
-                </div>
+            weatherElements.wind.textContent =
+                row.ws !== undefined ? `${row.ws} km/h` : "--";
 
-            </div>
+            weatherElements.direction.textContent =
+                row.wd || "--";
 
-        </div>
+            weatherElements.visibility.textContent =
+                row.vs_text || "--";
 
 
-        <!-- CREVASSE -->
-        <div class="detail-box crevasse-box">
+            const location = payload?.lokasi;
 
-            <h2>
-                🧊 Crevasse & Icefall Hazards
-            </h2>
+            if (location) {
 
-            <div class="detail-list">
+                const village =
+                    location.desa ||
+                    location.kelurahan ||
+                    "";
 
-                <div>
-                    ⚠ Watch for Cracks and Unstable Ice
-                </div>
+                const district =
+                    location.kecamatan || "";
 
-                <div>
-                    🛑 Stop if the Route Becomes Unsafe
-                </div>
+                const city =
+                    location.kotkab ||
+                    location.kabupaten ||
+                    "";
 
-                <div>
-                    🧭 Follow Designated Safe Routes
-                </div>
+                const locationText = [
+                    village,
+                    district,
+                    city
+                ].filter(Boolean).join(", ");
 
-                <div>
-                    🧗 Avoid Unstable Ice Sections
-                </div>
+                if (locationText) {
+                    weatherElements.location.textContent = locationText;
+                }
 
-                <div>
-                    👥 Keep the Group Together
-                </div>
+            }
 
-                <div>
-                    📍 Remember the Last Known Safe Location
-                </div>
 
-                <div>
-                    🚫 Never Cross Unknown Ice Terrain
-                </div>
+            weatherElements.overviewWeather.textContent =
+                description;
 
-                <div>
-                    🚨 Contact SAR if Communication Is Available
-                </div>
+            weatherElements.overviewTemperature.textContent =
+                `${temperature}°C`;
 
-            </div>
 
-        </div>
+            const analysisDate =
+                payload?.data?.[0]?.analysis_date ||
+                payload?.analysis_date;
 
+            weatherElements.updated.textContent = analysisDate
+                ? `Forecast analysis: ${formatForecastTime(analysisDate)}`
+                : `Data retrieved: ${new Date().toLocaleString("en-GB", {
+                    timeZone: "Asia/Jakarta"
+                })}`;
 
-        <!-- ROCKFALL -->
-        <div class="detail-box rockfall-box">
+        }
 
-            <h2>
-                🪨 Rockfall & Unstable Terrain
-            </h2>
 
-            <div class="detail-list">
+        async function loadBMKGWeather() {
 
-                <div>
-                    ⚠ Watch for Loose Rocks Above the Trail
-                </div>
+            try {
 
-                <div>
-                    🛑 Avoid Stopping Beneath Unstable Cliffs
-                </div>
+                const response = await fetch(BMKG_URL, {
+                    method: "GET",
+                    cache: "no-store"
+                });
 
-                <div>
-                    🪖 Protect Your Head from Falling Objects
-                </div>
+                if (!response.ok) {
+                    throw new Error(`BMKG response: ${response.status}`);
+                }
 
-                <div>
-                    🏃 Move Away from Hazardous Areas if It Is Safe
-                </div>
+                const payload = await response.json();
 
-                <div>
-                    🧗 Avoid Unstable Climbing Sections
-                </div>
+                const rows = getForecastRows(payload);
 
-                <div>
-                    👥 Keep the Group Together
-                </div>
+                if (!rows.length) {
+                    throw new Error("No forecast rows found in BMKG response.");
+                }
 
-                <div>
-                    🛤 Check the Route Before Continuing
-                </div>
 
-                <div>
-                    🚨 Contact SAR if the Route Becomes Unsafe
-                </div>
+                const sortedRows = rows.sort((a, b) => {
 
-            </div>
+                    return new Date(getForecastDate(a)) -
+                           new Date(getForecastDate(b));
 
-        </div>
+                });
 
 
-        <!-- WHITEOUT -->
-        <div class="detail-box whiteout-box">
+                const now = Date.now();
 
-            <h2>
-                🌨 Whiteout & Extreme Weather
-            </h2>
+                const currentOrNext =
+                    sortedRows.find((row) => {
 
-            <div class="detail-list">
+                        const date = new Date(
+                            getForecastDate(row).replace(" ", "T")
+                        );
 
-                <div>
-                    🛑 Stop When Visibility Becomes Extremely Poor
-                </div>
+                        return !Number.isNaN(date.getTime()) &&
+                               date.getTime() >= now;
 
-                <div>
-                    🧭 Do Not Continue into Unknown Terrain
-                </div>
+                    }) || sortedRows[0];
 
-                <div>
-                    👥 Stay Close to Your Group
-                </div>
 
-                <div>
-                    🏕 Move to a Sheltered Location if Possible
-                </div>
+                updateWeatherDisplay(currentOrNext, payload);
 
-                <div>
-                    🧥 Protect Yourself from Wind and Cold
-                </div>
+                renderForecast(sortedRows);
 
-                <div>
-                    📍 Mark Your Current Safe Location
-                </div>
+            } catch (error) {
 
-                <div>
-                    📱 Attempt Emergency Communication
-                </div>
+                console.error("BMKG weather error:", error);
 
-                <div>
-                    🚨 Follow Instructions from SAR or Local Authorities
-                </div>
+                weatherElements.icon.textContent = "🌥️";
 
-            </div>
+                weatherElements.description.textContent =
+                    "Data unavailable";
 
-        </div>
+                weatherElements.temperature.textContent = "--";
 
+                weatherElements.time.textContent =
+                    "Unable to retrieve BMKG forecast";
 
-        <!-- POISONING -->
-        <div class="detail-box poisoning-box">
+                weatherElements.humidity.textContent = "--";
+                weatherElements.wind.textContent = "--";
+                weatherElements.direction.textContent = "--";
+                weatherElements.visibility.textContent = "--";
 
-            <h2>
-                ☠️ Suspected Poisoning Procedures
-            </h2>
+                weatherElements.overviewWeather.textContent =
+                    "Unavailable";
 
-            <div class="detail-list">
+                weatherElements.overviewTemperature.textContent =
+                    "--°C";
 
-                <div>
-                    🛑 Stop Consuming the Suspected Food or Substance
-                </div>
 
-                <div>
-                    🚫 Do Not Induce Vomiting
-                </div>
+                weatherElements.forecast.innerHTML = `
+                    <div class="forecast-placeholder">
 
-                <div>
-                    🧪 Keep the Suspected Food or Plant for Identification, if Safe
-                </div>
+                        BMKG data could not be loaded.
+                        Please check your internet connection
+                        or try again later.
 
-                <div>
-                    💧 Do Not Give Anything by Mouth to an Unconscious Person
-                </div>
+                        <button
+                            type="button"
+                            id="retry-weather"
+                            class="retry-btn"
+                        >
+                            Retry forecast
+                        </button>
 
-                <div>
-                    📱 Contact Medical Assistance or SAR Immediately
-                </div>
+                    </div>
+                `;
 
-                <div>
-                    👀 Monitor Breathing and Consciousness
-                </div>
 
-                <div>
-                    ⚫ Activated Charcoal Is Not a Universal Antidote
-                </div>
+                document.getElementById("retry-weather")
+                    ?.addEventListener("click", loadBMKGWeather);
 
-                <div>
-                    🚨 Use Activated Charcoal Only When Specifically Directed by a Medical Professional
-                </div>
 
-            </div>
+                weatherElements.updated.textContent =
+                    "Forecast connection unavailable";
 
-        </div>
+            }
 
+        }
 
-        <!-- FINAL -->
-        <div class="bottom-panel">
 
-            <div class="panel-left">
+        loadBMKGWeather();
 
-                <h3>
-                    🔴 Sodium Acetate Sleeping Bag:
-                    REQUIRED
-                </h3>
+    </script>
 
-                <p>
-                    Extreme altitude, freezing conditions,
-                    strong winds, icy terrain, and the remote
-                    mountain environment make thermal
-                    protection essential during a
-                    Ngga Pilimsit expedition.
-                </p>
 
-            </div>
+    <!-- THREE.JS NGGA PLIMSIT TERRAIN VIEWER -->
+    <script type="module">
 
+        import * as THREE from "three";
 
-            <button
-                onclick="goToCard()"
-                class="card-btn"
-            >
-                Continue Expedition
-            </button>
+        import {
+            OrbitControls
+        } from "three/addons/controls/OrbitControls.js";
 
-        </div>
+        import {
+            GLTFLoader
+        } from "three/addons/loaders/GLTFLoader.js";
 
-    </div>
 
-</section>
+        const MODEL_URL =
+            "./assets/3d/plimsit.glb";
 
 
-<script>
+        const container =
+            document.getElementById("plimsit3dCanvas");
 
-function goToCard(){
+        const loading =
+            document.getElementById("terrain-loading");
 
-    localStorage.setItem(
-        "selectedMountain",
-        "Ngga Pilimsit"
-    );
+        const status =
+            document.getElementById("terrain-status");
 
-    window.location.href = "hiking.html";
+        const progress =
+            document.getElementById("terrain-progress");
 
-}
 
-</script>
+        if (container && loading && status && progress) {
+
+            const controlButtons = [
+
+                document.getElementById("terrain-zoom-out"),
+                document.getElementById("terrain-zoom-in"),
+                document.getElementById("terrain-rotate"),
+                document.getElementById("terrain-reset")
+
+            ];
+
+
+            let renderer;
+            let camera;
+            let controls;
+
+            let autoRotate = false;
+
+            let defaultCameraPosition;
+            let defaultTarget;
+
+
+            const scene = new THREE.Scene();
+
+            scene.background = null;
+
+
+            try {
+
+                renderer = new THREE.WebGLRenderer({
+
+                    antialias: true,
+                    alpha: true,
+                    powerPreference: "high-performance"
+
+                });
+
+
+                renderer.setPixelRatio(
+                    Math.min(window.devicePixelRatio || 1, 2)
+                );
+
+                renderer.setClearColor(0x000000, 0);
+
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+
+                renderer.toneMappingExposure = 1.15;
+
+                renderer.setSize(
+                    container.clientWidth,
+                    container.clientHeight,
+                    false
+                );
+
+                container.appendChild(renderer.domElement);
+
+
+                camera = new THREE.PerspectiveCamera(
+
+                    38,
+
+                    container.clientWidth / container.clientHeight,
+
+                    0.1,
+
+                    1000
+
+                );
+
+                camera.position.set(0, 4.8, 9.5);
+
+
+                scene.add(
+                    new THREE.HemisphereLight(
+                        0xe5f5ff,
+                        0x263442,
+                        2.0
+                    )
+                );
+
+
+                const keyLight = new THREE.DirectionalLight(
+                    0xffffff,
+                    2.4
+                );
+
+                keyLight.position.set(6, 9, 7);
+
+                scene.add(keyLight);
+
+
+                const fillLight = new THREE.DirectionalLight(
+                    0x8acfff,
+                    1.15
+                );
+
+                fillLight.position.set(-7, 4, -5);
+
+                scene.add(fillLight);
+
+
+                const rimLight = new THREE.DirectionalLight(
+                    0xd4eaff,
+                    0.75
+                );
+
+                rimLight.position.set(0, 5, -8);
+
+                scene.add(rimLight);
+
+
+                controls = new OrbitControls(
+                    camera,
+                    renderer.domElement
+                );
+
+                controls.enableDamping = true;
+
+                controls.dampingFactor = 0.055;
+
+                controls.enablePan = true;
+
+                controls.enableZoom = true;
+
+                controls.enableRotate = true;
+
+                controls.minDistance = 2.5;
+
+                controls.maxDistance = 22;
+
+                controls.autoRotate = false;
+
+                controls.target.set(0, 0, 0);
+
+                controls.update();
+
+
+                defaultCameraPosition = camera.position.clone();
+
+                defaultTarget = controls.target.clone();
+
+
+                status.textContent =
+                    "LOADING NGGA PLIMSIT TERRAIN";
+
+
+                const loader = new GLTFLoader();
+
+
+                loader.load(
+
+                    MODEL_URL,
+
+                    (gltf) => {
+
+                        try {
+
+                            const model = gltf.scene;
+
+                            const bounds = new THREE.Box3()
+                                .setFromObject(model);
+
+                            const center = bounds.getCenter(
+                                new THREE.Vector3()
+                            );
+
+                            const size = bounds.getSize(
+                                new THREE.Vector3()
+                            );
+
+                            const maxDimension = Math.max(
+                                size.x,
+                                size.y,
+                                size.z
+                            );
+
+
+                            if (
+                                !Number.isFinite(maxDimension) ||
+                                maxDimension <= 0
+                            ) {
+
+                                throw new Error(
+                                    "The GLB model has invalid dimensions."
+                                );
+
+                            }
+
+
+                            const scale = 5.8 / maxDimension;
+
+                            model.scale.setScalar(scale);
+
+                            model.position.set(
+
+                                -center.x * scale,
+
+                                -center.y * scale,
+
+                                -center.z * scale
+
+                            );
+
+
+                            const modelGroup = new THREE.Group();
+
+                            modelGroup.add(model);
+
+                            scene.add(modelGroup);
+
+
+                            controls.target.set(0, 0, 0);
+
+                            camera.position.set(0, 4.8, 9.5);
+
+                            controls.update();
+
+
+                            defaultCameraPosition =
+                                camera.position.clone();
+
+                            defaultTarget =
+                                controls.target.clone();
+
+
+                            controlButtons.forEach((button) => {
+
+                                if (button) {
+                                    button.disabled = false;
+                                }
+
+                            });
+
+
+                            loading.hidden = true;
+
+                            status.textContent =
+                                "TERRAIN LOADED";
+
+                        } catch (modelError) {
+
+                            console.error(
+                                "Ngga Plimsit model setup error:",
+                                modelError
+                            );
+
+                            status.textContent =
+                                "MODEL SETUP FAILED";
+
+                            loading.innerHTML = `
+                                <strong>
+                                    Could not prepare the 3D model
+                                </strong>
+                                <span>
+                                    Check the browser console for details.
+                                </span>
+                            `;
+
+                        }
+
+                    },
+
+
+                    (event) => {
+
+                        if (event.total > 0) {
+
+                            const percentage = Math.round(
+                                (event.loaded / event.total) * 100
+                            );
+
+                            progress.textContent =
+                                `Loading model: ${percentage}%`;
+
+                        } else {
+
+                            progress.textContent =
+                                "Downloading 3D terrain...";
+
+                        }
+
+                    },
+
+
+                    (error) => {
+
+                        console.error(
+                            "Ngga Plimsit 3D loading error:",
+                            error
+                        );
+
+                        status.textContent =
+                            "MODEL UNAVAILABLE";
+
+                        loading.innerHTML = `
+                            <strong>
+                                Unable to load Ngga Plimsit terrain
+                            </strong>
+                            <span>
+                                Check the model URL, GitHub Pages deployment,
+                                and internet connection.
+                            </span>
+                        `;
+
+                    }
+
+                );
+
+
+                // AUTOMATIC ROTATION
+                const rotateButton =
+                    document.getElementById("terrain-rotate");
+
+
+                rotateButton?.addEventListener("click", () => {
+
+                    autoRotate = !autoRotate;
+
+                    controls.autoRotate = autoRotate;
+
+                    controls.autoRotateSpeed = 0.9;
+
+                    rotateButton.textContent =
+                        autoRotate ? "Pause 360°" : "360°";
+
+                });
+
+
+                // CAMERA ZOOM
+                function zoomCamera(factor) {
+
+                    const direction = new THREE.Vector3()
+                        .subVectors(camera.position, controls.target);
+
+                    const distance = direction.length();
+
+                    const nextDistance = THREE.MathUtils.clamp(
+                        distance * factor,
+                        controls.minDistance,
+                        controls.maxDistance
+                    );
+
+                    direction.setLength(nextDistance);
+
+                    camera.position
+                        .copy(controls.target)
+                        .add(direction);
+
+                    controls.update();
+
+                }
+
+
+                document
+                    .getElementById("terrain-zoom-in")
+                    ?.addEventListener("click", () => {
+
+                        zoomCamera(0.85);
+
+                    });
+
+
+                document
+                    .getElementById("terrain-zoom-out")
+                    ?.addEventListener("click", () => {
+
+                        zoomCamera(1.18);
+
+                    });
+
+
+                // RESET CAMERA
+                document
+                    .getElementById("terrain-reset")
+                    ?.addEventListener("click", () => {
+
+                        autoRotate = false;
+
+                        controls.autoRotate = false;
+
+                        camera.position.copy(defaultCameraPosition);
+
+                        controls.target.copy(defaultTarget);
+
+                        controls.update();
+
+                        if (rotateButton) {
+                            rotateButton.textContent = "360°";
+                        }
+
+                    });
+
+
+                // RESPONSIVE VIEWPORT
+                const resizeObserver = new ResizeObserver(() => {
+
+                    const width = container.clientWidth;
+
+                    const height = container.clientHeight;
+
+                    if (!width || !height) return;
+
+                    camera.aspect = width / height;
+
+                    camera.updateProjectionMatrix();
+
+                    renderer.setSize(width, height, false);
+
+                });
+
+                resizeObserver.observe(container);
+
+
+                // RENDER LOOP
+                function animate() {
+
+                    requestAnimationFrame(animate);
+
+                    controls.update();
+
+                    renderer.render(scene, camera);
+
+                }
+
+                animate();
+
+
+            } catch (viewerError) {
+
+                console.error(
+                    "3D viewer initialization error:",
+                    viewerError
+                );
+
+                status.textContent =
+                    "VIEWER INITIALIZATION FAILED";
+
+                loading.innerHTML = `
+                    <strong>
+                        3D viewer could not start
+                    </strong>
+                    <span>
+                        Your browser may not support WebGL,
+                        or a viewer component could not load.
+                    </span>
+                `;
+
+            }
+
+        }
+
+    </script>
 
 </body>
 </html>
