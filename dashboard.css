@@ -1793,3 +1793,346 @@ body.page-transition::before {
     }
 
 }
+
+/* =====================================================
+   INTERNATIONAL MOUNTAIN CARDS
+   ESCORT DASHBOARD UPGRADE
+===================================================== */
+
+
+/* ==========================================
+   MOUNT FUJI — SAKURA / JAPAN
+========================================== */
+
+.fuji-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(225, 125, 160, 0.22),
+            rgba(255, 255, 255, 0.035)
+        );
+    border-color: rgba(245, 175, 195, 0.16);
+}
+
+.fuji-card::before {
+    background: rgba(255, 170, 195, 0.17);
+}
+
+.fuji-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(225, 125, 160, 0.31),
+            rgba(255, 255, 255, 0.055)
+        );
+    border-color: rgba(255, 180, 205, 0.55);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(245, 145, 180, 0.12);
+}
+
+.fuji-card .mountain-symbol {
+    color: #ffc2d4;
+    filter: drop-shadow(0 4px 13px rgba(255, 160, 190, 0.25));
+}
+
+.fuji-card .card-info p span {
+    color: #ffabc6;
+}
+
+
+/* ==========================================
+   MOUNT EVEREST — GLACIER / HIMALAYA
+========================================== */
+
+.everest-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(105, 175, 225, 0.23),
+            rgba(255, 255, 255, 0.035)
+        );
+    border-color: rgba(155, 215, 255, 0.18);
+}
+
+.everest-card::before {
+    background: rgba(140, 210, 255, 0.17);
+}
+
+.everest-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(105, 175, 225, 0.33),
+            rgba(255, 255, 255, 0.055)
+        );
+    border-color: rgba(145, 220, 255, 0.55);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(100, 190, 255, 0.12);
+}
+
+.everest-card .mountain-symbol {
+    color: #c9efff;
+    filter: drop-shadow(0 4px 13px rgba(125, 205, 255, 0.25));
+}
+
+.everest-card .card-info p span {
+    color: #9ee2ff;
+}
+
+
+/* ==========================================
+   MOUNT KILIMANJARO — AFRICAN SUMMIT
+========================================== */
+
+.kilimanjaro-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(190, 150, 85, 0.23),
+            rgba(255, 255, 255, 0.035)
+        );
+    border-color: rgba(230, 195, 125, 0.17);
+}
+
+.kilimanjaro-card::before {
+    background: rgba(235, 190, 105, 0.16);
+}
+
+.kilimanjaro-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(190, 150, 85, 0.34),
+            rgba(255, 255, 255, 0.055)
+        );
+    border-color: rgba(245, 205, 125, 0.55);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(225, 175, 90, 0.12);
+}
+
+.kilimanjaro-card .mountain-symbol {
+    color: #e8d4a5;
+    filter: drop-shadow(0 4px 13px rgba(220, 180, 110, 0.25));
+}
+
+.kilimanjaro-card .card-info p span {
+    color: #e9c47f;
+}
+
+
+/* ==========================================
+   MONT BLANC — ALPINE SILVER
+========================================== */
+
+.blanc-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(150, 175, 195, 0.22),
+            rgba(255, 255, 255, 0.035)
+        );
+    border-color: rgba(195, 220, 240, 0.17);
+}
+
+.blanc-card::before {
+    background: rgba(195, 225, 245, 0.16);
+}
+
+.blanc-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(150, 185, 210, 0.32),
+            rgba(255, 255, 255, 0.055)
+        );
+    border-color: rgba(195, 230, 255, 0.55);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(175, 215, 245, 0.12);
+}
+
+.blanc-card .mountain-symbol {
+    color: #e0f2ff;
+    filter: drop-shadow(0 4px 13px rgba(190, 225, 255, 0.25));
+}
+
+.blanc-card .card-info p span {
+    color: #b8e1fa;
+}
+
+
+/* ==========================================
+   DENALI — ARCTIC / ALASKA
+========================================== */
+
+.denali-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(65, 125, 155, 0.25),
+            rgba(255, 255, 255, 0.035)
+        );
+    border-color: rgba(115, 190, 220, 0.18);
+}
+
+.denali-card::before {
+    background: rgba(100, 180, 210, 0.17);
+}
+
+.denali-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(65, 135, 170, 0.35),
+            rgba(255, 255, 255, 0.055)
+        );
+    border-color: rgba(120, 205, 235, 0.55);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(90, 185, 220, 0.12);
+}
+
+.denali-card .mountain-symbol {
+    color: #bceaff;
+    filter: drop-shadow(0 4px 13px rgba(100, 195, 230, 0.25));
+}
+
+.denali-card .card-info p span {
+    color: #91d8f3;
+}
+
+
+/* ==========================================
+   DOI INTHANON — TROPICAL THAILAND
+========================================== */
+
+.doi-card {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(65, 155, 105, 0.25),
+            rgba(255, 255, 255, 0.035)
+        );
+    border-color: rgba(130, 215, 155, 0.18);
+}
+
+.doi-card::before {
+    background: rgba(120, 215, 145, 0.17);
+}
+
+.doi-card:hover {
+    background:
+        linear-gradient(
+            145deg,
+            rgba(65, 165, 110, 0.35),
+            rgba(255, 255, 255, 0.055)
+        );
+    border-color: rgba(130, 230, 160, 0.55);
+    box-shadow:
+        0 18px 38px rgba(0, 0, 0, 0.3),
+        0 0 25px rgba(100, 210, 135, 0.12);
+}
+
+.doi-card .mountain-symbol {
+    color: #a9efbd;
+    filter: drop-shadow(0 4px 13px rgba(110, 220, 145, 0.25));
+}
+
+.doi-card .card-info p span {
+    color: #9debb2;
+}
+
+
+/* ==========================================
+   INTERNATIONAL CARD TAGS
+========================================== */
+
+.fuji-card .mountain-tag {
+    color: #ffc0d2;
+}
+
+.everest-card .mountain-tag {
+    color: #b9eaff;
+}
+
+.kilimanjaro-card .mountain-tag {
+    color: #e8d09a;
+}
+
+.blanc-card .mountain-tag {
+    color: #d3eaff;
+}
+
+.denali-card .mountain-tag {
+    color: #a9e0f4;
+}
+
+.doi-card .mountain-tag {
+    color: #a9edba;
+}
+
+
+/* ==========================================
+   INTERNATIONAL FILTER
+========================================== */
+
+.filter-btn[data-filter="international"].active {
+    color: #071b25;
+    background: linear-gradient(
+        110deg,
+        #8bd9ee,
+        #a8e9db
+    );
+    border-color: #8bd9ee;
+
+    box-shadow:
+        0 4px 20px rgba(120, 210, 235, 0.2);
+}
+
+.filter-btn[data-filter="international"]:hover {
+    border-color: rgba(135, 220, 240, 0.5);
+}
+
+
+/* ==========================================
+   INTERNATIONAL CARD RESPONSIVE
+========================================== */
+
+@media (max-width: 700px) {
+
+    .fuji-card .mountain-tag,
+    .everest-card .mountain-tag,
+    .kilimanjaro-card .mountain-tag,
+    .blanc-card .mountain-tag,
+    .denali-card .mountain-tag,
+    .doi-card .mountain-tag {
+        font-size: 6px;
+        letter-spacing: 0.5px;
+    }
+
+    .fuji-card .card-info h3,
+    .everest-card .card-info h3,
+    .kilimanjaro-card .card-info h3,
+    .blanc-card .card-info h3,
+    .denali-card .card-info h3,
+    .doi-card .card-info h3 {
+        font-size: 10px;
+    }
+
+}
+
+@media (max-width: 380px) {
+
+    .fuji-card,
+    .everest-card,
+    .kilimanjaro-card,
+    .blanc-card,
+    .denali-card,
+    .doi-card {
+        min-height: 130px;
+    }
+
+}

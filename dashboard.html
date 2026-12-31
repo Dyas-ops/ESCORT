@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="en">
 
@@ -158,7 +159,7 @@
                 </div>
 
                 <div class="destination-count">
-                    <strong id="mountainCount">14</strong>
+                    <strong id="mountainCount">20</strong>
                     <span>DESTINATIONS</span>
                 </div>
 
@@ -192,6 +193,10 @@
 
                 <button class="filter-btn" data-filter="highland">
                     Highland
+                </button>
+
+                <button class="filter-btn" data-filter="international">
+                    International
                 </button>
 
             </div>
@@ -439,7 +444,10 @@
                     </div>
 
                     <div class="card-arrow">↗</div>
-                </div>                <!-- PUNCAK IDENBERG -->
+                </div>
+
+
+                <!-- PUNCAK IDENBERG -->
                 <div class="mountain-card high-mountain reveal-element"
                     data-name="Puncak Idenberg"
                     data-category="highland"
@@ -499,6 +507,153 @@
                     <div class="card-info">
                         <h3>Mount Kerinci</h3>
                         <p>3,805 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- INTERNATIONAL MOUNTAINS -->
+
+
+                <!-- MOUNT FUJI -->
+                <div class="mountain-card volcano-card fuji-card reveal-element"
+                    data-name="Mount Fuji"
+                    data-search="Mount Fuji Fuji Japan Honshu Yamanashi Shizuoka"
+                    data-category="volcano"
+                    data-region="international"
+                    onclick="selectMountain('Mount Fuji')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">JAPAN</span>
+                        <span class="card-number">15</span>
+                    </div>
+
+                    <div class="mountain-symbol">🗻</div>
+
+                    <div class="card-info">
+                        <h3>Mount Fuji</h3>
+                        <p>3,776 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- MOUNT EVEREST -->
+                <div class="mountain-card high-mountain everest-card reveal-element"
+                    data-name="Mount Everest"
+                    data-search="Mount Everest Everest Nepal China Himalaya"
+                    data-category="highland"
+                    data-region="international"
+                    onclick="selectMountain('Mount Everest')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">NEPAL / CHINA</span>
+                        <span class="card-number">16</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Mount Everest</h3>
+                        <p>8,848.86 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- MOUNT KILIMANJARO -->
+                <div class="mountain-card high-mountain kilimanjaro-card reveal-element"
+                    data-name="Mount Kilimanjaro"
+                    data-search="Mount Kilimanjaro Kilimanjaro Tanzania Africa Uhuru Peak"
+                    data-category="highland"
+                    data-region="international"
+                    onclick="selectMountain('Mount Kilimanjaro')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">TANZANIA</span>
+                        <span class="card-number">17</span>
+                    </div>
+
+                    <div class="mountain-symbol">🏔</div>
+
+                    <div class="card-info">
+                        <h3>Mount Kilimanjaro</h3>
+                        <p>5,895 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- MONT BLANC -->
+                <div class="mountain-card high-mountain blanc-card reveal-element"
+                    data-name="Mont Blanc"
+                    data-search="Mont Blanc Blanc France Italy Alps Chamonix Courmayeur"
+                    data-category="highland"
+                    data-region="international"
+                    onclick="selectMountain('Mont Blanc')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">FRANCE / ITALY</span>
+                        <span class="card-number">18</span>
+                    </div>
+
+                    <div class="mountain-symbol">❄</div>
+
+                    <div class="card-info">
+                        <h3>Mont Blanc</h3>
+                        <p>4,806 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- DENALI -->
+                <div class="mountain-card high-mountain denali-card reveal-element"
+                    data-name="Denali"
+                    data-search="Denali Mount Denali Alaska United States USA North America"
+                    data-category="highland"
+                    data-region="international"
+                    onclick="selectMountain('Denali')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">UNITED STATES</span>
+                        <span class="card-number">19</span>
+                    </div>
+
+                    <div class="mountain-symbol">🏔</div>
+
+                    <div class="card-info">
+                        <h3>Denali</h3>
+                        <p>6,190 <span>MASL</span></p>
+                    </div>
+
+                    <div class="card-arrow">↗</div>
+                </div>
+
+
+                <!-- DOI INTHANON -->
+                <div class="mountain-card high-mountain doi-card reveal-element"
+                    data-name="Doi Inthanon"
+                    data-search="Doi Inthanon Inthanon Thailand Chiang Mai"
+                    data-category="highland"
+                    data-region="international"
+                    onclick="selectMountain('Doi Inthanon')">
+
+                    <div class="card-top">
+                        <span class="mountain-tag">THAILAND</span>
+                        <span class="card-number">20</span>
+                    </div>
+
+                    <div class="mountain-symbol">🌿</div>
+
+                    <div class="card-info">
+                        <h3>Doi Inthanon</h3>
+                        <p>2,565 <span>MASL</span></p>
                     </div>
 
                     <div class="card-arrow">↗</div>
@@ -661,14 +816,25 @@
             mountainCards.forEach(card => {
 
                 const name = card.dataset.name.toLowerCase();
+
+                const searchTerms =
+                    (card.dataset.search || card.dataset.name).toLowerCase();
+
                 const category = card.dataset.category;
 
+                const region = card.dataset.region || "indonesia";
+
                 const matchesSearch =
-                    name.includes(searchValue);
+                    name.includes(searchValue) ||
+                    searchTerms.includes(searchValue);
 
                 const matchesFilter =
                     activeFilter === "all" ||
-                    category === activeFilter;
+                    category === activeFilter ||
+                    (
+                        activeFilter === "international" &&
+                        region === "international"
+                    );
 
                 const isVisible =
                     matchesSearch && matchesFilter;
@@ -807,7 +973,14 @@
                 "Puncak Idenberg": "idenberg.html",
                 "Puncak Yamin": "yamin.html",
 
-                "Mount Kerinci": "kerinci.html"
+                "Mount Kerinci": "kerinci.html",
+
+                "Mount Fuji": "fuji.html",
+                "Mount Everest": "everest.html",
+                "Mount Kilimanjaro": "kilimanjaro.html",
+                "Mont Blanc": "blanc.html",
+                "Denali": "denali.html",
+                "Doi Inthanon": "doi.html"
 
             };
 
