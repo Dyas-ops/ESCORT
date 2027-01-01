@@ -1,0 +1,1401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Denali | ESCORT</title>
+
+    <link rel="stylesheet" href="denali.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- ATMOSPHERE -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="particle-layer" id="particles"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+            >
+        </a>
+
+        <div class="nav-right">
+            <span class="mountain-label">
+                <span class="status-dot"></span>
+                MOUNT DENALI
+            </span>
+
+            <a href="dashboard.html" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <!-- HERO -->
+        <section class="hero-section reveal">
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+                <div class="hero-location">
+                    <span class="location-line"></span>
+                    ALASKA, UNITED STATES
+                    <span class="location-separator">•</span>
+                    6,190 M ABOVE SEA LEVEL
+                </div>
+
+                <p class="hero-eyebrow">THE ARCTIC GIANT</p>
+
+                <h1>
+                    Mount
+                    <span>Denali.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover the vast alpine wilderness of Alaska.
+                    Prepare your expedition, understand the mountain conditions,
+                    and explore with safety as your priority.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#mountain-overview" class="primary-btn">
+                        Explore Mountain <span>↘</span>
+                    </a>
+
+                    <div class="hero-tag">
+                        <span class="tag-icon">〰</span>
+                        Arctic Alpine Environment
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+                    <div class="hero-stat">
+                        <strong>6,190<span>m</span></strong>
+                        <small>SUMMIT ELEVATION</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>HARD</strong>
+                        <small>TRAIL DIFFICULTY</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>ALASKA</strong>
+                        <small>UNITED STATES</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="hero-scroll">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+        </section>
+
+        <!-- INTERACTIVE 3D DENALI TERRAIN -->
+        <section class="terrain-section content-section reveal" id="denali-terrain">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">01 / INTERACTIVE TERRAIN</span>
+                    <h2>Explore Denali <span>in 3D</span></h2>
+                    <p>Explore the geographic terrain of Mount Denali through an interactive 3D model.</p>
+                </div>
+
+                <div class="section-mark">3D TERRAIN / DENALI</div>
+            </div>
+
+            <div class="terrain-glass-panel">
+
+                <div class="terrain-toolbar">
+                    <div class="terrain-status">
+                        <span class="status-dot"></span>
+                        <span id="terrain-status">INITIALIZING 3D VIEWER</span>
+                    </div>
+
+                    <span class="terrain-format">GLB MODEL · THREE.JS</span>
+                </div>
+
+                <div class="terrain-viewport" id="denali3dCanvas">
+                    <div class="terrain-loading" id="terrain-loading">
+                        <div class="terrain-loader"></div>
+                        <strong>Loading Denali Terrain</strong>
+                        <span id="terrain-progress">Preparing 3D model...</span>
+                    </div>
+                </div>
+
+                <div class="terrain-controls">
+                    <div class="terrain-instructions">
+                        <strong>Navigation Controls</strong>
+                        <span>Drag to rotate · Scroll to zoom · Right-click to pan</span>
+                    </div>
+
+                    <div class="terrain-buttons">
+                        <button type="button" id="terrain-zoom-out" aria-label="Zoom out" disabled>−</button>
+                        <button type="button" id="terrain-zoom-in" aria-label="Zoom in" disabled>+</button>
+                        <button type="button" id="terrain-rotate" aria-label="Toggle automatic rotation" disabled>360°</button>
+                        <button type="button" id="terrain-reset" disabled>Reset View</button>
+                    </div>
+                </div>
+
+                <div class="terrain-footer">
+                    <span>GEOGRAPHIC TERRAIN VISUALIZATION</span>
+                    <span>MODEL SOURCE: TOPOLU</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MOUNTAIN OVERVIEW -->
+        <section class="content-section" id="mountain-overview">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">01 / MOUNTAIN PROFILE</span>
+                    <h2>Mountain <span>Overview</span></h2>
+                    <p>Essential information before your Denali expedition.</p>
+                </div>
+
+                <div class="section-mark">DENALI / 01</div>
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card weather-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🌤️</span>
+                        <span class="card-code">01</span>
+                    </div>
+                    <h3 id="overview-weather">Loading...</h3>
+                    <p>Regional weather forecast</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card temperature-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🌡️</span>
+                        <span class="card-code">02</span>
+                    </div>
+                    <h3 id="overview-temperature">--°C</h3>
+                    <p>Regional air temperature</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card elevation-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">⛰️</span>
+                        <span class="card-code">03</span>
+                    </div>
+                    <h3>6,190 m</h3>
+                    <p>Summit elevation</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card difficulty-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🧗</span>
+                        <span class="card-code">04</span>
+                    </div>
+                    <h3>Very Hard</h3>
+                    <p>Expedition difficulty</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card equipment-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🎒</span>
+                        <span class="card-code">05</span>
+                    </div>
+                    <h3>Required</h3>
+                    <p>Cold-weather sleeping system</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card risk-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">⚠️</span>
+                        <span class="card-code">06</span>
+                    </div>
+                    <h3>Extreme</h3>
+                    <p>Cold exposure risk</p>
+                    <span class="card-accent"></span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- NOAA WEATHER DASHBOARD -->
+        <section class="weather-section reveal" id="weather-dashboard">
+
+            <div class="weather-heading">
+                <div>
+                    <span class="section-eyebrow">02 / WEATHER MONITORING</span>
+                    <h2>NOAA Weather <span>Dashboard</span></h2>
+                    <p>Regional forecast data for the Denali area in Alaska.</p>
+                </div>
+
+                <div class="bmkg-brand">
+                    <span class="bmkg-symbol">◉</span>
+                    <div>
+                        <strong>NOAA</strong>
+                        <small>OFFICIAL WEATHER DATA</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="weather-main-card">
+
+                <div class="weather-current">
+                    <div class="weather-current-top">
+                        <span class="weather-live">
+                            <span class="status-dot"></span>
+                            FORECAST DATA
+                        </span>
+                        <span class="weather-location" id="weather-location">
+                            Denali, Alaska
+                        </span>
+                    </div>
+
+                    <div class="weather-current-content">
+                        <div class="weather-condition-icon" id="weather-icon">❄️</div>
+
+                        <div class="weather-current-text">
+                            <h3 id="weather-description">Loading forecast...</h3>
+                            <p id="weather-time">Waiting for NOAA data</p>
+                        </div>
+
+                        <div class="weather-temperature">
+                            <strong id="weather-temperature">--°</strong>
+                            <span>C</span>
+                        </div>
+                    </div>
+
+                    <div class="weather-metrics">
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">💧</span>
+                            <div>
+                                <small>Humidity</small>
+                                <strong id="weather-humidity">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🌬️</span>
+                            <div>
+                                <small>Wind Speed</small>
+                                <strong id="weather-wind">-- km/h</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🧭</span>
+                            <div>
+                                <small>Wind Direction</small>
+                                <strong id="weather-direction">--</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">👁️</span>
+                            <div>
+                                <small>Visibility</small>
+                                <strong id="weather-visibility">Not provided</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="weather-forecast">
+                    <div class="forecast-heading">
+                        <div>
+                            <span class="forecast-label">UPCOMING CONDITIONS</span>
+                            <h3>Forecast Timeline</h3>
+                        </div>
+
+                        <span class="forecast-period">NEXT 3 DAYS</span>
+                    </div>
+
+                    <div class="forecast-list" id="forecast-list">
+                        <div class="forecast-placeholder">
+                            Retrieving forecast from NOAA...
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="weather-footer">
+                <div class="weather-source">
+                    <span class="source-dot"></span>
+                    <p>
+                        Source:
+                        <a href="https://www.weather.gov/"
+                           target="_blank" rel="noopener noreferrer">
+                            NOAA — National Weather Service
+                        </a>
+                    </p>
+                </div>
+
+                <p id="weather-updated">Last update: waiting for data</p>
+            </div>
+
+            <div class="weather-disclaimer">
+                <span>ⓘ</span>
+                <p>
+                    NOAA data represents a forecast for the selected grid point.
+                    It is not a direct measurement at the Denali summit.
+                    Weather conditions at higher elevations may differ
+                    significantly from the forecast location.
+                </p>
+            </div>
+
+            <div class="elevation-context">
+                <div class="elevation-context-icon">🏔️</div>
+                <div>
+                    <span class="context-label">MOUNTAIN ELEVATION CONTEXT</span>
+                    <h3>Conditions can change with altitude</h3>
+                    <p>
+                        Higher elevations may experience colder temperatures,
+                        stronger winds, and reduced visibility. Treat this as
+                        general mountain context, not a live summit reading.
+                    </p>
+                </div>
+            </div>
+
+        </section>
+                <!-- EXPEDITION PREPARATION -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">03 / EXPEDITION PREPARATION</span>
+                    <h2>Prepare Your <span>Expedition</span></h2>
+                    <p>Plan equipment and rental needs before departure.</p>
+                </div>
+                <div class="section-mark">GEAR / 02</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box logistics-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🎒</div>
+                        <div>
+                            <span class="detail-label">EQUIPMENT CHECKLIST</span>
+                            <h3>Required Logistics</h3>
+                        </div>
+                        <span class="detail-number">01</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Essential equipment to prepare for a high-altitude
+                        expedition in the Alaskan mountain environment.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🧥 Insulated Expedition Jacket</div>
+                        <div>🥾 Mountaineering Boots</div>
+                        <div>🎒 Expedition Backpack</div>
+                        <div>🧤 Insulated Gloves and Mittens</div>
+                        <div>🧦 Thermal Socks and Base Layers</div>
+                        <div>🛌 Four-Season Sleeping System</div>
+                        <div>⛺ Four-Season Expedition Tent</div>
+                        <div>🕶️ Glacier Glasses and Goggles</div>
+                        <div>🔦 Headlamp and Spare Batteries</div>
+                        <div>🧭 Navigation and Communication Equipment</div>
+                    </div>
+                </article>
+
+                <article class="detail-box rental-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🏕️</div>
+                        <div>
+                            <span class="detail-label">EXPEDITION SERVICES</span>
+                            <h3>Equipment Rentals</h3>
+                        </div>
+                        <span class="detail-number">02</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Specialized equipment that may be available through
+                        expedition outfitters or rental providers.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>💰 Insulated Sleeping Bag</div>
+                        <div>⛺ Four-Season Tent</div>
+                        <div>🥾 Mountaineering Boots</div>
+                        <div>🧤 Expedition Gloves</div>
+                        <div>🧗 Mountaineering Hardware</div>
+                        <div>🕶️ Glacier Goggles</div>
+                        <div>🔦 Headlamp</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- HIKER RECOMMENDATIONS -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">04 / HIKER PREPARATION</span>
+                    <h2>Choose Your <span>Readiness</span></h2>
+                    <p>Preparation recommendations for different hiking experience levels.</p>
+                </div>
+                <div class="section-mark">HIKER / 03</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box beginner-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌱</div>
+                        <div>
+                            <span class="detail-label">STARTER GUIDE</span>
+                            <h3>Beginner Recommendations</h3>
+                        </div>
+                        <span class="detail-number">03</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Denali is a demanding high-altitude mountaineering
+                        environment. Beginners should build experience on
+                        less demanding terrain before considering this expedition.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🧭 Gain Mountaineering Experience First</div>
+                        <div>🧑‍🏫 Seek Qualified Expedition Guidance</div>
+                        <div>🧥 Prepare a Complete Layering System</div>
+                        <div>🛌 Use a Suitable Cold-Weather Sleeping System</div>
+                        <div>🥤 Prepare Hydration and Nutrition</div>
+                        <div>🩹 Carry an Appropriate First Aid Kit</div>
+                        <div>🌨️ Learn About Arctic Weather Conditions</div>
+                        <div>📋 Follow Expedition Safety Briefings</div>
+                    </div>
+                </article>
+
+                <article class="detail-box master-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧭</div>
+                        <div>
+                            <span class="detail-label">EXPERIENCED HIKER</span>
+                            <h3>Advanced Recommendations</h3>
+                        </div>
+                        <span class="detail-number">04</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Experienced mountaineers should review their expedition
+                        systems and ensure that all equipment is suitable
+                        for the planned conditions.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🧗 Review Technical Mountaineering Skills</div>
+                        <div>🧥 Inspect Insulation and Layering Systems</div>
+                        <div>⛺ Verify Four-Season Shelter Equipment</div>
+                        <div>🧭 Check Navigation and Communication Systems</div>
+                        <div>🌨️ Monitor Official Weather Forecasts</div>
+                        <div>🛌 Check Sleeping System Compatibility</div>
+                        <div>👥 Establish Team Communication Procedures</div>
+                        <div>📋 Review Expedition Contingency Plans</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SAFETY CENTER -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">05 / SAFETY CENTER</span>
+                    <h2>Mountain <span>Safety Guide</span></h2>
+                    <p>Understand the environmental risks and prepare for emergencies.</p>
+                </div>
+                <div class="section-mark">SAFETY / 04</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box danger-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">⚠️</div>
+                        <div>
+                            <span class="detail-label">ENVIRONMENTAL ALERT</span>
+                            <h3>High-Risk Conditions</h3>
+                        </div>
+                        <span class="detail-number">05</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Environmental hazards that expedition members
+                        should understand before entering the Denali region.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>❄️ Extreme Cold and Frostbite Risk</div>
+                        <div>🌪️ Severe Winds and Winter Storms</div>
+                        <div>🧊 Glacier Crevasses</div>
+                        <div>🏔️ High-Altitude Exposure</div>
+                        <div>🌨️ Heavy Snowfall and Whiteout Conditions</div>
+                        <div>⚠️ Avalanche-Prone Terrain</div>
+                    </div>
+                </article>
+
+                <article class="detail-box firstaid-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🚑</div>
+                        <div>
+                            <span class="detail-label">EMERGENCY RESPONSE</span>
+                            <h3>Cold Exposure Response</h3>
+                        </div>
+                        <span class="detail-number">06</span>
+                    </div>
+
+                    <p class="detail-description">
+                        General safety reminders when a team member
+                        is suspected of experiencing hypothermia.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>⚠️ Recognize Unusual Cold-Related Symptoms</div>
+                        <div>🛑 Stop Exposure to Cold Conditions</div>
+                        <div>🏕️ Move to a Sheltered Environment if Safe</div>
+                        <div>🧥 Replace Wet Clothing with Dry Layers</div>
+                        <div>🛌 Provide Appropriate Thermal Protection</div>
+                        <div>🚫 Avoid Direct High-Temperature Heat Sources</div>
+                        <div>🚨 Contact Emergency Rescue Services</div>
+                        <div>🩺 Seek Professional Medical Assessment</div>
+                    </div>
+                </article>
+
+                <article class="detail-box lost-alone-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧭</div>
+                        <div>
+                            <span class="detail-label">NAVIGATION SAFETY</span>
+                            <h3>Separated from the Team</h3>
+                        </div>
+                        <span class="detail-number">07</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop and Avoid Unplanned Movement</div>
+                        <div>📍 Identify and Share Your Last Known Position</div>
+                        <div>📱 Use Available Emergency Communication</div>
+                        <div>🧭 Follow the Established Expedition Protocol</div>
+                        <div>🌨️ Avoid Moving into Unknown Glacier Terrain</div>
+                        <div>🏕️ Remain in a Safe, Sheltered Location if Possible</div>
+                        <div>🔦 Use Approved Emergency Signaling Methods</div>
+                        <div>🚨 Request Assistance from the Expedition Team</div>
+                    </div>
+                </article>
+
+                <article class="detail-box lost-group-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">👥</div>
+                        <div>
+                            <span class="detail-label">TEAM SAFETY</span>
+                            <h3>Group Emergency Procedures</h3>
+                        </div>
+                        <span class="detail-number">08</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop and Account for All Team Members</div>
+                        <div>👥 Maintain Team Communication</div>
+                        <div>🩹 Check for Injuries and Cold Exposure</div>
+                        <div>📍 Share the Last Known Team Position</div>
+                        <div>🧭 Follow the Expedition Emergency Plan</div>
+                        <div>📱 Contact the Expedition Support Team</div>
+                        <div>🏕️ Prioritize a Safe Sheltered Location</div>
+                        <div>🚨 Request Professional Rescue Assistance</div>
+                    </div>
+                </article>
+
+                <article class="detail-box eruption-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌨️</div>
+                        <div>
+                            <span class="detail-label">SNOW AND ICE HAZARD</span>
+                            <h3>Glacier and Crevasse Safety</h3>
+                        </div>
+                        <span class="detail-number">09</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>⚠️ Recognize That Snow Can Conceal Crevasses</div>
+                        <div>🧗 Follow Qualified Glacier Travel Guidance</div>
+                        <div>👥 Maintain the Established Rope-Team Protocol</div>
+                        <div>🧭 Follow Approved Expedition Routes</div>
+                        <div>🛑 Avoid Unverified Glacier Crossings</div>
+                        <div>🌨️ Treat Whiteout Conditions as a Serious Hazard</div>
+                        <div>📡 Maintain Team Communication</div>
+                        <div>🚨 Contact Professional Rescue Services in Emergencies</div>
+                    </div>
+                </article>
+
+                <article class="detail-box landslide-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🏔️</div>
+                        <div>
+                            <span class="detail-label">AVALANCHE HAZARD</span>
+                            <h3>Snow and Slope Safety</h3>
+                        </div>
+                        <span class="detail-number">10</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>⚠️ Review Official Avalanche Information</div>
+                        <div>🌨️ Be Aware of Changing Snow Conditions</div>
+                        <div>🧭 Follow Qualified Guide Instructions</div>
+                        <div>🛑 Respect Closed or Restricted Terrain</div>
+                        <div>👥 Maintain Expedition Communication</div>
+                        <div>📋 Follow the Established Emergency Plan</div>
+                        <div>🚨 Contact Rescue Services When Needed</div>
+                    </div>
+                </article>
+
+                <article class="detail-box earthquake-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌍</div>
+                        <div>
+                            <span class="detail-label">GEOLOGICAL HAZARD</span>
+                            <h3>Earthquake Safety Procedures</h3>
+                        </div>
+                        <span class="detail-number">11</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop and Protect Yourself from Falling Objects</div>
+                        <div>🪨 Stay Clear of Unstable Rock and Ice</div>
+                        <div>👥 Account for All Team Members</div>
+                        <div>⚠️ Remain Alert for Secondary Hazards</div>
+                        <div>🧭 Reassess Route Safety Before Continuing</div>
+                        <div>📱 Contact Expedition Support if Possible</div>
+                        <div>🚨 Follow Official Emergency Instructions</div>
+                    </div>
+                </article>
+
+                <article class="detail-box poisoning-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧪</div>
+                        <div>
+                            <span class="detail-label">HEALTH ALERT</span>
+                            <h3>Altitude Illness Awareness</h3>
+                        </div>
+                        <span class="detail-number">12</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>⚠️ Recognize Headache, Nausea, and Dizziness</div>
+                        <div>🛑 Do Not Ignore Worsening Symptoms</div>
+                        <div>👥 Inform the Expedition Team Immediately</div>
+                        <div>🩺 Seek Professional Medical Assessment</div>
+                        <div>🏔️ Follow Medical Advice About Altitude</div>
+                        <div>🚨 Treat Severe Symptoms as an Emergency</div>
+                        <div>📱 Contact Expedition Medical Support</div>
+                        <div>📋 Follow the Expedition Evacuation Plan</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SLEEPING BAG REQUIREMENT -->
+        <section class="bottom-panel reveal">
+            <div class="bottom-panel-content">
+                <span class="panel-eyebrow">ESCORT SAFETY REQUIREMENT</span>
+                <h2><span class="requirement-dot">●</span> Cold-Weather Sleeping System: REQUIRED</h2>
+                <p>
+                    Denali's high elevation, severe cold, and rapidly changing
+                    weather make a suitable thermal sleeping system an
+                    essential part of expedition preparation.
+                </p>
+            </div>
+
+            <button onclick="goToCard()" class="card-btn">
+                Continue Expedition <span>→</span>
+            </button>
+        </section>
+
+        <footer class="page-footer">
+            <div class="footer-brand">
+                <strong>ESCORT</strong>
+                <span>Explore. Monitor. Survive.</span>
+            </div>
+
+            <span class="footer-mountain">MOUNT DENALI • ALASKA, UNITED STATES</span>
+
+            <a href="dashboard.html">Back to Dashboard ↑</a>
+        </footer>
+
+    </main>
+
+    <!-- NAVIGATION, REVEAL, TILT AND PARTICLES -->
+    <script>
+        function goToCard() {
+            localStorage.setItem("selectedMountain", "Mount Denali");
+            window.location.href = "hiking.html";
+        }
+
+        /* SCROLL REVEAL */
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+        /* CARD TILT */
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            document.querySelectorAll(".info-card, .detail-box").forEach((card) => {
+                card.addEventListener("mousemove", (event) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
+
+                    const rotateY = ((x / rect.width) - 0.5) * 3;
+                    const rotateX = (0.5 - y / rect.height) * 3;
+
+                    card.style.setProperty("--rotate-x", `${rotateX}deg`);
+                    card.style.setProperty("--rotate-y", `${rotateY}deg`);
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.setProperty("--rotate-x", "0deg");
+                    card.style.setProperty("--rotate-y", "0deg");
+                });
+            });
+        }
+
+        /* AMBIENT PARTICLES */
+        const particleLayer = document.getElementById("particles");
+
+        for (let i = 0; i < 24; i++) {
+            const particle = document.createElement("span");
+            particle.className = "ambient-particle";
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 12}s`;
+            particle.style.animationDuration = `${10 + Math.random() * 12}s`;
+            particle.style.opacity = `${0.15 + Math.random() * 0.35}`;
+            particleLayer.appendChild(particle);
+        }
+
+        /* =====================================
+           NOAA WEATHER INTEGRATION
+        ===================================== */
+
+        const NOAA_URL =
+            "https://escort-denali-weather.perdanaadhyasta.workers.dev/";
+
+        const weatherElements = {
+            icon: document.getElementById("weather-icon"),
+            description: document.getElementById("weather-description"),
+            temperature: document.getElementById("weather-temperature"),
+            time: document.getElementById("weather-time"),
+            humidity: document.getElementById("weather-humidity"),
+            wind: document.getElementById("weather-wind"),
+            direction: document.getElementById("weather-direction"),
+            visibility: document.getElementById("weather-visibility"),
+            location: document.getElementById("weather-location"),
+            updated: document.getElementById("weather-updated"),
+            forecast: document.getElementById("forecast-list"),
+            overviewWeather: document.getElementById("overview-weather"),
+            overviewTemperature: document.getElementById("overview-temperature")
+        };
+
+        function getWeatherIcon(description = "") {
+            const weather = description.toLowerCase();
+
+            if (
+                weather.includes("thunder") ||
+                weather.includes("storm")
+            ) {
+                return "⛈️";
+            }
+
+            if (
+                weather.includes("snow") ||
+                weather.includes("flurr")
+            ) {
+                return "❄️";
+            }
+
+            if (
+                weather.includes("rain") ||
+                weather.includes("drizzle")
+            ) {
+                return "🌧️";
+            }
+
+            if (
+                weather.includes("fog") ||
+                weather.includes("mist") ||
+                weather.includes("haze")
+            ) {
+                return "🌫️";
+            }
+
+            if (
+                weather.includes("cloud") ||
+                weather.includes("overcast")
+            ) {
+                return "☁️";
+            }
+
+            if (
+                weather.includes("clear") ||
+                weather.includes("sunny")
+            ) {
+                return "☀️";
+            }
+
+            return "🌤️";
+        }
+
+        function formatForecastTime(value) {
+            if (!value) return "Time unavailable";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return value;
+            }
+
+            return date.toLocaleString("en-US", {
+                weekday: "short",
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "America/Anchorage"
+            });
+        }
+
+        function formatTemperature(value) {
+            if (value === null || value === undefined ||
+                !Number.isFinite(Number(value))) {
+                return "--";
+            }
+
+            return Math.round(Number(value) * 10) / 10;
+        }
+
+        function formatWind(value) {
+            if (value === null || value === undefined ||
+                !Number.isFinite(Number(value))) {
+                return "-- km/h";
+            }
+
+            return `${Math.round(Number(value))} km/h`;
+        }
+
+        function renderForecast(daily) {
+            const upcoming = Array.isArray(daily)
+                ? daily.slice(0, 3)
+                : [];
+
+            if (!upcoming.length) {
+                weatherElements.forecast.innerHTML =
+                    '<div class="forecast-placeholder">Forecast data is currently unavailable.</div>';
+                return;
+            }
+
+            weatherElements.forecast.innerHTML = upcoming.map((day) => {
+                const description = day.weather_code || "Forecast data";
+
+                const maximum = formatTemperature(day.temperature_2m_max);
+                const minimum = formatTemperature(day.temperature_2m_min);
+
+                const temperature =
+                    maximum === "--" || minimum === "--"
+                        ? "--°C"
+                        : `${maximum}° / ${minimum}°C`;
+
+                const dateText = formatForecastTime(
+                    `${day.time}T12:00:00`
+                );
+
+                return `
+                    <div class="forecast-item">
+                        <div class="forecast-item-weather">
+                            <span class="forecast-icon">${getWeatherIcon(description)}</span>
+                            <div>
+                                <strong>${description}</strong>
+                                <small>${dateText}</small>
+                            </div>
+                        </div>
+                        <strong class="forecast-temp">${temperature}</strong>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateWeatherDisplay(payload) {
+            const current = payload.current || {};
+            const daily = Array.isArray(payload.daily) ? payload.daily : [];
+
+            const description =
+                current.weatherCode || "Forecast available";
+
+            const temperature = formatTemperature(current.temperature);
+
+            weatherElements.icon.textContent = getWeatherIcon(description);
+            weatherElements.description.textContent = description;
+            weatherElements.temperature.textContent = temperature;
+            weatherElements.time.textContent =
+                `Forecast: ${formatForecastTime(current.time)}`;
+
+            weatherElements.humidity.textContent =
+                current.humidity !== null &&
+                current.humidity !== undefined
+                    ? `${current.humidity}%`
+                    : "--%";
+
+            weatherElements.wind.textContent =
+                formatWind(current.windSpeed);
+
+            weatherElements.direction.textContent =
+                current.windDirection || "--";
+
+            weatherElements.visibility.textContent = "Not provided";
+
+            weatherElements.location.textContent =
+                payload.location || "Denali, Alaska";
+
+            weatherElements.overviewWeather.textContent = description;
+
+            weatherElements.overviewTemperature.textContent =
+                temperature === "--" ? "--°C" : `${temperature}°C`;
+
+            renderForecast(daily);
+
+            weatherElements.updated.textContent =
+                payload.fetchedAt
+                    ? `Last update: ${formatForecastTime(payload.fetchedAt)}`
+                    : "Forecast retrieved successfully";
+        }
+
+        async function loadNOAAWeather() {
+            try {
+                weatherElements.description.textContent =
+                    "Connecting to NOAA...";
+                weatherElements.time.textContent =
+                    "Retrieving forecast data";
+
+                const response = await fetch(NOAA_URL, {
+                    method: "GET",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(
+                        `NOAA Worker response: ${response.status}`
+                    );
+                }
+
+                const payload = await response.json();
+
+                if (!payload.success || !payload.current) {
+                    throw new Error(
+                        payload.error || "Invalid NOAA forecast response."
+                    );
+                }
+
+                updateWeatherDisplay(payload);
+
+            } catch (error) {
+                console.error("Denali NOAA weather error:", error);
+
+                weatherElements.icon.textContent = "❄️";
+                weatherElements.description.textContent = "Data unavailable";
+                weatherElements.temperature.textContent = "--";
+                weatherElements.time.textContent =
+                    "Unable to retrieve NOAA forecast";
+
+                weatherElements.humidity.textContent = "--%";
+                weatherElements.wind.textContent = "-- km/h";
+                weatherElements.direction.textContent = "--";
+                weatherElements.visibility.textContent = "Not provided";
+
+                weatherElements.overviewWeather.textContent = "Unavailable";
+                weatherElements.overviewTemperature.textContent = "--°C";
+
+                weatherElements.forecast.innerHTML = `
+                    <div class="forecast-placeholder">
+                        NOAA forecast could not be loaded.
+                        Please check your internet connection or try again.
+                        <button type="button" id="retry-weather" class="retry-btn">
+                            Retry forecast
+                        </button>
+                    </div>
+                `;
+
+                document.getElementById("retry-weather")
+                    ?.addEventListener("click", loadNOAAWeather);
+
+                weatherElements.updated.textContent =
+                    "Forecast connection unavailable";
+            }
+        }
+
+        loadNOAAWeather();
+    </script>
+
+    <!-- THREE.JS DENALI TERRAIN VIEWER -->
+    <script type="module">
+        import * as THREE from "three";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+        const MODEL_URL =
+            "https://dyas-ops.github.io/ESCORT/assets/3d/denali.glb";
+
+        const container = document.getElementById("denali3dCanvas");
+        const loading = document.getElementById("terrain-loading");
+        const status = document.getElementById("terrain-status");
+        const progress = document.getElementById("terrain-progress");
+
+        if (container && loading && status && progress) {
+            const controlButtons = [
+                document.getElementById("terrain-zoom-out"),
+                document.getElementById("terrain-zoom-in"),
+                document.getElementById("terrain-rotate"),
+                document.getElementById("terrain-reset")
+            ];
+
+            let renderer;
+            let camera;
+            let controls;
+            let autoRotate = false;
+            let defaultCameraPosition;
+            let defaultTarget;
+
+            const scene = new THREE.Scene();
+            scene.background = null;
+
+            try {
+                renderer = new THREE.WebGLRenderer({
+                    antialias: true,
+                    alpha: true,
+                    powerPreference: "high-performance"
+                });
+
+                renderer.setPixelRatio(
+                    Math.min(window.devicePixelRatio || 1, 2)
+                );
+
+                renderer.setClearColor(0x000000, 0);
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 0.95;
+                renderer.setSize(
+                    container.clientWidth,
+                    container.clientHeight,
+                    false
+                );
+
+                container.appendChild(renderer.domElement);
+
+                camera = new THREE.PerspectiveCamera(
+                    38,
+                    container.clientWidth / container.clientHeight,
+                    0.1,
+                    1000
+                );
+
+                camera.position.set(0, 4.8, 9.5);
+
+                scene.add(
+                    new THREE.HemisphereLight(
+                        0xeaf6ff,
+                        0x182c42,
+                        0.9
+                    )
+                );
+
+                const keyLight = new THREE.DirectionalLight(
+                    0xffffff,
+                    1.35
+                );
+                keyLight.position.set(6, 9, 7);
+                scene.add(keyLight);
+
+                const fillLight = new THREE.DirectionalLight(
+                    0x8acfff,
+                    0.45
+                );
+                fillLight.position.set(-7, 4, -5);
+                scene.add(fillLight);
+
+                const rimLight = new THREE.DirectionalLight(
+                    0xc4eaff,
+                    0.35
+                );
+                rimLight.position.set(0, 5, -8);
+                scene.add(rimLight);
+
+                controls = new OrbitControls(
+                    camera,
+                    renderer.domElement
+                );
+
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.055;
+                controls.enablePan = true;
+                controls.enableZoom = true;
+                controls.enableRotate = true;
+                controls.minDistance = 2.5;
+                controls.maxDistance = 22;
+                controls.autoRotate = false;
+                controls.target.set(0, 0, 0);
+                controls.update();
+
+                defaultCameraPosition = camera.position.clone();
+                defaultTarget = controls.target.clone();
+
+                status.textContent = "LOADING DENALI TERRAIN";
+
+                const loader = new GLTFLoader();
+
+                loader.load(
+                    MODEL_URL,
+
+                    (gltf) => {
+                        try {
+                            const model = gltf.scene;
+
+                            const bounds = new THREE.Box3()
+                                .setFromObject(model);
+
+                            const center = bounds.getCenter(
+                                new THREE.Vector3()
+                            );
+
+                            const size = bounds.getSize(
+                                new THREE.Vector3()
+                            );
+
+                            const maxDimension = Math.max(
+                                size.x,
+                                size.y,
+                                size.z
+                            );
+
+                            if (
+                                !Number.isFinite(maxDimension) ||
+                                maxDimension <= 0
+                            ) {
+                                throw new Error(
+                                    "The GLB model has invalid dimensions."
+                                );
+                            }
+
+                            const scale = 5.8 / maxDimension;
+
+                            model.scale.setScalar(scale);
+
+                            model.position.set(
+                                -center.x * scale,
+                                -center.y * scale,
+                                -center.z * scale
+                            );
+
+                            const modelGroup = new THREE.Group();
+                            modelGroup.add(model);
+                            scene.add(modelGroup);
+
+                            controls.target.set(0, 0, 0);
+                            camera.position.set(0, 4.8, 9.5);
+                            controls.update();
+
+                            defaultCameraPosition =
+                                camera.position.clone();
+
+                            defaultTarget = controls.target.clone();
+
+                            controlButtons.forEach((button) => {
+                                if (button) button.disabled = false;
+                            });
+
+                            loading.hidden = true;
+                            status.textContent = "TERRAIN LOADED";
+
+                        } catch (modelError) {
+                            console.error(
+                                "Denali model setup error:",
+                                modelError
+                            );
+
+                            status.textContent = "MODEL SETUP FAILED";
+
+                            loading.innerHTML =
+                                "<strong>Could not prepare the 3D model</strong>" +
+                                "<span>Check the browser console for details.</span>";
+                        }
+                    },
+
+                    (event) => {
+                        if (event.total > 0) {
+                            const percentage = Math.round(
+                                (event.loaded / event.total) * 100
+                            );
+
+                            progress.textContent =
+                                `Loading model: ${percentage}%`;
+                        } else {
+                            progress.textContent =
+                                "Downloading 3D terrain...";
+                        }
+                    },
+
+                    (error) => {
+                        console.error(
+                            "Denali 3D loading error:",
+                            error
+                        );
+
+                        status.textContent = "MODEL UNAVAILABLE";
+
+                        loading.innerHTML =
+                            "<strong>Unable to load Denali terrain</strong>" +
+                            "<span>Check the model URL, GitHub Pages deployment, and internet connection.</span>";
+                    }
+                );
+
+                const rotateButton =
+                    document.getElementById("terrain-rotate");
+
+                rotateButton?.addEventListener("click", () => {
+                    autoRotate = !autoRotate;
+
+                    controls.autoRotate = autoRotate;
+                    controls.autoRotateSpeed = 0.9;
+
+                    rotateButton.textContent =
+                        autoRotate ? "Pause 360°" : "360°";
+                });
+
+                function zoomCamera(factor) {
+                    const offset = camera.position
+                        .clone()
+                        .sub(controls.target);
+
+                    const nextDistance = THREE.MathUtils.clamp(
+                        offset.length() * factor,
+                        controls.minDistance,
+                        controls.maxDistance
+                    );
+
+                    offset.normalize().multiplyScalar(nextDistance);
+
+                    camera.position
+                        .copy(controls.target)
+                        .add(offset);
+
+                    controls.update();
+                }
+
+                document
+                    .getElementById("terrain-zoom-in")
+                    ?.addEventListener("click", () => {
+                        zoomCamera(0.85);
+                    });
+
+                document
+                    .getElementById("terrain-zoom-out")
+                    ?.addEventListener("click", () => {
+                        zoomCamera(1.18);
+                    });
+
+                document
+                    .getElementById("terrain-reset")
+                    ?.addEventListener("click", () => {
+                        autoRotate = false;
+                        controls.autoRotate = false;
+
+                        camera.position.copy(defaultCameraPosition);
+                        controls.target.copy(defaultTarget);
+                        controls.update();
+
+                        if (rotateButton) {
+                            rotateButton.textContent = "360°";
+                        }
+                    });
+
+                const resizeObserver = new ResizeObserver(() => {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+
+                    if (!width || !height) return;
+
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+
+                    renderer.setSize(width, height, false);
+                });
+
+                resizeObserver.observe(container);
+
+                function animate() {
+                    requestAnimationFrame(animate);
+                    controls.update();
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+
+            } catch (viewerError) {
+                console.error(
+                    "Denali 3D viewer initialization error:",
+                    viewerError
+                );
+
+                status.textContent = "VIEWER INITIALIZATION FAILED";
+
+                loading.innerHTML =
+                    "<strong>3D viewer could not start</strong>" +
+                    "<span>Your browser may not support WebGL, or a viewer component could not load.</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>
