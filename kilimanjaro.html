@@ -1,0 +1,1863 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Kilimanjaro | ESCORT</title>
+
+    <link rel="stylesheet" href="kilimanjaro.css">
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="particle-layer" id="particles"></div>
+
+    <!-- NAVBAR -->
+
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png" alt="ESCORT Official Logo">
+        </a>
+
+        <div class="nav-right">
+
+            <span class="mountain-label">
+                <span class="status-dot"></span>
+                MOUNT KILIMANJARO
+            </span>
+
+            <a href="dashboard.html" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="page-container">
+
+        <!-- HERO -->
+
+        <section class="hero-section reveal">
+
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-location">
+                    <span class="location-line"></span>
+                    TANZANIA, EAST AFRICA
+                    <span class="location-separator">•</span>
+                    5,895 M ABOVE SEA LEVEL
+                </div>
+
+                <p class="hero-eyebrow">THE ROOF OF AFRICA</p>
+
+                <h1>
+                    Mount
+                    <span>Kilimanjaro.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover Africa's highest mountain, a remarkable
+                    volcanic massif rising above the plains of Tanzania.
+                    Explore its unique alpine environments, understand
+                    mountain conditions, and prepare for a safer
+                    expedition with ESCORT.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#mountain-overview" class="primary-btn">
+                        Explore Mountain <span>↘</span>
+                    </a>
+
+                    <div class="hero-tag">
+                        <span class="tag-icon">❄</span>
+                        Alpine & Glacial Climate
+                    </div>
+
+                </div>
+
+                <div class="hero-bottom">
+
+                    <div class="hero-stat">
+                        <strong>5,895<span>m</span></strong>
+                        <small>SUMMIT ELEVATION</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>HARD</strong>
+                        <small>TRAIL DIFFICULTY</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>TANZANIA</strong>
+                        <small>EAST AFRICA</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="hero-scroll">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+
+        </section>
+
+
+        <!-- INTERACTIVE 3D TERRAIN -->
+
+        <section class="terrain-section content-section reveal" id="kilimanjaro-terrain">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        01 / INTERACTIVE TERRAIN
+                    </span>
+
+                    <h2>
+                        Explore the <span>Mountain</span>
+                    </h2>
+
+                    <p>
+                        Explore the three-dimensional terrain of
+                        Mount Kilimanjaro.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    TERRAIN / 3D
+                </div>
+
+            </div>
+
+            <div class="terrain-glass-panel">
+
+                <div class="terrain-toolbar">
+
+                    <div class="terrain-status">
+                        <span class="status-dot"></span>
+                        INTERACTIVE 3D MODEL
+                    </div>
+
+                    <span class="terrain-format">
+                        GLB / THREE.JS
+                    </span>
+
+                </div>
+
+                <div class="terrain-viewport">
+
+                    <canvas id="kilimanjaro3dCanvas"></canvas>
+
+                    <div class="terrain-loading" id="terrain-loading">
+
+                        <div class="terrain-loader"></div>
+
+                        <strong>Loading Kilimanjaro Terrain</strong>
+
+                        <span id="terrain-progress">
+                            Preparing 3D mountain model...
+                        </span>
+
+                    </div>
+
+                </div>
+
+                <div class="terrain-controls">
+
+                    <div class="terrain-instructions">
+
+                        <strong>Explore the Terrain</strong>
+
+                        <span>
+                            Drag to rotate, scroll to zoom,
+                            and use the controls to navigate.
+                        </span>
+
+                    </div>
+
+                    <div class="terrain-buttons">
+
+                        <button type="button" id="zoom-in" aria-label="Zoom in">
+                            +
+                        </button>
+
+                        <button type="button" id="zoom-out" aria-label="Zoom out">
+                            −
+                        </button>
+
+                        <button type="button" id="rotate-model">
+                            Rotate
+                        </button>
+
+                        <button type="button" id="reset-model">
+                            Reset
+                        </button>
+
+                    </div>
+
+                </div>
+
+                <div class="terrain-footer">
+                    <span>MOUNT KILIMANJARO / TANZANIA</span>
+                    <span>INTERACTIVE TERRAIN VIEWER</span>
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- MOUNTAIN OVERVIEW -->
+
+        <section class="content-section reveal" id="mountain-overview">
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        02 / MOUNTAIN OVERVIEW
+                    </span>
+
+                    <h2>
+                        Mountain <span>Overview</span>
+                    </h2>
+
+                    <p>
+                        Essential information about Mount Kilimanjaro.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    OVERVIEW / 01
+                </div>
+
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card weather-summary-card">
+
+                    <div class="info-card-top">
+                        <div class="info-icon">🌤️</div>
+                        <span class="card-code">WEATHER / 01</span>
+                    </div>
+
+                    <h3>Variable</h3>
+
+                    <p>
+                        Weather conditions vary across elevation zones.
+                    </p>
+
+                    <div class="card-accent"></div>
+
+                </article>
+
+                <article class="info-card temperature-summary-card">
+
+                    <div class="info-card-top">
+                        <div class="info-icon">🌡️</div>
+                        <span class="card-code">CLIMATE / 02</span>
+                    </div>
+
+                    <h3>Alpine</h3>
+
+                    <p>
+                        Conditions range from warm lower slopes
+                        to cold high-altitude environments.
+                    </p>
+
+                    <div class="card-accent"></div>
+
+                </article>
+
+                <article class="info-card elevation-summary-card">
+
+                    <div class="info-card-top">
+                        <div class="info-icon">🏔️</div>
+                        <span class="card-code">ELEVATION / 03</span>
+                    </div>
+
+                    <h3>5,895 m</h3>
+
+                    <p>
+                        Uhuru Peak, the highest point in Africa.
+                    </p>
+
+                    <div class="card-accent"></div>
+
+                </article>
+
+                <article class="info-card difficulty-summary-card">
+
+                    <div class="info-card-top">
+                        <div class="info-icon">🥾</div>
+                        <span class="card-code">EXPEDITION / 04</span>
+                    </div>
+
+                    <h3>Challenging</h3>
+
+                    <p>
+                        High-altitude trekking requires preparation
+                        and appropriate guidance.
+                    </p>
+
+                    <div class="card-accent"></div>
+
+                </article>
+
+                <article class="info-card equipment-summary-card">
+
+                    <div class="info-card-top">
+                        <div class="info-icon">🎒</div>
+                        <span class="card-code">EQUIPMENT / 05</span>
+                    </div>
+
+                    <h3>Specialized Gear</h3>
+
+                    <p>
+                        Appropriate clothing and equipment are
+                        important for changing conditions.
+                    </p>
+
+                    <div class="card-accent"></div>
+
+                </article>
+
+                <article class="info-card risk-summary-card">
+
+                    <div class="info-card-top">
+                        <div class="info-icon">⚠️</div>
+                        <span class="card-code">RISK / 06</span>
+                    </div>
+
+                    <h3>High Altitude</h3>
+
+                    <p>
+                        Altitude-related illness and cold exposure
+                        are important safety considerations.
+                    </p>
+
+                    <div class="card-accent"></div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- WEATHER DASHBOARD -->
+
+        <section class="weather-section reveal" id="weather-dashboard">
+
+            <div class="weather-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        03 / WEATHER MONITORING
+                    </span>
+
+                    <h2>
+                        Mountain <span>Weather</span>
+                    </h2>
+
+                    <p>
+                        Current model conditions and five-day
+                        weather forecast for Mount Kilimanjaro.
+                    </p>
+
+                </div>
+
+                <div class="jma-brand">
+
+                    <div class="jma-symbol">🌍</div>
+
+                    <div>
+                        <strong>OPEN-METEO</strong>
+                        <small>WEATHER DATA PROVIDER</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="weather-main-card">
+
+                <div class="weather-current">
+
+                    <div class="weather-current-top">
+
+                        <div class="weather-live">
+                            <span class="status-dot"></span>
+                            CURRENT CONDITIONS
+                        </div>
+
+                        <span class="weather-location" id="weather-location">
+                            Kilimanjaro, Tanzania
+                        </span>
+
+                    </div>
+
+                    <div class="weather-current-content">
+
+                        <div class="weather-condition-icon" id="weather-icon">
+                            🌤️
+                        </div>
+
+                        <div class="weather-current-text">
+
+                            <h3 id="weather-description">
+                                Retrieving weather...
+                            </h3>
+
+                            <p id="weather-time">
+                                Waiting for weather data
+                            </p>
+
+                        </div>
+
+                        <div class="weather-temperature">
+
+                            <strong id="weather-temperature">
+                                --°
+                            </strong>
+
+                            <span>C</span>
+
+                        </div>
+
+                    </div>
+
+                    <div class="weather-metrics">
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">💧</span>
+                            <div>
+                                <small>Humidity</small>
+                                <strong id="weather-humidity">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">💨</span>
+                            <div>
+                                <small>Wind Speed</small>
+                                <strong id="weather-wind">-- km/h</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🧭</span>
+                            <div>
+                                <small>Wind Direction</small>
+                                <strong id="weather-direction">--</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🌡️</span>
+                            <div>
+                                <small>Feels Like</small>
+                                <strong id="weather-visibility">--°C</strong>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="weather-forecast">
+
+                    <div class="forecast-heading">
+
+                        <div>
+                            <span class="forecast-label">WEATHER OUTLOOK</span>
+                            <h3>Forecast Timeline</h3>
+                        </div>
+
+                        <span class="forecast-period">5 DAYS</span>
+
+                    </div>
+
+                    <div class="forecast-list" id="forecast-list">
+
+                        <div class="forecast-placeholder">
+                            Retrieving forecast from Open-Meteo...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="weather-footer">
+
+                <div class="weather-source">
+
+                    <span class="source-dot"></span>
+
+                    <p>
+                        Source:
+                        <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+                            Open-Meteo Weather API
+                        </a>
+                    </p>
+
+                </div>
+
+                <p id="weather-updated">
+                    Last update: waiting for data
+                </p>
+
+            </div>
+
+            <div class="weather-disclaimer">
+
+                <span>ⓘ</span>
+
+                <p>
+                    Weather data is based on atmospheric model forecasts
+                    at the configured coordinates and elevation. It is
+                    not a direct summit weather station measurement.
+                    Actual mountain conditions may differ significantly,
+                    especially across Kilimanjaro's elevation zones.
+                </p>
+
+            </div>
+
+            <div class="elevation-context">
+
+                <div class="elevation-context-icon">🏔️</div>
+
+                <div>
+
+                    <span class="context-label">
+                        MOUNTAIN ELEVATION CONTEXT
+                    </span>
+
+                    <h3>Different environments across the mountain</h3>
+
+                    <p>
+                        Kilimanjaro features several ecological zones,
+                        from cultivated lower slopes and montane forest
+                        to alpine desert and an arctic summit environment.
+                        Temperature, wind, and precipitation can vary
+                        considerably with altitude.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+        <!-- EXPEDITION PREPARATION -->
+
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        04 / EXPEDITION PREPARATION
+                    </span>
+
+                    <h2>
+                        Prepare Your <span>Expedition</span>
+                    </h2>
+
+                    <p>
+                        Understand the equipment and preparation
+                        needed for a high-altitude environment.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    GEAR / 02
+                </div>
+
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box logistics-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">📍</div>
+
+                        <div>
+                            <span class="detail-label">LOCATION & ACCESS</span>
+                            <h3>Mountain Logistics</h3>
+                        </div>
+
+                        <span class="detail-number">01</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Mount Kilimanjaro is located in northern
+                        Tanzania, near the town of Moshi.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Country: Tanzania</div>
+                        <div>Region: Kilimanjaro Region</div>
+                        <div>Highest Point: Uhuru Peak</div>
+                        <div>Elevation: 5,895 m</div>
+                        <div>Mountain Type: Dormant Stratovolcano</div>
+                        <div>Protected Area: Kilimanjaro National Park</div>
+                    </div>
+
+                </article>
+
+                <article class="detail-box rental-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">🎒</div>
+
+                        <div>
+                            <span class="detail-label">EQUIPMENT</span>
+                            <h3>Essential Gear</h3>
+                        </div>
+
+                        <span class="detail-number">02</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Equipment should be selected according to
+                        changing weather and environmental conditions.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Insulated outer clothing</div>
+                        <div>Thermal base layers</div>
+                        <div>Waterproof jacket and trousers</div>
+                        <div>Insulated gloves</div>
+                        <div>Warm headwear</div>
+                        <div>Suitable trekking footwear</div>
+                        <div>Sleeping bag suitable for cold conditions</div>
+                        <div>Headlamp and spare batteries</div>
+                    </div>
+
+                </article>
+
+                <article class="detail-box beginner-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌱</div>
+
+                        <div>
+                            <span class="detail-label">PREPARATION</span>
+                            <h3>First-Time Trekkers</h3>
+                        </div>
+
+                        <span class="detail-number">03</span>
+                    </div>
+
+                    <p class="detail-description">
+                        First-time trekkers should prioritize
+                        preparation, professional guidance,
+                        and gradual acclimatization.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Choose an appropriate itinerary</div>
+                        <div>Follow qualified mountain guides</div>
+                        <div>Understand altitude-related risks</div>
+                        <div>Prepare suitable equipment</div>
+                        <div>Follow the expedition team's instructions</div>
+                        <div>Communicate health concerns promptly</div>
+                    </div>
+
+                </article>
+
+                <article class="detail-box master-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">🏔️</div>
+
+                        <div>
+                            <span class="detail-label">EXPEDITION PLANNING</span>
+                            <h3>Experienced Trekkers</h3>
+                        </div>
+
+                        <span class="detail-number">04</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Previous trekking experience does not remove
+                        the risks associated with high altitude.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Review route and itinerary information</div>
+                        <div>Monitor changing weather conditions</div>
+                        <div>Review emergency procedures</div>
+                        <div>Maintain communication with guides</div>
+                        <div>Check equipment condition</div>
+                        <div>Respect personal health limitations</div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SAFETY CENTER -->
+
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        05 / MOUNTAIN SAFETY
+                    </span>
+
+                    <h2>
+                        Safety <span>Center</span>
+                    </h2>
+
+                    <p>
+                        Understand environmental hazards and
+                        important safety considerations.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    SAFETY / 03
+                </div>
+
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box danger-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">⚠️</div>
+
+                        <div>
+                            <span class="detail-label">HIGH ALTITUDE</span>
+                            <h3>Altitude-Related Illness</h3>
+                        </div>
+
+                        <span class="detail-number">01</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Reduced oxygen availability at high elevations
+                        can affect the human body and may lead to
+                        altitude-related illness.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Recognize unusual symptoms</div>
+                        <div>Report symptoms to the guide</div>
+                        <div>Do not ignore worsening conditions</div>
+                        <div>Follow professional medical advice</div>
+                    </div>
+
+                </article>
+
+                <article class="detail-box firstaid-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">❄️</div>
+
+                        <div>
+                            <span class="detail-label">COLD EXPOSURE</span>
+                            <h3>Hypothermia Prevention</h3>
+                        </div>
+
+                        <span class="detail-number">02</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Cold temperatures, wind, and wet clothing
+                        can increase the risk of hypothermia,
+                        particularly at higher elevations.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Use appropriate insulating layers</div>
+                        <div>Keep clothing dry when possible</div>
+                        <div>Use suitable cold-weather sleeping gear</div>
+                        <div>Inform the guide about cold-related concerns</div>
+                    </div>
+
+                </article>
+
+                <article class="detail-box lost-alone-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌨️</div>
+
+                        <div>
+                            <span class="detail-label">ENVIRONMENT</span>
+                            <h3>Weather Changes</h3>
+                        </div>
+
+                        <span class="detail-number">03</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Mountain weather can change rapidly.
+                        Forecast information should be considered
+                        together with guidance from the expedition team.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Monitor official weather updates</div>
+                        <div>Be aware of strong winds</div>
+                        <div>Consider reduced visibility</div>
+                        <div>Follow route and weather instructions</div>
+                    </div>
+
+                </article>
+
+                <article class="detail-box lost-group-box reveal">
+
+                    <div class="detail-heading">
+                        <div class="detail-icon">🆘</div>
+
+                        <div>
+                            <span class="detail-label">EMERGENCY RESPONSE</span>
+                            <h3>Emergency Awareness</h3>
+                        </div>
+
+                        <span class="detail-number">04</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Emergency situations require clear communication
+                        and assistance from qualified personnel.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>Stay in contact with the guide</div>
+                        <div>Know the expedition emergency plan</div>
+                        <div>Report injuries or unusual symptoms</div>
+                        <div>Follow evacuation instructions</div>
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+        <!-- SLEEPING BAG INFORMATION -->
+
+        <section class="bottom-panel reveal">
+
+            <div class="bottom-panel-content">
+
+                <span class="requirement-label">
+                    <span class="requirement-dot">●</span>
+                    ESCORT THERMAL PROTECTION
+                </span>
+
+                <h2>Stay Prepared for the Cold</h2>
+
+                <p>
+                    At high elevations, cold exposure can become
+                    a serious environmental concern. Appropriate
+                    sleeping equipment and thermal protection
+                    are important parts of expedition preparation.
+                    ESCORT supports safer mountaineering through
+                    thermal equipment awareness and hypothermia
+                    prevention.
+                </p>
+
+            </div>
+
+            <button class="card-btn" type="button" onclick="goToCard()">
+                Explore Smart Hiking Card
+                <span>→</span>
+            </button>
+
+        </section>
+
+
+        <!-- FOOTER -->
+
+        <footer class="page-footer">
+
+            <div class="footer-brand">
+                <strong>ESCORT</strong>
+                <span>SMART MOUNTAINEERING SAFETY</span>
+            </div>
+
+            <span class="footer-mountain">
+                MOUNT KILIMANJARO · TANZANIA
+            </span>
+
+            <a href="dashboard.html">
+                Back to Dashboard ↑
+            </a>
+
+        </footer>
+
+    </main>
+
+
+    <!-- GENERAL JAVASCRIPT -->
+
+    <script>
+
+        function goToCard() {
+
+            localStorage.setItem(
+                "selectedMountain",
+                "Mount Kilimanjaro"
+            );
+
+            window.location.href = "hiking.html";
+
+        }
+
+
+        /* SCROLL REVEAL */
+
+        const revealObserver = new IntersectionObserver(
+            (entries) => {
+
+                entries.forEach((entry) => {
+
+                    if (entry.isIntersecting) {
+
+                        entry.target.classList.add("is-visible");
+
+                        revealObserver.unobserve(entry.target);
+
+                    }
+
+                });
+
+            },
+            {
+                threshold: 0.12
+            }
+        );
+
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+
+        /* AMBIENT PARTICLES */
+
+        const particleContainer =
+            document.getElementById("particles");
+
+
+        if (particleContainer) {
+
+            for (let i = 0; i < 35; i++) {
+
+                const particle = document.createElement("span");
+
+                particle.className = "ambient-particle";
+
+                particle.style.left =
+                    Math.random() * 100 + "%";
+
+                particle.style.animationDuration =
+                    (8 + Math.random() * 12) + "s";
+
+                particle.style.animationDelay =
+                    (Math.random() * 10) + "s";
+
+                particle.style.opacity =
+                    (0.2 + Math.random() * 0.6).toString();
+
+                particleContainer.appendChild(particle);
+
+            }
+
+        }
+
+
+        /* CARD TILT */
+
+        const tiltCards = document.querySelectorAll(
+            ".info-card, .detail-box"
+        );
+
+
+        tiltCards.forEach((card) => {
+
+            card.addEventListener("mousemove", (event) => {
+
+                if (window.innerWidth <= 700) return;
+
+                const rect = card.getBoundingClientRect();
+
+                const x = event.clientX - rect.left;
+                const y = event.clientY - rect.top;
+
+                const centerX = rect.width / 2;
+                const centerY = rect.height / 2;
+
+                const rotateY =
+                    ((x - centerX) / centerX) * 2.5;
+
+                const rotateX =
+                    ((centerY - y) / centerY) * 2.5;
+
+                card.style.setProperty(
+                    "--rotate-x",
+                    rotateX + "deg"
+                );
+
+                card.style.setProperty(
+                    "--rotate-y",
+                    rotateY + "deg"
+                );
+
+            });
+
+
+            card.addEventListener("mouseleave", () => {
+
+                card.style.setProperty("--rotate-x", "0deg");
+                card.style.setProperty("--rotate-y", "0deg");
+
+            });
+
+        });
+
+    </script>
+
+
+    <!-- WEATHER INTEGRATION -->
+
+    <script>
+
+        const KILIMANJARO_WEATHER_URL =
+            "https://escort-kilimanjaro-weather.perdanaadhyasta.workers.dev/";
+
+
+        function getWeatherDescription(code) {
+
+            const weatherCodes = {
+
+                0: "Clear Sky",
+                1: "Mainly Clear",
+                2: "Partly Cloudy",
+                3: "Overcast",
+                45: "Fog",
+                48: "Depositing Rime Fog",
+                51: "Light Drizzle",
+                53: "Moderate Drizzle",
+                55: "Dense Drizzle",
+                56: "Freezing Drizzle",
+                57: "Dense Freezing Drizzle",
+                61: "Slight Rain",
+                63: "Moderate Rain",
+                65: "Heavy Rain",
+                66: "Freezing Rain",
+                67: "Heavy Freezing Rain",
+                71: "Slight Snowfall",
+                73: "Moderate Snowfall",
+                75: "Heavy Snowfall",
+                77: "Snow Grains",
+                80: "Rain Showers",
+                81: "Moderate Rain Showers",
+                82: "Violent Rain Showers",
+                85: "Snow Showers",
+                86: "Heavy Snow Showers",
+                95: "Thunderstorm",
+                96: "Thunderstorm with Hail",
+                99: "Severe Thunderstorm with Hail"
+
+            };
+
+            return weatherCodes[code] || "Unknown Conditions";
+
+        }
+
+
+        function getWeatherIcon(code) {
+
+            if (code === 0) return "☀️";
+
+            if (code === 1 || code === 2) return "🌤️";
+
+            if (code === 3) return "☁️";
+
+            if (code === 45 || code === 48) return "🌫️";
+
+            if (code >= 51 && code <= 67) return "🌧️";
+
+            if (code >= 71 && code <= 77) return "❄️";
+
+            if (code >= 80 && code <= 82) return "🌦️";
+
+            if (code >= 85 && code <= 86) return "🌨️";
+
+            if (code >= 95) return "⛈️";
+
+            return "🌤️";
+
+        }
+
+
+        function getWindDirection(degrees) {
+
+            if (degrees === null || degrees === undefined) {
+                return "--";
+            }
+
+            const directions = [
+                "N", "NE", "E", "SE",
+                "S", "SW", "W", "NW"
+            ];
+
+            const index =
+                Math.round(degrees / 45) % 8;
+
+            return directions[index];
+
+        }
+
+
+        function formatForecastDate(dateString) {
+
+            const date = new Date(
+                dateString + "T12:00:00"
+            );
+
+            return date.toLocaleDateString(
+                "en-US",
+                {
+                    weekday: "short",
+                    day: "numeric",
+                    month: "short",
+                    timeZone: "Africa/Dar_es_Salaam"
+                }
+            );
+
+        }
+
+
+        function updateCurrentWeather(current) {
+
+            document.getElementById("weather-icon").textContent =
+                getWeatherIcon(current.weatherCode);
+
+
+            document.getElementById("weather-description").textContent =
+                getWeatherDescription(current.weatherCode);
+
+
+            document.getElementById("weather-temperature").textContent =
+                current.temperature !== null
+                    ? Math.round(current.temperature) + "°"
+                    : "--°";
+
+
+            document.getElementById("weather-humidity").textContent =
+                current.humidity !== null
+                    ? Math.round(current.humidity) + "%"
+                    : "--%";
+
+
+            document.getElementById("weather-wind").textContent =
+                current.windSpeed !== null
+                    ? Math.round(current.windSpeed) + " km/h"
+                    : "-- km/h";
+
+
+            document.getElementById("weather-direction").textContent =
+                getWindDirection(current.windDirection);
+
+
+            document.getElementById("weather-visibility").textContent =
+                current.apparentTemperature !== null
+                    ? Math.round(current.apparentTemperature) + "°C"
+                    : "--°C";
+
+
+            document.getElementById("weather-time").textContent =
+                "Updated: " + current.time.replace("T", " ");
+
+        }
+
+
+        function renderKilimanjaroForecast(daily) {
+
+            const forecastContainer =
+                document.getElementById("forecast-list");
+
+
+            forecastContainer.innerHTML = "";
+
+
+            if (!daily || !daily.time) {
+
+                forecastContainer.innerHTML = `
+                    <div class="forecast-placeholder">
+                        Forecast data is currently unavailable.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            daily.time.forEach((date, index) => {
+
+                const weatherCode =
+                    daily.weather_code[index];
+
+                const maxTemp =
+                    daily.temperature_2m_max[index];
+
+                const minTemp =
+                    daily.temperature_2m_min[index];
+
+                const rainProbability =
+                    daily.precipitation_probability_max[index];
+
+                const windSpeed =
+                    daily.wind_speed_10m_max[index];
+
+
+                const item =
+                    document.createElement("div");
+
+
+                item.className = "forecast-item";
+
+
+                item.innerHTML = `
+
+                    <div class="forecast-item-weather">
+
+                        <div class="forecast-icon">
+                            ${getWeatherIcon(weatherCode)}
+                        </div>
+
+                        <div>
+
+                            <strong>
+                                ${index === 0
+                                    ? "Today"
+                                    : formatForecastDate(date)}
+                            </strong>
+
+                            <small>
+                                ${getWeatherDescription(weatherCode)}
+                            </small>
+
+                            <small>
+                                Rain: ${rainProbability ?? "--"}%
+                                · Wind: ${Math.round(windSpeed ?? 0)} km/h
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                    <div class="forecast-temp">
+                        ${Math.round(maxTemp)}° /
+                        ${Math.round(minTemp)}°C
+                    </div>
+
+                `;
+
+
+                forecastContainer.appendChild(item);
+
+            });
+
+        }
+
+
+        async function loadKilimanjaroWeather() {
+
+            const description =
+                document.getElementById("weather-description");
+
+
+            try {
+
+                description.textContent =
+                    "Loading weather data...";
+
+
+                const response = await fetch(
+                    KILIMANJARO_WEATHER_URL
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        "Weather server returned " + response.status
+                    );
+
+                }
+
+
+                const payload = await response.json();
+
+
+                if (!payload.success || !payload.current) {
+
+                    throw new Error(
+                        payload.error || "Invalid weather response"
+                    );
+
+                }
+
+
+                updateCurrentWeather(payload.current);
+
+                renderKilimanjaroForecast(payload.daily);
+
+
+                document.getElementById("weather-location").textContent =
+                    "Kilimanjaro, Tanzania";
+
+
+                document.getElementById("weather-updated").textContent =
+                    "Last update: " +
+                    new Date(payload.fetchedAt).toLocaleString(
+                        "en-US",
+                        {
+                            timeZone: "Africa/Dar_es_Salaam"
+                        }
+                    );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Kilimanjaro Weather Error:",
+                    error
+                );
+
+
+                description.textContent =
+                    "Weather data unavailable";
+
+
+                document.getElementById("weather-time").textContent =
+                    "Unable to retrieve weather information";
+
+
+                document.getElementById("forecast-list").innerHTML = `
+
+                    <div class="forecast-placeholder">
+
+                        Weather forecast is currently unavailable.
+
+                        <br>
+
+                        Please check your internet connection
+                        or try again later.
+
+                        <button
+                            class="retry-btn"
+                            type="button"
+                            onclick="loadKilimanjaroWeather()"
+                        >
+                            Retry Weather
+                        </button>
+
+                    </div>
+
+                `;
+
+            }
+
+        }
+
+
+        loadKilimanjaroWeather();
+
+    </script>
+
+
+    <!-- THREE.JS 3D TERRAIN -->
+
+    <script type="module">
+
+        import * as THREE from "three";
+
+        import { OrbitControls } from
+            "three/addons/controls/OrbitControls.js";
+
+        import { GLTFLoader } from
+            "three/addons/loaders/GLTFLoader.js";
+
+
+        /* ELEMENTS */
+
+        const canvas =
+            document.getElementById("kilimanjaro3dCanvas");
+
+        const loading =
+            document.getElementById("terrain-loading");
+
+        const progressText =
+            document.getElementById("terrain-progress");
+
+        const zoomInButton =
+            document.getElementById("zoom-in");
+
+        const zoomOutButton =
+            document.getElementById("zoom-out");
+
+        const rotateButton =
+            document.getElementById("rotate-model");
+
+        const resetButton =
+            document.getElementById("reset-model");
+
+
+        /* SCENE */
+
+        const scene = new THREE.Scene();
+
+        scene.background = new THREE.Color(0x071a2b);
+
+
+        const camera = new THREE.PerspectiveCamera(
+            45,
+            canvas.clientWidth / canvas.clientHeight,
+            0.1,
+            1000
+        );
+
+        camera.position.set(0, 2.5, 6);
+
+
+        /* RENDERER */
+
+        const renderer = new THREE.WebGLRenderer({
+            canvas: canvas,
+            antialias: true,
+            alpha: true
+        });
+
+        renderer.setPixelRatio(
+            Math.min(window.devicePixelRatio, 2)
+        );
+
+        renderer.setSize(
+            canvas.clientWidth,
+            canvas.clientHeight
+        );
+
+        renderer.outputColorSpace =
+            THREE.SRGBColorSpace;
+
+        renderer.toneMapping =
+            THREE.ACESFilmicToneMapping;
+
+        renderer.toneMappingExposure = 1.2;
+
+
+        /* LIGHTING */
+
+        const ambientLight = new THREE.AmbientLight(
+            0xffffff,
+            2.0
+        );
+
+        scene.add(ambientLight);
+
+
+        const mainLight = new THREE.DirectionalLight(
+            0xfff4df,
+            3.0
+        );
+
+        mainLight.position.set(5, 8, 5);
+
+        scene.add(mainLight);
+
+
+        const fillLight = new THREE.DirectionalLight(
+            0x8fc9e8,
+            1.7
+        );
+
+        fillLight.position.set(-5, 3, -4);
+
+        scene.add(fillLight);
+
+
+        /* ORBIT CONTROLS */
+
+        const controls = new OrbitControls(
+            camera,
+            renderer.domElement
+        );
+
+        controls.enableDamping = true;
+        controls.dampingFactor = 0.055;
+        controls.minDistance = 2;
+        controls.maxDistance = 12;
+        controls.maxPolarAngle = Math.PI / 1.85;
+        controls.target.set(0, 0, 0);
+
+
+        /* =====================================
+           CAMERA FRAMING FUNCTION
+        ====================================== */
+
+        function frameKilimanjaroModel() {
+
+            if (!mountainModel) return;
+
+            const box = new THREE.Box3().setFromObject(
+                mountainModel
+            );
+
+            const sphere = box.getBoundingSphere(
+                new THREE.Sphere()
+            );
+
+            const radius = Math.max(
+                sphere.radius,
+                0.1
+            );
+
+            const distance = radius * 2.4;
+
+            camera.position.set(
+                0,
+                radius * 1.6,
+                distance
+            );
+
+            camera.near = Math.max(
+                radius / 100,
+                0.001
+            );
+
+            camera.far = radius * 100;
+
+            camera.updateProjectionMatrix();
+
+            controls.target.copy(sphere.center);
+
+            controls.minDistance = radius * 0.7;
+            controls.maxDistance = radius * 6;
+
+            controls.update();
+
+        }
+
+
+        /* =====================================
+           MODEL LOADER — TERRAIN RELIEF FIX
+        ====================================== */
+
+        const loader = new GLTFLoader();
+
+        let mountainModel = null;
+
+        let autoRotate = false;
+
+        const MODEL_URL =
+            "https://dyas-ops.github.io/ESCORT/assets/3d/kilimanjaro.glb";
+
+
+        loader.load(
+
+            MODEL_URL,
+
+            (gltf) => {
+
+                mountainModel = gltf.scene;
+
+                // Keep the original GLB orientation.
+                // Its root node already contains the
+                // coordinate-system conversion.
+
+
+                // =====================================
+                // ORIGINAL MODEL BOUNDS
+                // =====================================
+
+                mountainModel.updateMatrixWorld(true);
+
+                const originalBox = new THREE.Box3()
+                    .setFromObject(mountainModel);
+
+                const center = originalBox.getCenter(
+                    new THREE.Vector3()
+                );
+
+                const size = originalBox.getSize(
+                    new THREE.Vector3()
+                );
+
+
+                console.log(
+                    "Kilimanjaro original dimensions:",
+                    size
+                );
+
+
+                // =====================================
+                // NORMALIZE MODEL SCALE
+                // =====================================
+
+                const maxDimension = Math.max(
+                    size.x,
+                    size.y,
+                    size.z
+                );
+
+
+                if (
+                    !Number.isFinite(maxDimension) ||
+                    maxDimension <= 0
+                ) {
+
+                    console.error(
+                        "Invalid Kilimanjaro model dimensions."
+                    );
+
+                    progressText.textContent =
+                        "Invalid 3D model dimensions.";
+
+                    return;
+
+                }
+
+
+                const scale = 3.5 / maxDimension;
+
+
+                // =====================================
+                // VERTICAL TERRAIN EXAGGERATION
+                // =====================================
+
+                // Increase elevation relief while
+                // preserving the original horizontal size.
+
+                const verticalExaggeration = 3.0;
+
+
+                mountainModel.scale.set(
+                    scale,
+                    scale * verticalExaggeration,
+                    scale
+                );
+
+
+                // Center the model after scaling
+
+                mountainModel.position.set(
+                    -center.x * scale,
+                    -center.y * scale * verticalExaggeration,
+                    -center.z * scale
+                );
+
+
+                mountainModel.updateMatrixWorld(true);
+
+
+                // =====================================
+                // ADD MODEL TO SCENE
+                // =====================================
+
+                scene.add(mountainModel);
+
+
+                // =====================================
+                // CAMERA FRAMING
+                // =====================================
+
+                frameKilimanjaroModel();
+
+
+                // Hide loading screen
+
+                loading.hidden = true;
+
+
+                console.log(
+                    "Kilimanjaro model loaded with vertical terrain exaggeration."
+                );
+
+                console.log(
+                    "Vertical exaggeration:",
+                    verticalExaggeration
+                );
+
+            },
+
+
+            (progress) => {
+
+                if (progress.lengthComputable) {
+
+                    const percent =
+                        (progress.loaded / progress.total) * 100;
+
+                    progressText.textContent =
+                        `Loading model: ${Math.round(percent)}%`;
+
+                } else {
+
+                    progressText.textContent =
+                        "Downloading mountain model...";
+
+                }
+
+            },
+
+
+            (error) => {
+
+                console.error(
+                    "Kilimanjaro 3D model error:",
+                    error
+                );
+
+                progressText.textContent =
+                    "Unable to load 3D model.";
+
+            }
+
+        );
+
+
+        /* CAMERA CONTROLS */
+
+        zoomInButton.addEventListener("click", () => {
+
+            camera.position.multiplyScalar(0.85);
+
+            controls.update();
+
+        });
+
+
+        zoomOutButton.addEventListener("click", () => {
+
+            camera.position.multiplyScalar(1.15);
+
+            controls.update();
+
+        });
+
+
+        rotateButton.addEventListener("click", () => {
+
+            autoRotate = !autoRotate;
+
+            controls.autoRotate = autoRotate;
+
+            controls.autoRotateSpeed = 1.2;
+
+            rotateButton.textContent =
+                autoRotate ? "Stop Rotate" : "Rotate";
+
+        });
+
+
+        resetButton.addEventListener("click", () => {
+
+            controls.autoRotate = false;
+
+            autoRotate = false;
+
+            rotateButton.textContent = "Rotate";
+
+            frameKilimanjaroModel();
+
+        });
+
+
+        /* RESIZE */
+
+        const resizeObserver = new ResizeObserver(() => {
+
+            const width = canvas.clientWidth;
+
+            const height = canvas.clientHeight;
+
+            if (!width || !height) return;
+
+            camera.aspect = width / height;
+
+            camera.updateProjectionMatrix();
+
+            renderer.setSize(width, height);
+
+        });
+
+        resizeObserver.observe(canvas.parentElement);
+
+
+        /* ANIMATION LOOP */
+
+        function animate() {
+
+            requestAnimationFrame(animate);
+
+            controls.update();
+
+            renderer.render(scene, camera);
+
+        }
+
+        animate();
+
+    </script>
+
+</body>
+</html>
