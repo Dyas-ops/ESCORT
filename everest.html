@@ -1,0 +1,2553 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mount Everest | ESCORT</title>
+
+    <link rel="stylesheet" href="everest.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- ATMOSPHERE -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="particle-layer" id="particles"></div>
+
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+
+        <a href="index.html" class="logo">
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+            >
+        </a>
+
+        <div class="nav-right">
+
+            <span class="mountain-label">
+                <span class="status-dot"></span>
+                MOUNT EVEREST
+            </span>
+
+            <a href="dashboard.html" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+
+        </div>
+
+    </nav>
+
+
+    <main class="page-container">
+
+
+        <!-- HERO -->
+        <section class="hero-section reveal">
+
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-location">
+                    <span class="location-line"></span>
+                    MAHALANGUR HIMAL · NEPAL / TIBET
+                    <span class="location-separator">•</span>
+                    8,848.86 M ABOVE SEA LEVEL
+                </div>
+
+                <p class="hero-eyebrow">
+                    THE ROOF OF THE WORLD
+                </p>
+
+                <h1>
+                    Mount
+                    <span>Everest.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover the world's highest mountain and its
+                    extraordinary Himalayan environment. Understand
+                    the extreme conditions, prepare your expedition,
+                    and explore Mount Everest with safety as your priority.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="#mountain-overview" class="primary-btn">
+                        Explore Mountain <span>↘</span>
+                    </a>
+
+                    <div class="hero-tag">
+                        <span class="tag-icon">❄</span>
+                        Extreme Alpine Climate
+                    </div>
+
+                </div>
+
+
+                <div class="hero-bottom">
+
+                    <div class="hero-stat">
+                        <strong>8,848.86<span>m</span></strong>
+                        <small>SUMMIT ELEVATION</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>EXTREME</strong>
+                        <small>EXPEDITION LEVEL</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>HIMALAYAS</strong>
+                        <small>ASIA</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="hero-scroll">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+
+        </section>
+
+
+
+        <!-- INTERACTIVE 3D EVEREST TERRAIN -->
+        <section
+            class="terrain-section content-section reveal"
+            id="everest-terrain"
+        >
+
+            <div class="section-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        01 / INTERACTIVE TERRAIN
+                    </span>
+
+                    <h2>
+                        Explore Everest <span>in 3D</span>
+                    </h2>
+
+                    <p>
+                        Explore the Himalayan terrain of Mount Everest
+                        through an interactive 3D model.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    3D TERRAIN / EVEREST
+                </div>
+
+            </div>
+
+
+            <div class="terrain-glass-panel">
+
+                <div class="terrain-toolbar">
+
+                    <div class="terrain-status">
+                        <span class="status-dot"></span>
+
+                        <span id="terrain-status">
+                            INITIALIZING 3D VIEWER
+                        </span>
+                    </div>
+
+                    <span class="terrain-format">
+                        GLB MODEL · THREE.JS
+                    </span>
+
+                </div>
+
+
+                <div class="terrain-viewport" id="everest3dCanvas">
+
+                    <div class="terrain-loading" id="terrain-loading">
+
+                        <div class="terrain-loader"></div>
+
+                        <strong>
+                            Loading Mount Everest Terrain
+                        </strong>
+
+                        <span id="terrain-progress">
+                            Preparing 3D model...
+                        </span>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terrain-controls">
+
+                    <div class="terrain-instructions">
+
+                        <strong>Navigation Controls</strong>
+
+                        <span>
+                            Drag to rotate · Scroll to zoom · Right-click to pan
+                        </span>
+
+                    </div>
+
+
+                    <div class="terrain-buttons">
+
+                        <button
+                            type="button"
+                            id="terrain-zoom-out"
+                            aria-label="Zoom out"
+                            disabled
+                        >−</button>
+
+                        <button
+                            type="button"
+                            id="terrain-zoom-in"
+                            aria-label="Zoom in"
+                            disabled
+                        >+</button>
+
+                        <button
+                            type="button"
+                            id="terrain-rotate"
+                            aria-label="Toggle automatic rotation"
+                            disabled
+                        >360°</button>
+
+                        <button
+                            type="button"
+                            id="terrain-reset"
+                            disabled
+                        >
+                            Reset View
+                        </button>
+
+                    </div>
+
+                </div>
+
+
+                <div class="terrain-footer">
+
+                    <span>HIMALAYAN TERRAIN VISUALIZATION</span>
+                    <span>MODEL SOURCE: 3D GLB</span>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- MOUNTAIN OVERVIEW -->
+        <section class="content-section" id="mountain-overview">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        01 / MOUNTAIN PROFILE
+                    </span>
+
+                    <h2>
+                        Mountain <span>Overview</span>
+                    </h2>
+
+                    <p>
+                        Essential information before your Mount Everest expedition.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    EVEREST / 01
+                </div>
+
+            </div>
+
+
+            <div class="info-grid">
+
+                <article class="info-card weather-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🌨️</span>
+                        <span class="card-code">01</span>
+                    </div>
+
+                    <h3 id="overview-weather">Loading...</h3>
+                    <p>Weather forecast</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card temperature-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🌡️</span>
+                        <span class="card-code">02</span>
+                    </div>
+
+                    <h3 id="overview-temperature">--°C</h3>
+                    <p>Forecast temperature</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card elevation-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">⛰️</span>
+                        <span class="card-code">03</span>
+                    </div>
+
+                    <h3>8,848.86 m</h3>
+                    <p>Summit elevation</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card difficulty-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🧗</span>
+                        <span class="card-code">04</span>
+                    </div>
+
+                    <h3>Extreme</h3>
+                    <p>Expedition level</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card equipment-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">🎒</span>
+                        <span class="card-code">05</span>
+                    </div>
+
+                    <h3>Required</h3>
+                    <p>Thermal equipment</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+
+                <article class="info-card risk-summary-card reveal">
+
+                    <div class="info-card-top">
+                        <span class="info-icon">⚠️</span>
+                        <span class="card-code">06</span>
+                    </div>
+
+                    <h3>Extreme</h3>
+                    <p>Environmental risk</p>
+
+                    <span class="card-accent"></span>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- EVEREST WEATHER DASHBOARD -->
+        <section class="weather-section reveal" id="weather-dashboard">
+
+            <div class="weather-heading">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        02 / WEATHER MONITORING
+                    </span>
+
+                    <h2>
+                        Everest Weather <span>Dashboard</span>
+                    </h2>
+
+                    <p>
+                        Model-based weather forecast for the Mount Everest region.
+                    </p>
+
+                </div>
+
+
+                <div class="bmkg-brand">
+
+                    <span class="bmkg-symbol">◉</span>
+
+                    <div>
+                        <strong>OPEN-METEO</strong>
+                        <small>WEATHER FORECAST DATA</small>
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <div class="weather-main-card">
+
+
+                <!-- CURRENT WEATHER -->
+                <div class="weather-current">
+
+                    <div class="weather-current-top">
+
+                        <span class="weather-live">
+                            <span class="status-dot"></span>
+                            FORECAST DATA
+                        </span>
+
+                        <span
+                            class="weather-location"
+                            id="weather-location"
+                        >
+                            Mount Everest · Nepal / Tibet
+                        </span>
+
+                    </div>
+
+
+                    <div class="weather-current-content">
+
+                        <div
+                            class="weather-condition-icon"
+                            id="weather-icon"
+                        >
+                            ❄️
+                        </div>
+
+
+                        <div class="weather-current-text">
+
+                            <h3 id="weather-description">
+                                Loading forecast...
+                            </h3>
+
+                            <p id="weather-time">
+                                Waiting for weather data
+                            </p>
+
+                        </div>
+
+
+                        <div class="weather-temperature">
+
+                            <strong id="weather-temperature">
+                                --°
+                            </strong>
+
+                            <span>C</span>
+
+                        </div>
+
+                    </div>
+
+
+
+                    <div class="weather-metrics">
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">💧</span>
+
+                            <div>
+                                <small>Relative Humidity</small>
+                                <strong id="weather-humidity">--%</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">🌬️</span>
+
+                            <div>
+                                <small>Wind Speed</small>
+                                <strong id="weather-wind">--</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">🧭</span>
+
+                            <div>
+                                <small>Wind Direction</small>
+                                <strong id="weather-direction">--</strong>
+                            </div>
+
+                        </div>
+
+
+                        <div class="weather-metric">
+
+                            <span class="metric-icon">🌡️</span>
+
+                            <div>
+                                <small>Feels Like</small>
+                                <strong id="weather-visibility">--°C</strong>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+
+                <!-- FORECAST TIMELINE -->
+                <div class="weather-forecast">
+
+                    <div class="forecast-heading">
+
+                        <div>
+
+                            <span class="forecast-label">
+                                UPCOMING CONDITIONS
+                            </span>
+
+                            <h3>5-Day Forecast Timeline</h3>
+
+                        </div>
+
+                        <span class="forecast-period">
+                            OPEN-METEO
+                        </span>
+
+                    </div>
+
+
+                    <div class="forecast-list" id="forecast-list">
+
+                        <div class="forecast-placeholder">
+                            Retrieving forecast data...
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- WEATHER FOOTER -->
+            <div class="weather-footer">
+
+                <div class="weather-source">
+
+                    <span class="source-dot"></span>
+
+                    <p>
+                        Source:
+
+                        <a
+                            href="https://open-meteo.com/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Open-Meteo Weather API
+                        </a>
+
+                    </p>
+
+                </div>
+
+                <p id="weather-updated">
+                    Last update: waiting for data
+                </p>
+
+            </div>
+
+
+
+            <!-- DISCLAIMER -->
+            <div class="weather-disclaimer">
+
+                <span>ⓘ</span>
+
+                <p>
+                    Weather information is generated from numerical
+                    forecast models at the selected Everest coordinates.
+                    These values are not direct measurements from a
+                    summit weather station. Actual conditions at high
+                    elevations may differ significantly.
+                </p>
+
+            </div>
+
+
+
+            <!-- ELEVATION CONTEXT -->
+            <div class="elevation-context">
+
+                <div class="elevation-context-icon">🏔️</div>
+
+                <div>
+
+                    <span class="context-label">
+                        HIGH-ALTITUDE ENVIRONMENT
+                    </span>
+
+                    <h3>
+                        Extreme conditions above the clouds
+                    </h3>
+
+                    <p>
+                        Mount Everest experiences severe cold, strong
+                        winds, rapidly changing weather, low oxygen
+                        availability, and significant high-altitude
+                        environmental hazards. Forecast data should
+                        always be interpreted alongside official
+                        expedition and weather guidance.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- EXPEDITION PREPARATION -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        03 / EXPEDITION PREPARATION
+                    </span>
+
+                    <h2>
+                        Prepare Your <span>Expedition</span>
+                    </h2>
+
+                    <p>
+                        Essential equipment and preparation for the Himalayan environment.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    GEAR / 02
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-grid">
+
+
+                <article class="detail-box logistics-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🎒</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                EQUIPMENT CHECKLIST
+                            </span>
+
+                            <h3>Required Logistics</h3>
+
+                        </div>
+
+                        <span class="detail-number">01</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Essential equipment for a high-altitude expedition.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🧥 High-Altitude Insulated Clothing</div>
+                        <div>🥾 Mountaineering Boots</div>
+                        <div>🧤 Insulated Expedition Gloves</div>
+                        <div>🧢 Thermal Headwear</div>
+                        <div>🧦 Thermal Socks</div>
+                        <div>🔥 Sodium Acetate Sleeping Bag</div>
+                        <div>🥽 Protective Glacier Goggles</div>
+                        <div>🎒 Expedition Backpack</div>
+                        <div>🔦 Headlamp / Flashlight</div>
+                        <div>🩹 First Aid Equipment</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box rental-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🏕️</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                EXPEDITION SERVICES
+                            </span>
+
+                            <h3>Basecamp Equipment</h3>
+
+                        </div>
+
+                        <span class="detail-number">02</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Equipment and expedition supplies that may be
+                        available through authorized providers.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>💰 Sodium Acetate Sleeping Bag</div>
+                        <div>⛺ High-Altitude Expedition Tent</div>
+                        <div>🧥 Insulated Expedition Clothing</div>
+                        <div>🥾 Mountaineering Boots</div>
+                        <div>🥽 Glacier Goggles</div>
+                        <div>🧤 Thermal Gloves</div>
+                        <div>🔦 Headlamp</div>
+                        <div>🎒 Expedition Backpack</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- HIKER RECOMMENDATIONS -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        04 / HIKER PREPARATION
+                    </span>
+
+                    <h2>
+                        Choose Your <span>Readiness</span>
+                    </h2>
+
+                    <p>
+                        Understand the experience and preparation required
+                        for an extreme high-altitude environment.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    HIKER / 03
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-grid">
+
+
+                <article class="detail-box beginner-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🌱</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                STARTER GUIDE
+                            </span>
+
+                            <h3>Beginner Recommendations</h3>
+
+                        </div>
+
+                        <span class="detail-number">03</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Mount Everest is not suitable for inexperienced
+                        hikers. Beginners should first develop
+                        mountaineering experience on lower-risk terrain.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🎓 Complete Basic Mountaineering Training</div>
+                        <div>⛰️ Build Experience on Lower Mountains</div>
+                        <div>🩺 Learn High-Altitude Safety Awareness</div>
+                        <div>🧥 Understand Cold-Weather Equipment</div>
+                        <div>🩹 Prepare First Aid Knowledge</div>
+                        <div>👥 Follow Qualified Professional Guidance</div>
+                        <div>📍 Understand Official Expedition Regulations</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box master-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🧭</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                EXPERIENCED MOUNTAINEER
+                            </span>
+
+                            <h3>Advanced Recommendations</h3>
+
+                        </div>
+
+                        <span class="detail-number">04</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        High-altitude expeditions require extensive
+                        mountaineering experience, professional support,
+                        and careful environmental assessment.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>🩺 Complete Professional Medical Assessment</div>
+                        <div>🎓 Maintain Advanced Mountaineering Training</div>
+                        <div>🧥 Verify High-Altitude Equipment Readiness</div>
+                        <div>🌨️ Monitor Official Weather Information</div>
+                        <div>👥 Coordinate with Qualified Expedition Teams</div>
+                        <div>📍 Follow Official Route and Safety Guidance</div>
+                        <div>⚠️ Respect All Environmental Restrictions</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SAFETY CENTER -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+
+                <div>
+
+                    <span class="section-eyebrow">
+                        05 / SAFETY CENTER
+                    </span>
+
+                    <h2>
+                        Mountain <span>Safety Guide</span>
+                    </h2>
+
+                    <p>
+                        Understand the environmental hazards of Mount Everest.
+                    </p>
+
+                </div>
+
+                <div class="section-mark">
+                    SAFETY / 04
+                </div>
+
+            </div>
+
+
+
+            <div class="detail-grid">
+
+
+                <article class="detail-box danger-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">⚠️</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                ENVIRONMENTAL ALERT
+                            </span>
+
+                            <h3>High-Risk Conditions</h3>
+
+                        </div>
+
+                        <span class="detail-number">05</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        Major environmental hazards associated with
+                        the high-altitude Himalayan environment.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>❄️ Extreme Cold Temperatures</div>
+                        <div>🌪️ Severe Wind Conditions</div>
+                        <div>🌨️ Heavy Snowfall</div>
+                        <div>🧊 Ice and Glacier Hazards</div>
+                        <div>🌫️ Rapidly Reduced Visibility</div>
+                        <div>🏔️ High-Altitude Exposure</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box firstaid-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🚑</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                EMERGENCY RESPONSE
+                            </span>
+
+                            <h3>Hypothermia First Aid</h3>
+
+                        </div>
+
+                        <span class="detail-number">06</span>
+
+                    </div>
+
+
+                    <p class="detail-description">
+                        General safety reminders for responding to
+                        suspected hypothermia.
+                    </p>
+
+
+                    <div class="detail-list">
+
+                        <div>❄️ Recognize Shivering and Confusion</div>
+                        <div>🛑 Stop Exposure to Cold Conditions</div>
+                        <div>🏕️ Seek a Safe, Sheltered Environment</div>
+                        <div>🧥 Replace Wet Clothing When Possible</div>
+                        <div>🛌 Provide Appropriate Thermal Protection</div>
+                        <div>🚨 Contact Professional Rescue Services</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box lost-alone-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🧭</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                NAVIGATION SAFETY
+                            </span>
+
+                            <h3>Lost While Hiking Alone</h3>
+
+                        </div>
+
+                        <span class="detail-number">07</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>🛑 Avoid Moving into Unknown Terrain</div>
+                        <div>📍 Communicate Your Last Known Position</div>
+                        <div>📱 Use Available Emergency Communication</div>
+                        <div>🏕️ Follow Established Safety Procedures</div>
+                        <div>👥 Contact Your Expedition Team</div>
+                        <div>🚨 Request Professional Rescue Assistance</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box lost-group-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">👥</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                TEAM SAFETY
+                            </span>
+
+                            <h3>Group Safety Procedures</h3>
+
+                        </div>
+
+                        <span class="detail-number">08</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>🛑 Maintain Team Communication</div>
+                        <div>👥 Keep Expedition Members Accounted For</div>
+                        <div>🩹 Check for Medical Emergencies</div>
+                        <div>📍 Report Position to Expedition Leaders</div>
+                        <div>📱 Maintain Emergency Communication</div>
+                        <div>🚨 Follow Professional Rescue Guidance</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box eruption-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🌨️</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                SNOW AND AVALANCHE HAZARD
+                            </span>
+
+                            <h3>Snow and Avalanche Awareness</h3>
+
+                        </div>
+
+                        <span class="detail-number">09</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>⚠️ Monitor Official Mountain Warnings</div>
+                        <div>🌨️ Be Aware of Snow Instability</div>
+                        <div>🛑 Respect Restricted Areas</div>
+                        <div>📍 Follow Official Route Information</div>
+                        <div>👥 Follow Qualified Expedition Leaders</div>
+                        <div>🚨 Follow Emergency Instructions</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box landslide-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🧊</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                GLACIER HAZARD
+                            </span>
+
+                            <h3>Glacier and Crevasse Awareness</h3>
+
+                        </div>
+
+                        <span class="detail-number">10</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>⚠️ Be Aware of Hidden Glacier Hazards</div>
+                        <div>🧊 Respect Crevasse Warning Areas</div>
+                        <div>👥 Follow Professional Team Guidance</div>
+                        <div>📍 Observe Official Route Restrictions</div>
+                        <div>🛑 Avoid Unverified Terrain</div>
+                        <div>🚨 Report Unsafe Conditions</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box earthquake-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🌍</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                GEOLOGICAL HAZARD
+                            </span>
+
+                            <h3>Earthquake Safety Procedures</h3>
+
+                        </div>
+
+                        <span class="detail-number">11</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>⚠️ Be Alert to Earthquake Warnings</div>
+                        <div>🛑 Follow Official Safety Instructions</div>
+                        <div>🪨 Stay Away from Unstable Terrain</div>
+                        <div>👥 Maintain Team Communication</div>
+                        <div>📍 Observe Route Closures</div>
+                        <div>🚨 Follow Local Emergency Guidance</div>
+
+                    </div>
+
+                </article>
+
+
+
+                <article class="detail-box poisoning-box reveal">
+
+                    <div class="detail-heading">
+
+                        <div class="detail-icon">🩺</div>
+
+                        <div>
+
+                            <span class="detail-label">
+                                HIGH-ALTITUDE HEALTH ALERT
+                            </span>
+
+                            <h3>Altitude-Related Health Risks</h3>
+
+                        </div>
+
+                        <span class="detail-number">12</span>
+
+                    </div>
+
+
+                    <div class="detail-list">
+
+                        <div>⚠️ Recognize Signs of Altitude Illness</div>
+                        <div>🩺 Monitor Physical and Mental Condition</div>
+                        <div>🛑 Report Symptoms to Medical Personnel</div>
+                        <div>👨‍⚕️ Follow Professional Medical Guidance</div>
+                        <div>📍 Respect Medical and Safety Decisions</div>
+                        <div>🚨 Seek Emergency Assistance When Needed</div>
+
+                    </div>
+
+                </article>
+
+            </div>
+
+        </section>
+
+
+
+        <!-- SLEEPING BAG REQUIREMENT -->
+        <section class="bottom-panel reveal">
+
+            <div class="bottom-panel-content">
+
+                <span class="panel-eyebrow">
+                    ESCORT SAFETY REQUIREMENT
+                </span>
+
+                <h2>
+                    <span class="requirement-dot">●</span>
+                    Sodium Acetate Sleeping Bag: REQUIRED
+                </h2>
+
+                <p>
+                    The extreme Himalayan environment requires reliable
+                    thermal protection. Appropriate cold-weather equipment
+                    is essential for maintaining safety during an expedition.
+                </p>
+
+            </div>
+
+
+            <button onclick="goToCard()" class="card-btn">
+                Continue Expedition <span>→</span>
+            </button>
+
+        </section>
+
+
+
+        <!-- FOOTER -->
+        <footer class="page-footer">
+
+            <div class="footer-brand">
+
+                <strong>ESCORT</strong>
+                <span>Explore. Monitor. Survive.</span>
+
+            </div>
+
+
+            <span class="footer-mountain">
+                MOUNT EVEREST • HIMALAYAS
+            </span>
+
+
+            <a href="dashboard.html">
+                Back to Dashboard ↑
+            </a>
+
+        </footer>
+
+    </main>
+
+
+
+    <!-- GENERAL INTERACTIONS -->
+    <script>
+
+        /* NAVIGATION */
+
+        function goToCard() {
+
+            localStorage.setItem(
+                "selectedMountain",
+                "Mount Everest"
+            );
+
+            window.location.href = "hiking.html";
+
+        }
+
+
+
+        /* SCROLL REVEAL */
+
+        const revealObserver = new IntersectionObserver((entries) => {
+
+            entries.forEach((entry) => {
+
+                if (entry.isIntersecting) {
+
+                    entry.target.classList.add("is-visible");
+
+                    revealObserver.unobserve(entry.target);
+
+                }
+
+            });
+
+        }, {
+            threshold: 0.12
+        });
+
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+
+
+        /* CARD TILT */
+
+        if (
+            window.matchMedia(
+                "(hover: hover) and (pointer: fine)"
+            ).matches
+        ) {
+
+            document.querySelectorAll(
+                ".info-card, .detail-box"
+            ).forEach((card) => {
+
+                card.addEventListener("mousemove", (event) => {
+
+                    const rect = card.getBoundingClientRect();
+
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
+
+                    const rotateY =
+                        ((x / rect.width) - 0.5) * 3;
+
+                    const rotateX =
+                        (0.5 - y / rect.height) * 3;
+
+                    card.style.setProperty(
+                        "--rotate-x",
+                        `${rotateX}deg`
+                    );
+
+                    card.style.setProperty(
+                        "--rotate-y",
+                        `${rotateY}deg`
+                    );
+
+                });
+
+
+                card.addEventListener("mouseleave", () => {
+
+                    card.style.setProperty("--rotate-x", "0deg");
+
+                    card.style.setProperty("--rotate-y", "0deg");
+
+                });
+
+            });
+
+        }
+
+
+
+        /* AMBIENT PARTICLES */
+
+        const particleLayer =
+            document.getElementById("particles");
+
+        for (let i = 0; i < 24; i++) {
+
+            const particle = document.createElement("span");
+
+            particle.className = "ambient-particle";
+
+            particle.style.left =
+                `${Math.random() * 100}%`;
+
+            particle.style.animationDelay =
+                `${Math.random() * 12}s`;
+
+            particle.style.animationDuration =
+                `${10 + Math.random() * 12}s`;
+
+            particle.style.opacity =
+                `${0.15 + Math.random() * 0.35}`;
+
+            particleLayer.appendChild(particle);
+
+        }
+
+    </script>
+
+
+
+    <!-- EVEREST WEATHER INTEGRATION -->
+    <script>
+
+        const EVEREST_WEATHER_URL =
+            "https://escort-everest-weather.perdanaadhyasta.workers.dev/";
+
+
+        const weatherElements = {
+
+            icon: document.getElementById("weather-icon"),
+
+            description: document.getElementById("weather-description"),
+
+            temperature: document.getElementById("weather-temperature"),
+
+            time: document.getElementById("weather-time"),
+
+            humidity: document.getElementById("weather-humidity"),
+
+            wind: document.getElementById("weather-wind"),
+
+            direction: document.getElementById("weather-direction"),
+
+            feelsLike: document.getElementById("weather-visibility"),
+
+            location: document.getElementById("weather-location"),
+
+            updated: document.getElementById("weather-updated"),
+
+            forecast: document.getElementById("forecast-list"),
+
+            overviewWeather: document.getElementById("overview-weather"),
+
+            overviewTemperature: document.getElementById("overview-temperature")
+
+        };
+
+
+
+        /* WEATHER CODE TRANSLATION */
+
+        function getWeatherDescription(code) {
+
+            const weatherCodes = {
+
+                0: "Clear Sky",
+
+                1: "Mainly Clear",
+
+                2: "Partly Cloudy",
+
+                3: "Overcast",
+
+                45: "Fog",
+
+                48: "Depositing Rime Fog",
+
+                51: "Light Drizzle",
+
+                53: "Moderate Drizzle",
+
+                55: "Dense Drizzle",
+
+                56: "Freezing Drizzle",
+
+                57: "Dense Freezing Drizzle",
+
+                61: "Slight Rain",
+
+                63: "Moderate Rain",
+
+                65: "Heavy Rain",
+
+                66: "Freezing Rain",
+
+                67: "Heavy Freezing Rain",
+
+                71: "Slight Snowfall",
+
+                73: "Moderate Snowfall",
+
+                75: "Heavy Snowfall",
+
+                77: "Snow Grains",
+
+                80: "Rain Showers",
+
+                81: "Moderate Rain Showers",
+
+                82: "Violent Rain Showers",
+
+                85: "Snow Showers",
+
+                86: "Heavy Snow Showers",
+
+                95: "Thunderstorm",
+
+                96: "Thunderstorm with Hail",
+
+                99: "Severe Thunderstorm with Hail"
+
+            };
+
+            return weatherCodes[code] || "Weather data unavailable";
+
+        }
+
+
+
+        /* WEATHER ICON */
+
+        function getWeatherIcon(code) {
+
+            if ([71, 73, 75, 77, 85, 86].includes(code)) {
+                return "❄️";
+            }
+
+            if ([51, 53, 55, 56, 57, 61, 63, 65, 66, 67, 80, 81, 82].includes(code)) {
+                return "🌧️";
+            }
+
+            if ([95, 96, 99].includes(code)) {
+                return "⛈️";
+            }
+
+            if ([45, 48].includes(code)) {
+                return "🌫️";
+            }
+
+            if (code === 0) {
+                return "☀️";
+            }
+
+            if (code === 1 || code === 2) {
+                return "⛅";
+            }
+
+            if (code === 3) {
+                return "☁️";
+            }
+
+            return "🌨️";
+
+        }
+
+
+
+        /* WIND DIRECTION */
+
+        function getWindDirection(degrees) {
+
+            if (degrees === null || degrees === undefined) {
+                return "Unavailable";
+            }
+
+            const directions = [
+                "N",
+                "NNE",
+                "NE",
+                "ENE",
+                "E",
+                "ESE",
+                "SE",
+                "SSE",
+                "S",
+                "SSW",
+                "SW",
+                "WSW",
+                "W",
+                "WNW",
+                "NW",
+                "NNW"
+            ];
+
+            const index =
+                Math.round(Number(degrees) / 22.5) % 16;
+
+            return `${directions[index]} (${degrees}°)`;
+
+        }
+
+
+
+        /* DATE FORMAT */
+
+        function formatWeatherDate(value) {
+
+            if (!value) return "Date unavailable";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return value;
+            }
+
+            return date.toLocaleString("en-GB", {
+
+                weekday: "short",
+
+                day: "2-digit",
+
+                month: "short",
+
+                hour: "2-digit",
+
+                minute: "2-digit",
+
+                timeZone: "Asia/Kathmandu"
+
+            });
+
+        }
+
+
+
+        /* FORECAST DATE FORMAT */
+
+        function formatDailyDate(value) {
+
+            if (!value) return "Date unavailable";
+
+            const date = new Date(`${value}T12:00:00`);
+
+            return date.toLocaleDateString("en-GB", {
+
+                weekday: "short",
+
+                day: "2-digit",
+
+                month: "short",
+
+                timeZone: "Asia/Kathmandu"
+
+            });
+
+        }
+
+
+
+        /* RENDER DAILY FORECAST */
+
+        function renderEverestForecast(daily) {
+
+            if (!daily || !Array.isArray(daily.time)) {
+
+                weatherElements.forecast.innerHTML = `
+                    <div class="forecast-placeholder">
+                        Forecast data is currently unavailable.
+                    </div>
+                `;
+
+                return;
+
+            }
+
+
+            weatherElements.forecast.innerHTML =
+                daily.time.map((date, index) => {
+
+                    const code =
+                        daily.weather_code?.[index];
+
+                    const description =
+                        getWeatherDescription(code);
+
+                    const icon =
+                        getWeatherIcon(code);
+
+                    const maxTemperature =
+                        daily.temperature_2m_max?.[index];
+
+                    const minTemperature =
+                        daily.temperature_2m_min?.[index];
+
+                    const precipitation =
+                        daily.precipitation_probability_max?.[index];
+
+                    const wind =
+                        daily.wind_speed_10m_max?.[index];
+
+
+                    return `
+
+                        <div class="forecast-item">
+
+                            <div class="forecast-item-weather">
+
+                                <span class="forecast-icon">
+                                    ${icon}
+                                </span>
+
+                                <div>
+
+                                    <strong>
+                                        ${description}
+                                    </strong>
+
+                                    <small>
+                                        ${formatDailyDate(date)}
+                                    </small>
+
+                                    <small>
+                                        Rain: ${precipitation ?? "--"}%
+                                        · Wind: ${wind ?? "--"} km/h
+                                    </small>
+
+                                </div>
+
+                            </div>
+
+
+                            <strong class="forecast-temp">
+                                ${maxTemperature ?? "--"}° /
+                                ${minTemperature ?? "--"}°C
+                            </strong>
+
+                        </div>
+
+                    `;
+
+                }).join("");
+
+        }
+
+
+
+        /* UPDATE CURRENT WEATHER */
+
+        function updateEverestWeather(data) {
+
+            const current = data.current;
+
+            const temperature =
+                current.temperature ?? "--";
+
+            const weatherCode =
+                current.weatherCode;
+
+            const description =
+                getWeatherDescription(weatherCode);
+
+
+            /* MAIN WEATHER */
+
+            weatherElements.icon.textContent =
+                getWeatherIcon(weatherCode);
+
+            weatherElements.description.textContent =
+                description;
+
+            weatherElements.temperature.textContent =
+                temperature;
+
+            weatherElements.time.textContent =
+                `Forecast time: ${formatWeatherDate(current.time)}`;
+
+
+            /* WEATHER METRICS */
+
+            weatherElements.humidity.textContent =
+                current.humidity !== null
+                    ? `${current.humidity}%`
+                    : "--%";
+
+            weatherElements.wind.textContent =
+                current.windSpeed !== null
+                    ? `${current.windSpeed} km/h`
+                    : "--";
+
+            weatherElements.direction.textContent =
+                getWindDirection(current.windDirection);
+
+            weatherElements.feelsLike.textContent =
+                current.apparentTemperature !== null
+                    ? `${current.apparentTemperature}°C`
+                    : "--°C";
+
+
+            /* LOCATION */
+
+            weatherElements.location.textContent =
+                "Mount Everest · Nepal / Tibet";
+
+
+            /* OVERVIEW CARDS */
+
+            weatherElements.overviewWeather.textContent =
+                description;
+
+            weatherElements.overviewTemperature.textContent =
+                `${temperature}°C`;
+
+
+            /* UPDATE TIME */
+
+            weatherElements.updated.textContent =
+                data.fetchedAt
+                    ? `Last update: ${formatWeatherDate(data.fetchedAt)}`
+                    : "Weather data retrieved successfully";
+
+        }
+
+
+
+        /* LOAD EVEREST WEATHER */
+
+        async function loadEverestWeather() {
+
+            try {
+
+                weatherElements.description.textContent =
+                    "Connecting to weather service...";
+
+
+                const response = await fetch(
+                    EVEREST_WEATHER_URL,
+                    {
+                        method: "GET",
+                        cache: "no-store"
+                    }
+                );
+
+
+                if (!response.ok) {
+
+                    throw new Error(
+                        `Worker response: ${response.status}`
+                    );
+
+                }
+
+
+                const payload = await response.json();
+
+
+                if (payload.success !== true) {
+
+                    throw new Error(
+                        payload.error || "Weather data unavailable."
+                    );
+
+                }
+
+
+                if (!payload.current || !payload.daily) {
+
+                    throw new Error(
+                        "Invalid weather response structure."
+                    );
+
+                }
+
+
+                updateEverestWeather(payload);
+
+                renderEverestForecast(payload.daily);
+
+
+                console.log(
+                    "Everest weather loaded successfully:",
+                    payload
+                );
+
+
+            } catch (error) {
+
+                console.error(
+                    "Everest weather error:",
+                    error
+                );
+
+
+                weatherElements.icon.textContent =
+                    "🌨️";
+
+                weatherElements.description.textContent =
+                    "Data unavailable";
+
+                weatherElements.temperature.textContent =
+                    "--";
+
+                weatherElements.time.textContent =
+                    "Unable to retrieve weather forecast";
+
+                weatherElements.humidity.textContent =
+                    "--%";
+
+                weatherElements.wind.textContent =
+                    "--";
+
+                weatherElements.direction.textContent =
+                    "--";
+
+                weatherElements.feelsLike.textContent =
+                    "--°C";
+
+                weatherElements.overviewWeather.textContent =
+                    "Unavailable";
+
+                weatherElements.overviewTemperature.textContent =
+                    "--°C";
+
+
+                weatherElements.forecast.innerHTML = `
+
+                    <div class="forecast-placeholder">
+
+                        Weather forecast could not be loaded.
+
+                        <button
+                            type="button"
+                            id="retry-weather"
+                            class="retry-btn"
+                        >
+                            Retry forecast
+                        </button>
+
+                    </div>
+
+                `;
+
+
+                document
+                    .getElementById("retry-weather")
+                    ?.addEventListener(
+                        "click",
+                        loadEverestWeather
+                    );
+
+
+                weatherElements.updated.textContent =
+                    "Weather connection unavailable";
+
+            }
+
+        }
+
+
+
+        /* INITIALIZE WEATHER */
+
+        loadEverestWeather();
+
+    </script>
+
+
+
+    <!-- THREE.JS EVEREST TERRAIN VIEWER -->
+    <script type="module">
+
+        import * as THREE from "three";
+
+        import {
+            OrbitControls
+        } from "three/addons/controls/OrbitControls.js";
+
+        import {
+            GLTFLoader
+        } from "three/addons/loaders/GLTFLoader.js";
+
+
+        const MODEL_URL =
+            "https://dyas-ops.github.io/ESCORT/assets/3d/everest.glb";
+
+
+        const container =
+            document.getElementById("everest3dCanvas");
+
+        const loading =
+            document.getElementById("terrain-loading");
+
+        const status =
+            document.getElementById("terrain-status");
+
+        const progress =
+            document.getElementById("terrain-progress");
+
+
+        if (container && loading && status && progress) {
+
+            const controlButtons = [
+
+                document.getElementById("terrain-zoom-out"),
+
+                document.getElementById("terrain-zoom-in"),
+
+                document.getElementById("terrain-rotate"),
+
+                document.getElementById("terrain-reset")
+
+            ];
+
+
+            let renderer;
+            let camera;
+            let controls;
+
+            let autoRotate = false;
+
+            let defaultCameraPosition;
+            let defaultTarget;
+
+
+            const scene = new THREE.Scene();
+
+            scene.background = null;
+
+
+            try {
+
+                renderer = new THREE.WebGLRenderer({
+
+                    antialias: true,
+
+                    alpha: true,
+
+                    powerPreference: "high-performance"
+
+                });
+
+
+                renderer.setPixelRatio(
+                    Math.min(window.devicePixelRatio || 1, 2)
+                );
+
+                renderer.setClearColor(0x000000, 0);
+
+                renderer.outputColorSpace =
+                    THREE.SRGBColorSpace;
+
+                renderer.toneMapping =
+                    THREE.ACESFilmicToneMapping;
+
+                renderer.toneMappingExposure = 0.85;
+
+                renderer.setSize(
+                    container.clientWidth,
+                    container.clientHeight,
+                    false
+                );
+
+                container.appendChild(renderer.domElement);
+
+
+                camera = new THREE.PerspectiveCamera(
+
+                    38,
+
+                    container.clientWidth /
+                    container.clientHeight,
+
+                    0.1,
+
+                    1000
+
+                );
+
+                camera.position.set(0, 4.8, 9.5);
+
+
+                /* LIGHTING */
+
+                scene.add(
+                    new THREE.HemisphereLight(
+                        0xe8f5ff,
+                        0x26394c,
+                        0.9
+                    )
+                );
+
+
+                const keyLight =
+                    new THREE.DirectionalLight(
+                        0xffffff,
+                        1.4
+                    );
+
+                keyLight.position.set(6, 9, 7);
+
+                scene.add(keyLight);
+
+
+                const fillLight =
+                    new THREE.DirectionalLight(
+                        0x9bdcff,
+                        0.45
+                    );
+
+                fillLight.position.set(-7, 4, -5);
+
+                scene.add(fillLight);
+
+
+                const rimLight =
+                    new THREE.DirectionalLight(
+                        0xd9edff,
+                        0.35
+                    );
+
+                rimLight.position.set(0, 5, -8);
+
+                scene.add(rimLight);
+
+
+
+                /* ORBIT CONTROLS */
+
+                controls = new OrbitControls(
+                    camera,
+                    renderer.domElement
+                );
+
+                controls.enableDamping = true;
+
+                controls.dampingFactor = 0.055;
+
+                controls.enablePan = true;
+
+                controls.enableZoom = true;
+
+                controls.enableRotate = true;
+
+                controls.minDistance = 2.5;
+
+                controls.maxDistance = 22;
+
+                controls.autoRotate = false;
+
+                controls.target.set(0, 0, 0);
+
+                controls.update();
+
+
+                defaultCameraPosition =
+                    camera.position.clone();
+
+                defaultTarget =
+                    controls.target.clone();
+
+
+                status.textContent =
+                    "LOADING EVEREST TERRAIN";
+
+
+
+                /* GLB LOADER */
+
+                const originalCreateImageBitmap =
+                    window.createImageBitmap;
+
+                window.createImageBitmap = undefined;
+
+
+                const loader = new GLTFLoader();
+
+
+                loader.load(
+
+                    MODEL_URL,
+
+
+                    (gltf) => {
+
+                        window.createImageBitmap =
+                            originalCreateImageBitmap;
+
+
+                        try {
+
+                            const model = gltf.scene;
+
+                            const bounds =
+                                new THREE.Box3().setFromObject(model);
+
+                            const center =
+                                bounds.getCenter(new THREE.Vector3());
+
+                            const size =
+                                bounds.getSize(new THREE.Vector3());
+
+                            const maxDimension =
+                                Math.max(
+                                    size.x,
+                                    size.y,
+                                    size.z
+                                );
+
+
+                            if (
+                                !Number.isFinite(maxDimension) ||
+                                maxDimension <= 0
+                            ) {
+
+                                throw new Error(
+                                    "The GLB model has invalid dimensions."
+                                );
+
+                            }
+
+
+                            const scale =
+                                5.8 / maxDimension;
+
+
+                            model.scale.setScalar(scale);
+
+                            model.position.set(
+
+                                -center.x * scale,
+
+                                -center.y * scale,
+
+                                -center.z * scale
+
+                            );
+
+
+                            const modelGroup =
+                                new THREE.Group();
+
+                            modelGroup.add(model);
+
+                            scene.add(modelGroup);
+
+
+                            controls.target.set(0, 0, 0);
+
+                            camera.position.set(0, 4.8, 9.5);
+
+                            controls.update();
+
+
+                            defaultCameraPosition =
+                                camera.position.clone();
+
+                            defaultTarget =
+                                controls.target.clone();
+
+
+                            controlButtons.forEach((button) => {
+
+                                if (button) {
+                                    button.disabled = false;
+                                }
+
+                            });
+
+
+                            loading.hidden = true;
+
+                            status.textContent =
+                                "TERRAIN LOADED";
+
+
+                        } catch (modelError) {
+
+                            console.error(
+                                "Everest model setup error:",
+                                modelError
+                            );
+
+
+                            status.textContent =
+                                "MODEL SETUP FAILED";
+
+
+                            loading.innerHTML = `
+
+                                <strong>
+                                    Could not prepare the 3D model
+                                </strong>
+
+                                <span>
+                                    Check the browser console for details.
+                                </span>
+
+                            `;
+
+                        }
+
+                    },
+
+
+                    (event) => {
+
+                        if (event.total > 0) {
+
+                            const percentage =
+                                Math.round(
+                                    (event.loaded / event.total) * 100
+                                );
+
+                            progress.textContent =
+                                `Loading model: ${percentage}%`;
+
+                        } else {
+
+                            progress.textContent =
+                                "Downloading 3D terrain...";
+
+                        }
+
+                    },
+
+
+                    (error) => {
+
+                        window.createImageBitmap =
+                            originalCreateImageBitmap;
+
+
+                        console.error(
+                            "Everest 3D loading error:",
+                            error
+                        );
+
+
+                        status.textContent =
+                            "MODEL UNAVAILABLE";
+
+
+                        loading.innerHTML = `
+
+                            <strong>
+                                Unable to load Everest terrain
+                            </strong>
+
+                            <span>
+                                Check the model URL, GitHub Pages
+                                deployment, and internet connection.
+                            </span>
+
+                        `;
+
+                    }
+
+                );
+
+
+
+                /* ROTATION */
+
+                const rotateButton =
+                    document.getElementById("terrain-rotate");
+
+
+                rotateButton?.addEventListener("click", () => {
+
+                    autoRotate = !autoRotate;
+
+                    controls.autoRotate = autoRotate;
+
+                    controls.autoRotateSpeed = 0.9;
+
+                    rotateButton.textContent =
+                        autoRotate ? "Pause 360°" : "360°";
+
+                });
+
+
+
+                /* ZOOM */
+
+                function zoomCamera(factor) {
+
+                    const offset =
+                        camera.position.clone().sub(controls.target);
+
+                    const nextDistance =
+                        THREE.MathUtils.clamp(
+
+                            offset.length() * factor,
+
+                            controls.minDistance,
+
+                            controls.maxDistance
+
+                        );
+
+
+                    offset.normalize().multiplyScalar(nextDistance);
+
+                    camera.position.copy(
+                        controls.target
+                    ).add(offset);
+
+                    controls.update();
+
+                }
+
+
+                document
+                    .getElementById("terrain-zoom-in")
+                    ?.addEventListener("click", () => {
+
+                        zoomCamera(0.85);
+
+                    });
+
+
+                document
+                    .getElementById("terrain-zoom-out")
+                    ?.addEventListener("click", () => {
+
+                        zoomCamera(1.18);
+
+                    });
+
+
+
+                /* RESET VIEW */
+
+                document
+                    .getElementById("terrain-reset")
+                    ?.addEventListener("click", () => {
+
+                        autoRotate = false;
+
+                        controls.autoRotate = false;
+
+                        camera.position.copy(
+                            defaultCameraPosition
+                        );
+
+                        controls.target.copy(
+                            defaultTarget
+                        );
+
+                        controls.update();
+
+
+                        if (rotateButton) {
+                            rotateButton.textContent = "360°";
+                        }
+
+                    });
+
+
+
+                /* RESPONSIVE VIEWPORT */
+
+                const resizeObserver =
+                    new ResizeObserver(() => {
+
+                        const width =
+                            container.clientWidth;
+
+                        const height =
+                            container.clientHeight;
+
+
+                        if (!width || !height) return;
+
+
+                        camera.aspect = width / height;
+
+                        camera.updateProjectionMatrix();
+
+                        renderer.setSize(
+                            width,
+                            height,
+                            false
+                        );
+
+                    });
+
+
+                resizeObserver.observe(container);
+
+
+
+                /* ANIMATION LOOP */
+
+                function animate() {
+
+                    requestAnimationFrame(animate);
+
+                    controls.update();
+
+                    renderer.render(scene, camera);
+
+                }
+
+                animate();
+
+
+            } catch (viewerError) {
+
+                console.error(
+                    "Everest 3D viewer initialization error:",
+                    viewerError
+                );
+
+
+                status.textContent =
+                    "VIEWER INITIALIZATION FAILED";
+
+
+                loading.innerHTML = `
+
+                    <strong>
+                        3D viewer could not start
+                    </strong>
+
+                    <span>
+                        Your browser may not support WebGL,
+                        or a viewer component could not load.
+                    </span>
+
+                `;
+
+            }
+
+        }
+
+    </script>
+
+</body>
+</html>
