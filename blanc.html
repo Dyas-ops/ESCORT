@@ -1,0 +1,1434 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mont Blanc | ESCORT</title>
+
+    <link rel="stylesheet" href="blanc.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- THREE.JS IMPORT MAP -->
+    <script type="importmap">
+    {
+        "imports": {
+            "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+            "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+        }
+    }
+    </script>
+</head>
+
+<body>
+
+    <!-- ATMOSPHERE -->
+    <div class="bg-blur blur1"></div>
+    <div class="bg-blur blur2"></div>
+    <div class="particle-layer" id="particles"></div>
+
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <a href="index.html" class="logo">
+            <img
+                src="https://i.ibb.co.com/Rkd410Jg/escort-logo-transparent.png"
+                alt="ESCORT Official Logo"
+            >
+        </a>
+
+        <div class="nav-right">
+            <span class="mountain-label">
+                <span class="status-dot"></span>
+                MONT BLANC
+            </span>
+
+            <a href="dashboard.html" class="back-btn">
+                <span>←</span> Back to Dashboard
+            </a>
+        </div>
+    </nav>
+
+    <main class="page-container">
+
+        <!-- HERO -->
+        <section class="hero-section reveal">
+            <div class="hero-background"></div>
+            <div class="hero-overlay"></div>
+
+            <div class="hero-content">
+
+                <div class="hero-location">
+                    <span class="location-line"></span>
+                    FRENCH & ITALIAN ALPS
+                    <span class="location-separator">•</span>
+                    4,805 M ABOVE SEA LEVEL
+                </div>
+
+                <p class="hero-eyebrow">THE ROOF OF THE ALPS</p>
+
+                <h1>
+                    Mont
+                    <span>Blanc.</span>
+                </h1>
+
+                <p class="hero-description">
+                    Discover the iconic alpine massif of Western Europe.
+                    Understand its high-altitude environment, prepare carefully,
+                    and make mountain safety your priority.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#mountain-overview" class="primary-btn">
+                        Explore Mountain <span>↘</span>
+                    </a>
+
+                    <div class="hero-tag">
+                        <span class="tag-icon">❄</span>
+                        Alpine Glacier Climate
+                    </div>
+                </div>
+
+                <div class="hero-bottom">
+
+                    <div class="hero-stat">
+                        <strong>4,805<span>m</span></strong>
+                        <small>SUMMIT ELEVATION</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>ALPINE</strong>
+                        <small>MOUNTAINEERING</small>
+                    </div>
+
+                    <div class="hero-stat-divider"></div>
+
+                    <div class="hero-stat">
+                        <strong>EUROPE</strong>
+                        <small>WESTERN ALPS</small>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="hero-scroll">
+                <span></span>
+                SCROLL TO EXPLORE
+            </div>
+        </section>
+
+        <!-- INTERACTIVE 3D MONT BLANC TERRAIN -->
+        <section class="terrain-section content-section reveal" id="blanc-terrain">
+
+            <div class="section-heading">
+                <div>
+                    <span class="section-eyebrow">01 / INTERACTIVE TERRAIN</span>
+                    <h2>Explore Mont Blanc <span>in 3D</span></h2>
+                    <p>
+                        Explore the alpine terrain of Mont Blanc through
+                        an interactive 3D model.
+                    </p>
+                </div>
+
+                <div class="section-mark">
+                    3D TERRAIN / MONT BLANC
+                </div>
+            </div>
+
+            <div class="terrain-glass-panel">
+
+                <div class="terrain-toolbar">
+                    <div class="terrain-status">
+                        <span class="status-dot"></span>
+                        <span id="terrain-status">
+                            INITIALIZING 3D VIEWER
+                        </span>
+                    </div>
+
+                    <span class="terrain-format">
+                        GLB MODEL · THREE.JS
+                    </span>
+                </div>
+
+                <div class="terrain-viewport" id="blanc3dCanvas">
+
+                    <div class="terrain-loading" id="terrain-loading">
+                        <div class="terrain-loader"></div>
+                        <strong>Loading Mont Blanc Terrain</strong>
+                        <span id="terrain-progress">
+                            Preparing 3D model...
+                        </span>
+                    </div>
+
+                </div>
+
+                <div class="terrain-controls">
+
+                    <div class="terrain-instructions">
+                        <strong>Navigation Controls</strong>
+                        <span>
+                            Drag to rotate · Scroll to zoom · Right-click to pan
+                        </span>
+                    </div>
+
+                    <div class="terrain-buttons">
+                        <button type="button" id="terrain-zoom-out" aria-label="Zoom out" disabled>−</button>
+                        <button type="button" id="terrain-zoom-in" aria-label="Zoom in" disabled>+</button>
+                        <button type="button" id="terrain-rotate" aria-label="Toggle automatic rotation" disabled>360°</button>
+                        <button type="button" id="terrain-reset" disabled>Reset View</button>
+                    </div>
+
+                </div>
+
+                <div class="terrain-footer">
+                    <span>GEOGRAPHIC TERRAIN VISUALIZATION</span>
+                    <span>MODEL SOURCE: 3D TERRAIN</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- MOUNTAIN OVERVIEW -->
+        <section class="content-section" id="mountain-overview">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">01 / MOUNTAIN PROFILE</span>
+                    <h2>Mountain <span>Overview</span></h2>
+                    <p>
+                        Essential information before your Mont Blanc expedition.
+                    </p>
+                </div>
+
+                <div class="section-mark">
+                    MONT BLANC / 01
+                </div>
+            </div>
+
+            <div class="info-grid">
+
+                <article class="info-card weather-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🌤️</span>
+                        <span class="card-code">01</span>
+                    </div>
+                    <h3 id="overview-weather">Loading...</h3>
+                    <p>Alpine weather model forecast</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card temperature-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🌡️</span>
+                        <span class="card-code">02</span>
+                    </div>
+                    <h3 id="overview-temperature">--°C</h3>
+                    <p>Model air temperature</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card elevation-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">⛰️</span>
+                        <span class="card-code">03</span>
+                    </div>
+                    <h3>4,805 m</h3>
+                    <p>Approximate summit elevation</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card difficulty-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🧗</span>
+                        <span class="card-code">04</span>
+                    </div>
+                    <h3>Technical</h3>
+                    <p>Alpine mountaineering environment</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card equipment-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">🎒</span>
+                        <span class="card-code">05</span>
+                    </div>
+                    <h3>Essential</h3>
+                    <p>Cold-weather equipment</p>
+                    <span class="card-accent"></span>
+                </article>
+
+                <article class="info-card risk-summary-card reveal">
+                    <div class="info-card-top">
+                        <span class="info-icon">⚠️</span>
+                        <span class="card-code">06</span>
+                    </div>
+                    <h3>Significant</h3>
+                    <p>Cold exposure concern</p>
+                    <span class="card-accent"></span>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- OPEN-METEO WEATHER DASHBOARD -->
+        <section class="weather-section reveal" id="weather-dashboard">
+
+            <div class="weather-heading">
+
+                <div>
+                    <span class="section-eyebrow">
+                        02 / WEATHER MONITORING
+                    </span>
+
+                    <h2>Mountain Weather <span>Dashboard</span></h2>
+
+                    <p>
+                        Atmospheric model forecast for the Mont Blanc area.
+                    </p>
+                </div>
+
+                <div class="bmkg-brand">
+                    <span class="bmkg-symbol">❄</span>
+
+                    <div>
+                        <strong>OPEN-METEO</strong>
+                        <small>WEATHER MODEL DATA</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="weather-main-card">
+
+                <div class="weather-current">
+
+                    <div class="weather-current-top">
+
+                        <span class="weather-live">
+                            <span class="status-dot"></span>
+                            FORECAST DATA
+                        </span>
+
+                        <span class="weather-location" id="weather-location">
+                            Mont Blanc, Alps
+                        </span>
+
+                    </div>
+
+                    <div class="weather-current-content">
+
+                        <div class="weather-condition-icon" id="weather-icon">
+                            ☀️
+                        </div>
+
+                        <div class="weather-current-text">
+                            <h3 id="weather-description">
+                                Loading forecast...
+                            </h3>
+
+                            <p id="weather-time">
+                                Waiting for Open-Meteo data
+                            </p>
+                        </div>
+
+                        <div class="weather-temperature">
+                            <strong id="weather-temperature">--°</strong>
+                            <span>C</span>
+                        </div>
+
+                    </div>
+
+                    <div class="weather-metrics">
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">💧</span>
+                            <div>
+                                <small>Humidity</small>
+                                <strong id="weather-humidity">--%</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🌬️</span>
+                            <div>
+                                <small>Wind Speed</small>
+                                <strong id="weather-wind">-- km/h</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">🧭</span>
+                            <div>
+                                <small>Wind Direction</small>
+                                <strong id="weather-direction">--</strong>
+                            </div>
+                        </div>
+
+                        <div class="weather-metric">
+                            <span class="metric-icon">👁️</span>
+                            <div>
+                                <small>Feels Like</small>
+                                <strong id="weather-visibility">--</strong>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="weather-forecast">
+
+                    <div class="forecast-heading">
+
+                        <div>
+                            <span class="forecast-label">
+                                UPCOMING CONDITIONS
+                            </span>
+
+                            <h3>Forecast Timeline</h3>
+                        </div>
+
+                        <span class="forecast-period">
+                            NEXT 5 DAYS
+                        </span>
+
+                    </div>
+
+                    <div class="forecast-list" id="forecast-list">
+                        <div class="forecast-placeholder">
+                            Retrieving forecast from Open-Meteo...
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <div class="weather-footer">
+
+                <div class="weather-source">
+                    <span class="source-dot"></span>
+
+                    <p>
+                        Source:
+                        <a href="https://open-meteo.com/"
+                           target="_blank"
+                           rel="noopener noreferrer">
+                            Open-Meteo Weather API
+                        </a>
+                    </p>
+                </div>
+
+                <p id="weather-updated">
+                    Last update: waiting for data
+                </p>
+
+            </div>
+
+            <div class="weather-disclaimer">
+                <span>ⓘ</span>
+
+                <p>
+                    Open-Meteo provides atmospheric model forecasts for the configured
+                    Mont Blanc coordinates and elevation. This is not a direct
+                    measurement from a summit weather station. Actual alpine
+                    conditions can vary with elevation and local terrain.
+                </p>
+            </div>
+
+            <div class="elevation-context">
+
+                <div class="elevation-context-icon">🏔️</div>
+
+                <div>
+                    <span class="context-label">
+                        MOUNTAIN ELEVATION CONTEXT
+                    </span>
+
+                    <h3>Alpine conditions vary with elevation</h3>
+
+                    <p>
+                        Mont Blanc includes glaciers, snow-covered slopes, and exposed alpine
+                        terrain. Forecast values should be treated as model guidance,
+                        not a live measurement at every point on the massif.
+                    </p>
+                </div>
+
+            </div>
+
+        </section>
+                <!-- EXPEDITION PREPARATION -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">04 / EXPEDITION PREPARATION</span>
+                    <h2>Expedition <span>Preparation</span></h2>
+                    <p>Prepare responsibly before exploring the alpine environment.</p>
+                </div>
+                <div class="section-mark">PREPARATION / 04</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box logistics-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🗺️</div>
+                        <div>
+                            <span class="detail-label">EXPEDITION PLANNING</span>
+                            <h3>Logistics and Planning</h3>
+                        </div>
+                        <span class="detail-number">01</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Plan your expedition with qualified guidance and reliable information.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🗺️ Check official route information</div>
+                        <div>📋 Prepare permits and required documents</div>
+                        <div>🧭 Arrange qualified mountain guides</div>
+                        <div>🌤️ Monitor alpine weather forecasts</div>
+                        <div>📱 Prepare emergency communication</div>
+                    </div>
+                </article>
+
+                <article class="detail-box rental-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🎒</div>
+                        <div>
+                            <span class="detail-label">EQUIPMENT PREPARATION</span>
+                            <h3>Essential Equipment</h3>
+                        </div>
+                        <span class="detail-number">02</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Appropriate equipment is essential for changing alpine conditions.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🧥 Insulated and waterproof clothing</div>
+                        <div>🥾 Suitable mountaineering footwear</div>
+                        <div>🧤 Gloves and thermal accessories</div>
+                        <div>🥽 Appropriate eye protection</div>
+                        <div>🎒 Essential expedition supplies</div>
+                        <div>🛌 Suitable insulated sleeping equipment</div>
+                    </div>
+                </article>
+
+                <article class="detail-box beginner-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧑‍🎓</div>
+                        <div>
+                            <span class="detail-label">BEGINNER PREPARATION</span>
+                            <h3>Beginner Recommendations</h3>
+                        </div>
+                        <span class="detail-number">03</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Mont Blanc is a demanding alpine environment. Beginners should
+                        prioritize training and qualified professional guidance.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🧭 Learn basic alpine safety principles</div>
+                        <div>🧗 Complete appropriate mountaineering training</div>
+                        <div>👥 Join a qualified guided expedition</div>
+                        <div>🎒 Understand essential equipment</div>
+                        <div>⚠️ Follow professional safety instructions</div>
+                    </div>
+                </article>
+
+                <article class="detail-box master-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🏔️</div>
+                        <div>
+                            <span class="detail-label">EXPERIENCED CLIMBERS</span>
+                            <h3>Advanced Preparation</h3>
+                        </div>
+                        <span class="detail-number">04</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Preparation reminders for experienced mountaineers in an alpine environment.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>🛌 Suitable insulated sleeping equipment</div>
+                        <div>🎒 Standard alpine equipment</div>
+                        <div>⚠️ Adjust preparation to weather conditions</div>
+                        <div>🌫️ Monitor mountain conditions</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SAFETY CENTER -->
+        <section class="content-section">
+
+            <div class="section-heading reveal">
+                <div>
+                    <span class="section-eyebrow">05 / SAFETY CENTER</span>
+                    <h2>Mountain <span>Safety Guide</span></h2>
+                    <p>Understand the environmental risks and prepare for emergencies.</p>
+                </div>
+                <div class="section-mark">SAFETY / 04</div>
+            </div>
+
+            <div class="detail-grid">
+
+                <article class="detail-box danger-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">⚠️</div>
+                        <div>
+                            <span class="detail-label">ENVIRONMENTAL ALERT</span>
+                            <h3>Alpine Environmental Hazards</h3>
+                        </div>
+                        <span class="detail-number">05</span>
+                    </div>
+
+                    <p class="detail-description">
+                        Environmental hazards that mountaineers should understand before an alpine expedition.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>❄️ Freezing Temperatures and Cold Exposure</div>
+                        <div>🌪️ Strong Alpine Winds</div>
+                        <div>🧊 Glacier and Ice Hazards</div>
+                        <div>🌨️ Snowfall and Reduced Visibility</div>
+                    </div>
+                </article>
+
+                <article class="detail-box firstaid-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🚑</div>
+                        <div>
+                            <span class="detail-label">EMERGENCY RESPONSE</span>
+                            <h3>Hypothermia Prevention</h3>
+                        </div>
+                        <span class="detail-number">06</span>
+                    </div>
+
+                    <p class="detail-description">
+                        General safety reminders for responding to suspected hypothermia.
+                    </p>
+
+                    <div class="detail-list">
+                        <div>❄️ Recognize signs of cold-related illness</div>
+                        <div>🛑 Move to a sheltered, warmer environment</div>
+                        <div>🧥 Replace wet clothing with dry layers when possible</div>
+                        <div>🛌 Use suitable insulated sleeping equipment</div>
+                        <div>🔥 Seek professional medical assistance when needed</div>
+                        <div>🚨 Contact mountain rescue or emergency services</div>
+                    </div>
+                </article>
+
+                <article class="detail-box lost-alone-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🧭</div>
+                        <div>
+                            <span class="detail-label">NAVIGATION SAFETY</span>
+                            <h3>Glacier and Route Awareness</h3>
+                        </div>
+                        <span class="detail-number">07</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop and avoid wandering randomly</div>
+                        <div>🔙 Follow guide instructions and established route decisions</div>
+                        <div>📍 Communicate your last known location</div>
+                        <div>📱 Use available emergency communication channels</div>
+                        <div>🏕️ Remain in an appropriate safe location when instructed</div>
+                        <div>💧 Conserve essential supplies</div>
+                        <div>🔦 Use appropriate signals when necessary</div>
+                        <div>⚠️ Do not attempt an unfamiliar route independently</div>
+                    </div>
+                </article>
+
+                <article class="detail-box lost-group-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">👥</div>
+                        <div>
+                            <span class="detail-label">TEAM SAFETY</span>
+                            <h3>Alpine Team Safety</h3>
+                        </div>
+                        <span class="detail-number">08</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop the entire group when necessary</div>
+                        <div>👥 Make sure everyone stays together</div>
+                        <div>🩹 Check for injuries or exhaustion</div>
+                        <div>📍 Communicate the last known trail position</div>
+                        <div>🧭 Follow the guide's route decisions</div>
+                        <div>📱 Use available communication methods</div>
+                        <div>🏕️ Remain together when the route is uncertain</div>
+                        <div>💧 Share essential supplies appropriately</div>
+                    </div>
+                </article>
+
+                <article class="detail-box eruption-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌨️</div>
+                        <div>
+                            <span class="detail-label">SNOW & WEATHER HAZARD</span>
+                            <h3>Snowstorm and Whiteout Awareness</h3>
+                        </div>
+                        <span class="detail-number">09</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>⚠️ Follow guide and official route decisions</div>
+                        <div>🏃 Move to an appropriate sheltered area when instructed</div>
+                        <div>😷 Protect yourself from wind-driven snow</div>
+                        <div>👓 Use suitable eye protection</div>
+                        <div>🛑 Never enter closed or restricted alpine areas</div>
+                        <div>🧭 Follow official mountain and guide instructions</div>
+                        <div>👥 Stay with your group</div>
+                        <div>🚨 Contact mountain rescue when necessary</div>
+                    </div>
+                </article>
+
+                <article class="detail-box landslide-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🪨</div>
+                        <div>
+                            <span class="detail-label">SNOW & TERRAIN HAZARD</span>
+                            <h3>Avalanche and Slope Hazard Awareness</h3>
+                        </div>
+                        <span class="detail-number">10</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>⚠️ Respect slope and avalanche warnings</div>
+                        <div>🏃 Follow the guide away from exposed terrain when instructed</div>
+                        <div>🪨 Avoid exposed slopes and unstable snow features</div>
+                        <div>🌧️ Monitor snowfall, wind, and visibility changes</div>
+                        <div>👥 Keep your group together</div>
+                        <div>🛑 Do not cross hazardous terrain without qualified assessment</div>
+                        <div>📍 Remember the location of safe areas</div>
+                        <div>🚨 Contact mountain rescue when necessary</div>
+                    </div>
+                </article>
+
+                <article class="detail-box earthquake-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">🌍</div>
+                        <div>
+                            <span class="detail-label">GLACIER HAZARD</span>
+                            <h3>Crevasse and Glacier Hazard Awareness</h3>
+                        </div>
+                        <span class="detail-number">11</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Follow trained guide instructions on glacier terrain</div>
+                        <div>🪨 Keep to the route selected by qualified professionals</div>
+                        <div>🧢 Use appropriate protective equipment</div>
+                        <div>👥 Stay with your group</div>
+                        <div>⚠️ Remain alert to changing snow and ice conditions</div>
+                        <div>🛤️ Do not continue when route conditions are uncertain</div>
+                        <div>🚨 Follow official mountain and guide instructions</div>
+                        <div>📱 Contact mountain rescue when necessary</div>
+                    </div>
+                </article>
+
+                <article class="detail-box poisoning-box reveal">
+                    <div class="detail-heading">
+                        <div class="detail-icon">📡</div>
+                        <div>
+                            <span class="detail-label">EMERGENCY SUPPORT</span>
+                            <h3>Emergency Communication and Support</h3>
+                        </div>
+                        <span class="detail-number">12</span>
+                    </div>
+
+                    <div class="detail-list">
+                        <div>🛑 Stop and assess the situation with the group</div>
+                        <div>🚫 Do not attempt untrained medical procedures</div>
+                        <div>🧪 Share accurate information with emergency responders</div>
+                        <div>💧 Do not give food or drink to an unconscious person</div>
+                        <div>📱 Contact mountain rescue or emergency services</div>
+                        <div>👀 Follow dispatcher and professional instructions</div>
+                        <div>⚫ Do not use unverified emergency treatments</div>
+                        <div>🚨 Use medical treatments only when directed by qualified professionals</div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SLEEPING BAG REQUIREMENT -->
+        <section class="bottom-panel reveal">
+            <div class="bottom-panel-content">
+                <span class="panel-eyebrow">ESCORT SAFETY REQUIREMENT</span>
+                <h2><span class="requirement-dot">●</span> Sodium Acetate Sleeping Bag: THERMAL PROTECTION</h2>
+                <p>
+                    Cold temperatures, strong winds, and changing alpine conditions
+                    make appropriate thermal protection an important part
+                    of expedition preparation.
+                </p>
+            </div>
+
+            <button onclick="goToCard()" class="card-btn">
+                Continue Expedition <span>→</span>
+            </button>
+        </section>
+
+        <footer class="page-footer">
+            <div class="footer-brand">
+                <strong>ESCORT</strong>
+                <span>Explore. Monitor. Survive.</span>
+            </div>
+
+            <span class="footer-mountain">MONT BLANC • FRENCH & ITALIAN ALPS</span>
+
+            <a href="dashboard.html">Back to Dashboard ↑</a>
+        </footer>
+
+    </main>
+
+    <script>
+        /* =====================================
+           NAVIGATION
+        ===================================== */
+
+        function goToCard() {
+            localStorage.setItem("selectedMountain", "Mont Blanc");
+            window.location.href = "hiking.html";
+        }
+
+        /* =====================================
+           SCROLL REVEAL
+        ===================================== */
+
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add("is-visible");
+                    revealObserver.unobserve(entry.target);
+                }
+            });
+        }, {
+            threshold: 0.12
+        });
+
+        document.querySelectorAll(".reveal").forEach((element) => {
+            revealObserver.observe(element);
+        });
+
+        /* =====================================
+           CARD TILT
+        ===================================== */
+
+        if (window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+            document.querySelectorAll(".info-card, .detail-box").forEach((card) => {
+                card.addEventListener("mousemove", (event) => {
+                    const rect = card.getBoundingClientRect();
+                    const x = event.clientX - rect.left;
+                    const y = event.clientY - rect.top;
+
+                    const rotateY = ((x / rect.width) - 0.5) * 3;
+                    const rotateX = (0.5 - y / rect.height) * 3;
+
+                    card.style.setProperty("--rotate-x", `${rotateX}deg`);
+                    card.style.setProperty("--rotate-y", `${rotateY}deg`);
+                });
+
+                card.addEventListener("mouseleave", () => {
+                    card.style.setProperty("--rotate-x", "0deg");
+                    card.style.setProperty("--rotate-y", "0deg");
+                });
+            });
+        }
+
+        /* =====================================
+           AMBIENT PARTICLES
+        ===================================== */
+
+        const particleLayer = document.getElementById("particles");
+
+        for (let i = 0; i < 24; i++) {
+            const particle = document.createElement("span");
+            particle.className = "ambient-particle";
+            particle.style.left = `${Math.random() * 100}%`;
+            particle.style.animationDelay = `${Math.random() * 12}s`;
+            particle.style.animationDuration = `${10 + Math.random() * 12}s`;
+            particle.style.opacity = `${0.15 + Math.random() * 0.35}`;
+            particleLayer.appendChild(particle);
+        }
+
+        /* =====================================
+           OPEN-METEO WEATHER INTEGRATION
+        ===================================== */
+
+        const WEATHER_URL = "https://escort-mont-blanc-weather.perdanaadhyasta.workers.dev/";
+
+        const weatherElements = {
+            icon: document.getElementById("weather-icon"),
+            description: document.getElementById("weather-description"),
+            temperature: document.getElementById("weather-temperature"),
+            time: document.getElementById("weather-time"),
+            humidity: document.getElementById("weather-humidity"),
+            wind: document.getElementById("weather-wind"),
+            direction: document.getElementById("weather-direction"),
+            visibility: document.getElementById("weather-visibility"),
+            location: document.getElementById("weather-location"),
+            updated: document.getElementById("weather-updated"),
+            forecast: document.getElementById("forecast-list"),
+            overviewWeather: document.getElementById("overview-weather"),
+            overviewTemperature: document.getElementById("overview-temperature")
+        };
+
+        function getWeatherIcon(code) {
+            if (code === 0) return "☀️";
+            if (code === 1 || code === 2) return "🌤️";
+            if (code === 3) return "☁️";
+            if (code === 45 || code === 48) return "🌫️";
+            if (code >= 51 && code <= 67) return "🌧️";
+            if (code >= 71 && code <= 77) return "❄️";
+            if (code >= 80 && code <= 82) return "🌦️";
+            if (code >= 85 && code <= 86) return "🌨️";
+            if (code >= 95) return "⛈️";
+            return "🌤️";
+        }
+
+        function getWeatherDescription(code) {
+            const descriptions = {
+                0: "Clear sky",
+                1: "Mainly clear",
+                2: "Partly cloudy",
+                3: "Overcast",
+                45: "Fog",
+                48: "Depositing rime fog",
+                51: "Light drizzle",
+                53: "Moderate drizzle",
+                55: "Dense drizzle",
+                56: "Freezing drizzle",
+                57: "Dense freezing drizzle",
+                61: "Slight rain",
+                63: "Moderate rain",
+                65: "Heavy rain",
+                66: "Freezing rain",
+                67: "Heavy freezing rain",
+                71: "Slight snowfall",
+                73: "Moderate snowfall",
+                75: "Heavy snowfall",
+                77: "Snow grains",
+                80: "Rain showers",
+                81: "Moderate rain showers",
+                82: "Violent rain showers",
+                85: "Snow showers",
+                86: "Heavy snow showers",
+                95: "Thunderstorm",
+                96: "Thunderstorm with hail",
+                99: "Severe thunderstorm with hail"
+            };
+
+            return descriptions[code] || "Forecast available";
+        }
+
+        function formatForecastTime(value) {
+            if (!value) return "Time unavailable";
+
+            const date = new Date(value);
+
+            if (Number.isNaN(date.getTime())) {
+                return value;
+            }
+
+            return date.toLocaleString("en-GB", {
+                weekday: "short",
+                day: "2-digit",
+                month: "short",
+                hour: "2-digit",
+                minute: "2-digit",
+                timeZone: "Europe/Paris"
+            });
+        }
+
+        function getWindDirection(degrees) {
+            if (degrees === null || degrees === undefined) return "--";
+
+            const directions = [
+                "N", "NE", "E", "SE",
+                "S", "SW", "W", "NW"
+            ];
+
+            return directions[Math.round(degrees / 45) % 8];
+        }
+
+        function renderForecast(daily) {
+            if (!daily || !Array.isArray(daily.time) || !daily.time.length) {
+                weatherElements.forecast.innerHTML =
+                    '<div class="forecast-placeholder">Forecast data is currently unavailable.</div>';
+                return;
+            }
+
+            weatherElements.forecast.innerHTML = daily.time.slice(0, 5).map((date, index) => {
+                const code = daily.weather_code?.[index];
+                const max = daily.temperature_2m_max?.[index];
+                const min = daily.temperature_2m_min?.[index];
+                const rain = daily.precipitation_probability_max?.[index];
+                const wind = daily.wind_speed_10m_max?.[index];
+
+                const dateText = index === 0
+                    ? "Today"
+                    : formatForecastTime(date + "T12:00:00").split(",").slice(0, 2).join(",");
+
+                const temperature = Number.isFinite(max) && Number.isFinite(min)
+                    ? `${Math.round(max)}° / ${Math.round(min)}°C`
+                    : "--°C";
+
+                return `
+                    <div class="forecast-item">
+                        <div class="forecast-item-weather">
+                            <span class="forecast-icon">${getWeatherIcon(code)}</span>
+                            <div>
+                                <strong>${getWeatherDescription(code)}</strong>
+                                <small>${dateText} · Rain ${rain ?? "--"}% · Wind ${wind ?? "--"} km/h</small>
+                            </div>
+                        </div>
+                        <strong class="forecast-temp">${temperature}</strong>
+                    </div>
+                `;
+            }).join("");
+        }
+
+        function updateWeatherDisplay(current, payload) {
+            const temperature = current.temperature;
+            const description = getWeatherDescription(current.weatherCode);
+
+            weatherElements.icon.textContent = getWeatherIcon(current.weatherCode);
+            weatherElements.description.textContent = description;
+
+            weatherElements.temperature.textContent = Number.isFinite(temperature)
+                ? `${Math.round(temperature)}°`
+                : "--°";
+
+            weatherElements.time.textContent = current.time
+                ? `Model time: ${formatForecastTime(current.time)}`
+                : "Current model conditions";
+
+            weatherElements.humidity.textContent = current.humidity != null
+                ? `${Math.round(current.humidity)}%`
+                : "--%";
+
+            weatherElements.wind.textContent = current.windSpeed != null
+                ? `${Math.round(current.windSpeed)} km/h`
+                : "-- km/h";
+
+            weatherElements.direction.textContent =
+                getWindDirection(current.windDirection);
+
+            weatherElements.visibility.textContent = current.apparentTemperature != null
+                ? `${Math.round(current.apparentTemperature)}°C`
+                : "--";
+
+            weatherElements.location.textContent =
+                "Mont Blanc, French & Italian Alps";
+
+            weatherElements.overviewWeather.textContent = description;
+
+            weatherElements.overviewTemperature.textContent =
+                Number.isFinite(temperature)
+                    ? `${Math.round(temperature)}°C`
+                    : "--°C";
+
+            weatherElements.updated.textContent = payload.fetchedAt
+                ? `Data retrieved: ${formatForecastTime(payload.fetchedAt)}`
+                : "Data retrieved from Open-Meteo";
+        }
+
+        async function loadWeather() {
+            try {
+                const response = await fetch(WEATHER_URL, {
+                    method: "GET",
+                    cache: "no-store"
+                });
+
+                if (!response.ok) {
+                    throw new Error(`Weather response: ${response.status}`);
+                }
+
+                const payload = await response.json();
+
+                if (!payload.success || !payload.current) {
+                    throw new Error(payload.error || "Invalid Open-Meteo response.");
+                }
+
+                updateWeatherDisplay(payload.current, payload);
+                renderForecast(payload.daily);
+
+            } catch (error) {
+                console.error("Mont Blanc weather error:", error);
+
+                weatherElements.icon.textContent = "🌨️";
+                weatherElements.description.textContent = "Data unavailable";
+                weatherElements.temperature.textContent = "--°";
+                weatherElements.time.textContent =
+                    "Unable to retrieve Open-Meteo forecast";
+
+                weatherElements.humidity.textContent = "--%";
+                weatherElements.wind.textContent = "-- km/h";
+                weatherElements.direction.textContent = "--";
+                weatherElements.visibility.textContent = "--";
+
+                weatherElements.overviewWeather.textContent = "Unavailable";
+                weatherElements.overviewTemperature.textContent = "--°C";
+
+                weatherElements.forecast.innerHTML = `
+                    <div class="forecast-placeholder">
+                        Open-Meteo data could not be loaded. Check your
+                        connection or try again.
+                        <button type="button" id="retry-weather" class="retry-btn">
+                            Retry forecast
+                        </button>
+                    </div>
+                `;
+
+                document.getElementById("retry-weather")
+                    ?.addEventListener("click", loadWeather);
+
+                weatherElements.updated.textContent =
+                    "Forecast connection unavailable";
+            }
+        }
+
+        loadWeather();
+    </script>
+
+
+    <!-- THREE.JS MONT BLANC TERRAIN VIEWER -->
+    <script type="module">
+        import * as THREE from "three";
+        import { OrbitControls } from "three/addons/controls/OrbitControls.js";
+        import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+
+        const MODEL_URL =
+            "https://dyas-ops.github.io/ESCORT/assets/3d/blanc.glb";
+
+        const container = document.getElementById("blanc3dCanvas");
+        const loading = document.getElementById("terrain-loading");
+        const status = document.getElementById("terrain-status");
+        const progress = document.getElementById("terrain-progress");
+
+        if (container && loading && status && progress) {
+            const controlButtons = [
+                document.getElementById("terrain-zoom-out"),
+                document.getElementById("terrain-zoom-in"),
+                document.getElementById("terrain-rotate"),
+                document.getElementById("terrain-reset")
+            ];
+
+            let renderer;
+            let camera;
+            let controls;
+            let autoRotate = false;
+            let defaultCameraPosition;
+            let defaultTarget;
+
+            const scene = new THREE.Scene();
+            scene.background = null;
+
+            try {
+                renderer = new THREE.WebGLRenderer({
+                    antialias: true,
+                    alpha: true,
+                    powerPreference: "high-performance"
+                });
+
+                renderer.setPixelRatio(
+                    Math.min(window.devicePixelRatio || 1, 2)
+                );
+
+                renderer.setClearColor(0x000000, 0);
+                renderer.outputColorSpace = THREE.SRGBColorSpace;
+                renderer.toneMapping = THREE.ACESFilmicToneMapping;
+                renderer.toneMappingExposure = 0.8;
+
+                renderer.setSize(
+                    container.clientWidth,
+                    container.clientHeight,
+                    false
+                );
+
+                container.appendChild(renderer.domElement);
+
+                camera = new THREE.PerspectiveCamera(
+                    38,
+                    container.clientWidth / container.clientHeight,
+                    0.1,
+                    1000
+                );
+
+                camera.position.set(0, 4.8, 9.5);
+
+                scene.add(
+                    new THREE.HemisphereLight(
+                        0xeaf7ff,
+                        0x182b3d,
+                        0.9
+                    )
+                );
+
+                const keyLight = new THREE.DirectionalLight(
+                    0xffffff,
+                    1.25
+                );
+
+                keyLight.position.set(6, 9, 7);
+                scene.add(keyLight);
+
+                const fillLight = new THREE.DirectionalLight(
+                    0x9edcf3,
+                    0.45
+                );
+
+                fillLight.position.set(-7, 4, -5);
+                scene.add(fillLight);
+
+                const rimLight = new THREE.DirectionalLight(
+                    0xd8f3ff,
+                    0.35
+                );
+
+                rimLight.position.set(0, 5, -8);
+                scene.add(rimLight);
+
+                controls = new OrbitControls(
+                    camera,
+                    renderer.domElement
+                );
+
+                controls.enableDamping = true;
+                controls.dampingFactor = 0.055;
+                controls.enablePan = true;
+                controls.enableZoom = true;
+                controls.enableRotate = true;
+                controls.minDistance = 2.5;
+                controls.maxDistance = 22;
+                controls.autoRotate = false;
+                controls.target.set(0, 0, 0);
+                controls.update();
+
+                defaultCameraPosition = camera.position.clone();
+                defaultTarget = controls.target.clone();
+
+                status.textContent = "LOADING MONT BLANC TERRAIN";
+
+                const loader = new GLTFLoader();
+
+                loader.load(
+                    MODEL_URL,
+
+                    (gltf) => {
+                        try {
+                            const model = gltf.scene;
+
+                            const bounds = new THREE.Box3()
+                                .setFromObject(model);
+
+                            const center = bounds.getCenter(
+                                new THREE.Vector3()
+                            );
+
+                            const size = bounds.getSize(
+                                new THREE.Vector3()
+                            );
+
+                            const maxDimension = Math.max(
+                                size.x,
+                                size.y,
+                                size.z
+                            );
+
+                            if (
+                                !Number.isFinite(maxDimension) ||
+                                maxDimension <= 0
+                            ) {
+                                throw new Error(
+                                    "The GLB model has invalid dimensions."
+                                );
+                            }
+
+                            const scale = 5.8 / maxDimension;
+
+                            model.scale.setScalar(scale);
+
+                            model.position.set(
+                                -center.x * scale,
+                                -center.y * scale,
+                                -center.z * scale
+                            );
+
+                            const modelGroup = new THREE.Group();
+
+                            modelGroup.add(model);
+                            scene.add(modelGroup);
+
+                            controls.target.set(0, 0, 0);
+
+                            camera.position.set(0, 4.8, 9.5);
+
+                            controls.update();
+
+                            defaultCameraPosition =
+                                camera.position.clone();
+
+                            defaultTarget =
+                                controls.target.clone();
+
+                            controlButtons.forEach((button) => {
+                                if (button) button.disabled = false;
+                            });
+
+                            loading.hidden = true;
+                            status.textContent = "TERRAIN LOADED";
+
+                        } catch (modelError) {
+                            console.error(
+                                "Mont Blanc model setup error:",
+                                modelError
+                            );
+
+                            status.textContent = "MODEL SETUP FAILED";
+
+                            loading.innerHTML =
+                                "<strong>Could not prepare the Mont Blanc 3D model</strong><span>Check the browser console for details.</span>";
+                        }
+                    },
+
+                    (event) => {
+                        if (event.total > 0) {
+                            const percentage = Math.round(
+                                (event.loaded / event.total) * 100
+                            );
+
+                            progress.textContent =
+                                `Loading model: ${percentage}%`;
+
+                        } else {
+                            progress.textContent =
+                                "Downloading 3D terrain...";
+                        }
+                    },
+
+                    (error) => {
+                        console.error(
+                            "Mont Blanc 3D loading error:",
+                            error
+                        );
+
+                        status.textContent = "MODEL UNAVAILABLE";
+
+                        loading.innerHTML =
+                            "<strong>Unable to load Mont Blanc terrain</strong><span>Check the model URL, GitHub Pages deployment, and internet connection.</span>";
+                    }
+                );
+
+                const rotateButton =
+                    document.getElementById("terrain-rotate");
+
+                rotateButton?.addEventListener("click", () => {
+                    autoRotate = !autoRotate;
+
+                    controls.autoRotate = autoRotate;
+                    controls.autoRotateSpeed = 0.9;
+
+                    rotateButton.textContent =
+                        autoRotate ? "Pause 360°" : "360°";
+                });
+
+                function zoomCamera(factor) {
+                    const offset = camera.position
+                        .clone()
+                        .sub(controls.target);
+
+                    const nextDistance = THREE.MathUtils.clamp(
+                        offset.length() * factor,
+                        controls.minDistance,
+                        controls.maxDistance
+                    );
+
+                    offset.normalize().multiplyScalar(nextDistance);
+
+                    camera.position.copy(
+                        controls.target
+                    ).add(offset);
+
+                    controls.update();
+                }
+
+                document
+                    .getElementById("terrain-zoom-in")
+                    ?.addEventListener("click", () => {
+                        zoomCamera(0.85);
+                    });
+
+                document
+                    .getElementById("terrain-zoom-out")
+                    ?.addEventListener("click", () => {
+                        zoomCamera(1.18);
+                    });
+
+                document
+                    .getElementById("terrain-reset")
+                    ?.addEventListener("click", () => {
+                        autoRotate = false;
+
+                        controls.autoRotate = false;
+
+                        camera.position.copy(defaultCameraPosition);
+
+                        controls.target.copy(defaultTarget);
+
+                        controls.update();
+
+                        if (rotateButton) {
+                            rotateButton.textContent = "360°";
+                        }
+                    });
+
+                const resizeObserver = new ResizeObserver(() => {
+                    const width = container.clientWidth;
+                    const height = container.clientHeight;
+
+                    if (!width || !height) return;
+
+                    camera.aspect = width / height;
+                    camera.updateProjectionMatrix();
+
+                    renderer.setSize(width, height, false);
+                });
+
+                resizeObserver.observe(container);
+
+                function animate() {
+                    requestAnimationFrame(animate);
+
+                    controls.update();
+                    renderer.render(scene, camera);
+                }
+
+                animate();
+
+            } catch (viewerError) {
+                console.error(
+                    "3D viewer initialization error:",
+                    viewerError
+                );
+
+                status.textContent = "VIEWER INITIALIZATION FAILED";
+
+                loading.innerHTML =
+                    "<strong>3D viewer could not start</strong><span>Your browser may not support WebGL, or a viewer component could not load.</span>";
+            }
+        }
+    </script>
+
+</body>
+</html>
