@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESCORT — Monitoring LoRa, GPS &amp; SOS</title>
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --card-hover: #243247;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --orange: #fb923c;
+      --green: #16a34a;
+      --yellow: #eab308;
+      --red: #dc2626;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: system-ui, -apple-system, 'Segoe UI', Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 20px 16px 40px;
+      line-height: 1.5;
+      transition: background 0.3s;
+    }
+
+    body.sos-mode { background: #1f090d; }
+    .container { max-width: 1120px; margin: 0 auto; }
+
+    /* --- BANNER DARURAT SOS --- */
+    .sos-banner {
+      display: none;
+      background: linear-gradient(135deg, #b91c1c, #dc2626);
+      border: 2px solid #fca5a5;
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+      box-shadow: 0 0 28px rgba(220, 38, 38, 0.55);
+      animation: sosPulse 1.1s infinite;
+    }
+    .sos-banner.aktif { display: block; }
+    @keyframes sosPulse {
+      0%, 100% { box-shadow: 0 0 26px rgba(220, 38, 38, 0.7); border-color: #fecaca; }
+      50% { box-shadow: 0 0 10px rgba(220, 38, 38, 0.25); border-color: #ef4444; }
+    }
+    .sos-top { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
+    .sos-title { font-size: 20px; font-weight: 800; letter-spacing: 0.4px; color: #fff; }
+    .sos-desc { font-size: 13px; color: #fee2e2; margin-top: 2px; }
+    .sos-details {
+      display: flex; flex-wrap: wrap; gap: 12px; background: rgba(0, 0, 0, 0.25);
+      padding: 10px 14px; border-radius: 10px; font-size: 13px; align-items: center; justify-content: space-between;
+    }
+    .sos-metrics { display: flex; flex-wrap: wrap; gap: 16px; }
+    .sos-metrics strong { color: #fff; }
+    .btn-sos-map {
+      background: #fff; color: #b91c1c; text-decoration: none;
+      padding: 8px 14px; border-radius: 8px; font-weight: 700; font-size: 13px; white-space: nowrap;
+    }
+    .btn-sos-map:hover { background: #fee2e2; }
+
+    /* --- BANNER PERINGATAN SINYAL LORA --- */
+    .signal-banner {
+      display: none;
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    .signal-banner.lemah {
+      display: flex;
+      background: rgba(234, 179, 8, 0.16);
+      border: 1.5px solid #facc15;
+      color: #fef08a;
+    }
+    .signal-banner.putus {
+      display: flex;
+      background: rgba(220, 38, 38, 0.22);
+      border: 1.5px solid #f87171;
+      color: #fecaca;
+    }
+    .sig-banner-title { font-size: 15px; font-weight: 800; }
+    .sig-banner-desc { font-size: 13px; opacity: 0.92; margin-top: 2px; }
+    .sig-banner-tag {
+      padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: rgba(0, 0, 0, 0.3); color: #fff; white-space: nowrap;
+    }
+
+    /* --- HEADER & NAVIGASI --- */
+    header { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 18px; }
+    .title-wrap h1 { font-size: 22px; color: var(--accent); font-weight: 700; }
+    .title-wrap p { font-size: 13px; color: var(--muted); margin-top: 2px; }
+    .header-actions { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+
+    .badge { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .badge::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #fff; }
+    .online { background: var(--green); color: #fff; }
+    .offline { background: var(--red); color: #fff; }
+    .wait { background: #d97706; color: #fff; }
+
+    .btn {
+      background: var(--card); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 13px; border-radius: 8px; font-size: 13px; font-weight: 600;
+      cursor: pointer; text-decoration: none; display: inline-flex; align-items: center; gap: 6px;
+    }
+    .btn:hover { background: var(--card-hover); }
+    .btn-primary { background: #0284c7; border-color: #0369a1; }
+    .btn-primary:hover { background: #0369a1; }
+    .btn-alarm-on { background: #0f766e; border-color: #14b8a6; }
+
+    .alert-box {
+      display: none; background: rgba(220, 38, 38, 0.18); border: 1px solid rgba(220, 38, 38, 0.5);
+      color: #fecaca; padding: 12px 16px; border-radius: 10px; font-size: 13px; margin-bottom: 16px;
+    }
+
+    /* --- KARTU KPI --- */
+    .grid-kpi { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 18px; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px 18px; transition: border-color 0.25s; }
+    .card.warn-yellow { border-color: #facc15; }
+    .card.warn-red { border-color: #ef4444; }
+    .kpi-label { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.5px; text-transform: uppercase; margin-bottom: 10px; }
+    .kpi-value { font-size: 30px; font-weight: 700; line-height: 1.1; }
+    .kpi-unit { font-size: 15px; font-weight: 600; color: var(--accent); margin-left: 3px; }
+    .kpi-sub { font-size: 12px; color: var(--muted); margin-top: 8px; }
+
+    /* --- IKON BATERAI 4 BAR (2S: 6.0V - 8.4V) --- */
+    .batt-row, .sig-row { display: flex; align-items: center; gap: 14px; }
+    .batt-icon { display: flex; align-items: center; }
+    .batt-body {
+      width: 62px; height: 32px; border: 2px solid #cbd5e1; border-radius: 6px;
+      padding: 3px; display: flex; gap: 3px; background: #0f172a;
+    }
+    .batt-tip { width: 4px; height: 14px; background: #cbd5e1; border-radius: 0 3px 3px 0; }
+    .batt-seg { flex: 1; border-radius: 2px; background: #334155; transition: background 0.25s; }
+    .batt-seg.hijau { background: #22c55e; }
+    .batt-seg.kuning { background: #facc15; }
+    .batt-seg.merah { background: #ef4444; }
+
+    /* --- IKON 4 BAR SINYAL LORA --- */
+    .sig-icon {
+      position: relative; width: 38px; height: 30px;
+      display: flex; align-items: flex-end; gap: 4px; padding-bottom: 2px;
+    }
+    .sig-bar { width: 6px; border-radius: 2px; background: #334155; transition: background 0.25s; }
+    .sig-bar:nth-child(1) { height: 8px; }
+    .sig-bar:nth-child(2) { height: 14px; }
+    .sig-bar:nth-child(3) { height: 21px; }
+    .sig-bar:nth-child(4) { height: 28px; }
+    .sig-bar.kuat { background: #22c55e; }
+    .sig-bar.menengah { background: #38bdf8; }
+    .sig-bar.lemah { background: #facc15; }
+    .sig-x {
+      display: none; position: absolute; top: -2px; left: 0;
+      color: #ef4444; font-weight: 900; font-size: 16px; line-height: 1;
+    }
+    .sig-icon.putus .sig-x { display: block; }
+
+    /* --- GRID PETA & GRAFIK --- */
+    .grid-main { display: grid; grid-template-columns: 1fr 1.25fr; gap: 16px; margin-bottom: 18px; }
+    .section-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .section-head h2 { font-size: 16px; font-weight: 700; }
+    .gps-meta { display: flex; flex-wrap: wrap; gap: 12px; font-size: 12px; color: var(--muted); margin-bottom: 10px; }
+    .gps-meta strong { color: var(--text); }
+    .gps-pill { padding: 2px 9px; border-radius: 999px; font-size: 11px; font-weight: 700; }
+    .gps-lock { background: rgba(22, 163, 74, 0.2); color: #4ade80; border: 1px solid #16a34a; }
+    .gps-search { background: rgba(234, 179, 8, 0.18); color: #fde047; border: 1px solid #ca8a04; }
+
+    #gpsMap { height: 280px; width: 100%; border-radius: 10px; border: 1px solid var(--border); background: #0f172a; z-index: 1; }
+    .gps-actions { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; margin-top: 10px; font-size: 12px; color: var(--muted); }
+    select { background: var(--bg); color: var(--text); border: 1px solid var(--border); padding: 6px 10px; border-radius: 8px; font-size: 12px; }
+    .chart-wrap { position: relative; height: 295px; width: 100%; }
+
+    /* --- TABEL RIWAYAT --- */
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { padding: 9px 12px; text-align: left; border-bottom: 1px solid var(--border); white-space: nowrap; }
+    th { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: 0.4px; }
+    tbody tr:hover { background: rgba(255, 255, 255, 0.03); }
+    .tag-sos { background: #dc2626; color: #fff; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .tag-ok { background: rgba(22, 163, 74, 0.22); color: #4ade80; padding: 2px 8px; border-radius: 6px; font-size: 11px; font-weight: 700; }
+    .empty-row { text-align: center; color: var(--muted); padding: 20px; }
+    footer { text-align: center; font-size: 12px; color: var(--muted); margin-top: 18px; }
+
+    @media (max-width: 960px) {
+      .grid-kpi { grid-template-columns: repeat(2, 1fr); }
+      .grid-main { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 520px) {
+      .grid-kpi { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+
+    <section id="sosBanner" class="sos-banner">
+      <div class="sos-top">
+        <div>
+          <div class="sos-title">&#9888; PERINGATAN DARURAT — SOS AKTIF!</div>
+          <div class="sos-desc">Pengguna perangkat ESP32 A menekan tombol darurat dan membutuhkan bantuan segera.</div>
+        </div>
+        <a id="sosMapBtn" class="btn-sos-map" href="#" target="_blank" rel="noopener">Buka Lokasi di Google Maps</a>
+      </div>
+      <div class="sos-details">
+        <div class="sos-metrics">
+          <span>Suhu: <strong id="sosSuhu">-- &deg;C</strong></span>
+          <span>Baterai: <strong id="sosBatt">--%</strong></span>
+          <span>Koordinat GPS: <strong id="sosCoord">Mencari sinyal...</strong></span>
+        </div>
+        <span style="font-size:12px;color:#fecaca;">Otomatis hilang jika tombol SOS di ESP32 A dibatalkan</span>
+      </div>
+    </section>
+
+    <section id="signalBanner" class="signal-banner">
+      <div>
+        <div id="sigBannerTitle" class="sig-banner-title"></div>
+        <div id="sigBannerDesc" class="sig-banner-desc"></div>
+      </div>
+      <span id="sigBannerTag" class="sig-banner-tag"></span>
+    </section>
+
+    <header>
+      <div class="title-wrap">
+        <h1>ESCORT — Live Monitoring LoRa &amp; SOS</h1>
+        <p>ESP32 A &harr; LoRa 433 MHz &harr; ESP32 B &rarr; Firebase Realtime</p>
+      </div>
+      <div class="header-actions">
+        <a href="./" class="btn">&larr; Kembali ke ESCORT</a>
+        <span id="statusBadge" class="badge wait">Menghubungkan...</span>
+        <button id="alarmBtn" class="btn" type="button">Suara Alarm: OFF</button>
+        <button id="refreshBtn" class="btn" type="button">Refresh</button>
+      </div>
+    </header>
+
+    <div id="errorBox" class="alert-box"></div>
+
+    <section class="grid-kpi">
+      <!-- BATERAI 4 BAR (2S: 8.4V=100%, 7.8V=75%, 7.4V=50%, 7.0V=25%, 6.0V=0%) -->
+      <div class="card">
+        <div class="kpi-label">Kapasitas Baterai (INA219)</div>
+        <div class="batt-row">
+          <div class="batt-icon">
+            <div class="batt-body" id="battBars">
+              <div class="batt-seg"></div>
+              <div class="batt-seg"></div>
+              <div class="batt-seg"></div>
+              <div class="batt-seg"></div>
+            </div>
+            <div class="batt-tip"></div>
+          </div>
+          <div class="kpi-value"><span id="valBattPct">--</span><span class="kpi-unit">%</span></div>
+        </div>
+        <div class="kpi-sub" id="subBatt">Tegangan: - V &bull; Arus: - mA</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Suhu &amp; Kelembapan (DHT11)</div>
+        <div class="kpi-value" style="color:var(--orange);"><span id="valSuhu">--</span><span class="kpi-unit" style="color:var(--orange);">&deg;C</span></div>
+        <div class="kpi-sub" id="subLembap">Kelembapan: -- %</div>
+      </div>
+
+      <div class="card" id="cardRssi">
+        <div class="kpi-label">Sinyal Antar LoRa (RSSI)</div>
+        <div class="sig-row">
+          <div class="sig-icon" id="rssiBars">
+            <div class="sig-bar"></div>
+            <div class="sig-bar"></div>
+            <div class="sig-bar"></div>
+            <div class="sig-bar"></div>
+            <span class="sig-x">&times;</span>
+          </div>
+          <div class="kpi-value"><span id="valRssi">--</span><span class="kpi-unit">dBm</span></div>
+        </div>
+        <div class="kpi-sub" id="subRssi">Kualitas: Menunggu...</div>
+      </div>
+
+      <div class="card">
+        <div class="kpi-label">Status Perangkat</div>
+        <div class="kpi-value" id="valStatusText" style="font-size:24px;color:#4ade80;">AMAN</div>
+        <div class="kpi-sub" id="subWaktu">Paket #0 &bull; Update: -</div>
+      </div>
+    </section>
+
+    <section class="grid-main">
+      <div class="card">
+        <div class="section-head">
+          <h2>Lokasi GPS (NEO-6M)</h2>
+          <span id="gpsPill" class="gps-pill gps-search">MENCARI SATELIT</span>
+        </div>
+        <div class="gps-meta">
+          <span>LAT: <strong id="valLat">-</strong></span>
+          <span>LON: <strong id="valLon">-</strong></span>
+          <span>Satelit: <strong id="valSat">0</strong></span>
+        </div>
+        <div id="gpsMap"></div>
+        <div class="gps-actions">
+          <span id="gpsNote">Menunggu sinyal GPS...</span>
+          <div style="display:flex;gap:6px;">
+            <button id="centerMapBtn" class="btn" type="button" style="padding:5px 10px;font-size:12px;">Pusatkan</button>
+            <a id="gmapLink" class="btn btn-primary" href="#" target="_blank" rel="noopener" style="padding:5px 10px;font-size:12px;display:none;">Google Maps</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="section-head">
+          <h2>Grafik Suhu &amp; Kelembapan</h2>
+          <div style="display:flex;gap:6px;align-items:center;">
+            <select id="limitSelect">
+              <option value="15">15 data</option>
+              <option value="30" selected>30 data</option>
+              <option value="60">60 data</option>
+            </select>
+            <button id="exportBtn" class="btn btn-primary" type="button" style="padding:5px 10px;font-size:12px;">CSV</button>
+          </div>
+        </div>
+        <div class="chart-wrap">
+          <canvas id="sensorChart"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Riwayat Data Terbaru (20 Baris Teratas)</h2>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Waktu</th>
+              <th>Status</th>
+              <th>Paket</th>
+              <th>Suhu (&deg;C)</th>
+              <th>Lembap (%)</th>
+              <th>Baterai</th>
+              <th>GPS (Lat, Lon)</th>
+              <th>RSSI</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <tr><td colspan="8" class="empty-row">Memuat riwayat dari Firebase...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer>
+      Status &amp; peringatan sinyal diperbarui tiap 2 detik &bull; Grafik &amp; riwayat tiap 15 detik
+    </footer>
+  </div>
+
+  <script>
+    const FIREBASE_URL = "https://esp32-lora-fe4e4-default-rtdb.asia-southeast1.firebasedatabase.app";
+    const BASE_URL = FIREBASE_URL.trim().replace(/\/+$/, "");
+
+    const RSSI_KUAT = -80;
+    const RSSI_LEMAH = -95;
+    const BATAS_PUTUS_DETIK = 25;
+
+    let limitHistory = 30;
+    let historyRows = [];
+    let chartInstance = null;
+
+    let map = null, marker = null, mapSudahLockPertama = false, lastValidCoord = null;
+    let alarmEnabled = false, audioCtx = null, alarmTimer = null, sosSedangAktif = false;
+
+    const el = {
+      sosBanner: document.getElementById("sosBanner"),
+      sosMapBtn: document.getElementById("sosMapBtn"),
+      sosSuhu: document.getElementById("sosSuhu"),
+      sosBatt: document.getElementById("sosBatt"),
+      sosCoord: document.getElementById("sosCoord"),
+      signalBanner: document.getElementById("signalBanner"),
+      sigBannerTitle: document.getElementById("sigBannerTitle"),
+      sigBannerDesc: document.getElementById("sigBannerDesc"),
+      sigBannerTag: document.getElementById("sigBannerTag"),
+      statusBadge: document.getElementById("statusBadge"),
+      alarmBtn: document.getElementById("alarmBtn"),
+      refreshBtn: document.getElementById("refreshBtn"),
+      errorBox: document.getElementById("errorBox"),
+      battBars: document.getElementById("battBars"),
+      valBattPct: document.getElementById("valBattPct"),
+      subBatt: document.getElementById("subBatt"),
+      valSuhu: document.getElementById("valSuhu"),
+      subLembap: document.getElementById("subLembap"),
+      cardRssi: document.getElementById("cardRssi"),
+      rssiBars: document.getElementById("rssiBars"),
+      valRssi: document.getElementById("valRssi"),
+      subRssi: document.getElementById("subRssi"),
+      valStatusText: document.getElementById("valStatusText"),
+      subWaktu: document.getElementById("subWaktu"),
+      gpsPill: document.getElementById("gpsPill"),
+      valLat: document.getElementById("valLat"),
+      valLon: document.getElementById("valLon"),
+      valSat: document.getElementById("valSat"),
+      gpsNote: document.getElementById("gpsNote"),
+      gmapLink: document.getElementById("gmapLink"),
+      centerMapBtn: document.getElementById("centerMapBtn"),
+      limitSelect: document.getElementById("limitSelect"),
+      exportBtn: document.getElementById("exportBtn"),
+      historyBody: document.getElementById("historyBody"),
+      chartCanvas: document.getElementById("sensorChart")
+    };
+
+    function initMap() {
+      if (typeof L === "undefined") {
+        document.getElementById("gpsMap").innerHTML =
+          "<div style='padding:40px;text-align:center;color:#94a3b8;font-size:13px;'>Peta tidak termuat. Koordinat GPS &amp; Google Maps tetap aktif.</div>";
+        return;
+      }
+      map = L.map("gpsMap").setView([-6.9147, 107.6098], 5);
+      L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19, attribution: "&copy; OpenStreetMap"
+      }).addTo(map);
+    }
+
+    function bunyikanBeep() {
+      if (!alarmEnabled || !sosSedangAktif) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "square";
+        osc.frequency.setValueAtTime(880, audioCtx.currentTime);
+        gain.gain.setValueAtTime(0.12, audioCtx.currentTime);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + 0.35);
+        osc.connect(gain); gain.connect(audioCtx.destination);
+        osc.start(); osc.stop(audioCtx.currentTime + 0.35);
+      } catch (e) {}
+    }
+
+    function aturAlarmSOS(aktif) {
+      sosSedangAktif = aktif;
+      if (aktif && alarmEnabled) {
+        if (!alarmTimer) { bunyikanBeep(); alarmTimer = setInterval(bunyikanBeep, 1200); }
+      } else if (alarmTimer) {
+        clearInterval(alarmTimer); alarmTimer = null;
+      }
+    }
+
+    el.alarmBtn.addEventListener("click", () => {
+      alarmEnabled = !alarmEnabled;
+      if (alarmEnabled) {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === "suspended") audioCtx.resume();
+        el.alarmBtn.textContent = "Suara Alarm: ON";
+        el.alarmBtn.classList.add("btn-alarm-on");
+      } else {
+        el.alarmBtn.textContent = "Suara Alarm: OFF";
+        el.alarmBtn.classList.remove("btn-alarm-on");
+      }
+      aturAlarmSOS(sosSedangAktif);
+    });
+
+    function tampilkanError(pesan) {
+      el.errorBox.style.display = pesan ? "block" : "none";
+      el.errorBox.textContent = pesan || "";
+    }
+
+    function formatWaktu(ms) {
+      if (typeof ms !== "number" || !Number.isFinite(ms)) return "-";
+      return new Date(ms).toLocaleTimeString("id-ID", {
+        hour: "2-digit", minute: "2-digit", second: "2-digit", hour12: false
+      }).replace(/\./g, ":");
+    }
+
+    function formatTanggalWaktu(ms) {
+      if (typeof ms !== "number" || !Number.isFinite(ms)) return "-";
+      const d = new Date(ms);
+      return `${d.toLocaleDateString("id-ID", { day: "2-digit", month: "2-digit", year: "numeric" })} ${formatWaktu(ms)}`;
+    }
+
+    function formatUmur(detik) {
+      if (detik < 60) return `${detik} dtk lalu`;
+      if (detik < 3600) return `${Math.floor(detik / 60)} mnt lalu`;
+      return `${Math.floor(detik / 3600)} jam lalu`;
+    }
+
+    function updateIkonBaterai(persen) {
+      const segs = el.battBars.querySelectorAll(".batt-seg");
+      let warna = "hijau";
+      if (persen <= 25) warna = "merah";
+      else if (persen <= 50) warna = "kuning";
+
+      let aktif = Math.round(persen / 25);
+      if (aktif < 0) aktif = 0;
+      if (aktif > 4) aktif = 4;
+
+      segs.forEach((seg, i) => {
+        seg.className = "batt-seg" + (i < aktif ? " " + warna : "");
+      });
+    }
+
+    function updateIndikatorSinyal(rssi, isPutus, umurDetik) {
+      const bars = el.rssiBars.querySelectorAll(".sig-bar");
+      el.cardRssi.classList.remove("warn-yellow", "warn-red");
+      el.rssiBars.classList.remove("putus");
+
+      if (isPutus) {
+        bars.forEach(b => b.className = "sig-bar");
+        el.rssiBars.classList.add("putus");
+        el.cardRssi.classList.add("warn-red");
+        el.valRssi.textContent = "X";
+        el.subRssi.textContent = `TERPUTUS (${formatUmur(umurDetik)})`;
+        el.subRssi.style.color = "#f87171";
+
+        el.signalBanner.className = "signal-banner putus";
+        el.sigBannerTitle.innerHTML = "&#9888; PERINGATAN: SINYAL LORA TERPUTUS!";
+        el.sigBannerDesc.textContent = `Tidak ada data baru dari ESP32 A sejak ${formatUmur(umurDetik)}. Perangkat mungkin di luar jangkauan atau daya mati.`;
+        el.sigBannerTag.textContent = "NO SIGNAL";
+        return;
+      }
+
+      el.valRssi.textContent = Number.isFinite(rssi) ? String(rssi) : "--";
+
+      let jumlahBar = 0, cls = "", label = "", color = "#94a3b8";
+      if (rssi >= RSSI_KUAT) {
+        jumlahBar = 4; cls = "kuat"; label = "Kuat"; color = "#4ade80";
+        el.signalBanner.className = "signal-banner";
+      } else if (rssi >= RSSI_LEMAH) {
+        jumlahBar = (rssi >= -88) ? 3 : 2; cls = "menengah"; label = "Menengah"; color = "#38bdf8";
+        el.signalBanner.className = "signal-banner";
+      } else {
+        jumlahBar = 1; cls = "lemah"; label = "Sangat Lemah!"; color = "#facc15";
+        el.cardRssi.classList.add("warn-yellow");
+        el.signalBanner.className = "signal-banner lemah";
+        el.sigBannerTitle.innerHTML = "&#9888; PERINGATAN: SINYAL ANTAR LORA SANGAT LEMAH!";
+        el.sigBannerDesc.textContent = "Perangkat ESP32 A mendekati batas jangkauan LoRa dan berisiko terputus.";
+        el.sigBannerTag.textContent = `${rssi} dBm`;
+      }
+
+      bars.forEach((b, i) => {
+        b.className = "sig-bar" + (i < jumlahBar ? " " + cls : "");
+      });
+      el.subRssi.textContent = `Kualitas: ${label}`;
+      el.subRssi.style.color = color;
+    }
+
+    function updatePetaGPS(gpsValid, lat, lon, sat, isSos) {
+      el.valSat.textContent = String(sat);
+      if (gpsValid && Number.isFinite(lat) && Number.isFinite(lon) && (lat !== 0 || lon !== 0)) {
+        lastValidCoord = { lat, lon };
+        el.gpsPill.className = "gps-pill gps-lock";
+        el.gpsPill.textContent = "GPS LOCK";
+        el.valLat.textContent = lat.toFixed(5);
+        el.valLon.textContent = lon.toFixed(5);
+        el.gpsNote.textContent = "Koordinat terkunci langsung dari satelit.";
+
+        const urlMap = `https://www.google.com/maps?q=${lat.toFixed(5)},${lon.toFixed(5)}`;
+        el.gmapLink.href = urlMap;
+        el.gmapLink.style.display = "inline-flex";
+
+        if (map) {
+          if (!marker) marker = L.marker([lat, lon]).addTo(map);
+          else marker.setLatLng([lat, lon]);
+          marker.bindPopup(
+            isSos
+              ? `<b>&#9888; LOKASI DARURAT SOS</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)}`
+              : `<b>Lokasi ESP32 A</b><br>${lat.toFixed(5)}, ${lon.toFixed(5)}`
+          );
+          if (!mapSudahLockPertama) { map.setView([lat, lon], 16); mapSudahLockPertama = true; }
+        }
+      } else {
+        el.gpsPill.className = "gps-pill gps-search";
+        el.gpsPill.textContent = "MENCARI SATELIT";
+        if (lastValidCoord) {
+          el.valLat.textContent = lastValidCoord.lat.toFixed(5);
+          el.valLon.textContent = lastValidCoord.lon.toFixed(5);
+          el.gpsNote.textContent = "Sinyal sedang mencari (menampilkan posisi terakhir terkunci).";
+        } else {
+          el.valLat.textContent = "-";
+          el.valLon.textContent = "-";
+          el.gpsNote.textContent = "Pastikan modul GPS di area terbuka/dekat jendela.";
+          el.gmapLink.style.display = "none";
+        }
+      }
+    }
+
+    el.centerMapBtn.addEventListener("click", () => {
+      if (map && lastValidCoord) map.setView([lastValidCoord.lat, lastValidCoord.lon], 16);
+    });
+
+    async function ambilLatest() {
+      try {
+        const res = await fetch(`${BASE_URL}/sensor/latest.json`, { cache: "no-store" });
+        if (!res.ok) {
+          tampilkanError(`Gagal akses Firebase (HTTP ${res.status}). Cek Rules / URL Firebase.`);
+          el.statusBadge.className = "badge offline";
+          el.statusBadge.textContent = "ERROR AKSES";
+          return;
+        }
+
+        const d = await res.json();
+        tampilkanError("");
+        if (!d || typeof d !== "object") {
+          el.statusBadge.className = "badge wait";
+          el.statusBadge.textContent = "Menunggu Data...";
+          return;
+        }
+
+        const isSos    = Number(d.sos) === 1;
+        const suhu     = Number(d.suhu);
+        const lembap   = Number(d.kelembapan);
+        const battPct  = Number.isFinite(Number(d.battPct)) ? Number(d.battPct) : 0;
+        const battV    = Number.isFinite(Number(d.battV)) ? Number(d.battV) : 0;
+        const battmA   = Number.isFinite(Number(d.battmA)) ? Number(d.battmA) : 0;
+        const gpsValid = Number(d.gpsValid) === 1;
+        const lat      = Number(d.lat);
+        const lon      = Number(d.lon);
+        const sat      = Number.isFinite(Number(d.sat)) ? Number(d.sat) : 0;
+        const rssi     = Number(d.rssi);
+
+        el.valBattPct.textContent = String(battPct);
+        el.subBatt.textContent = `Tegangan: ${battV.toFixed(2)} V • Arus: ${battmA.toFixed(0)} mA`;
+        updateIkonBaterai(battPct);
+
+        el.valSuhu.textContent = Number.isFinite(suhu) ? suhu.toFixed(1) : "--";
+        el.subLembap.textContent = `Kelembapan: ${Number.isFinite(lembap) ? lembap.toFixed(1) : "--"} %`;
+
+        let umur = 9999;
+        let isPutus = true;
+        if (typeof d.timestamp === "number" && Number.isFinite(d.timestamp)) {
+          umur = Math.max(0, Math.floor((Date.now() - d.timestamp) / 1000));
+          isPutus = umur > BATAS_PUTUS_DETIK;
+          el.subWaktu.textContent = `Paket #${d.paket ?? 0} • ${formatUmur(umur)}`;
+          if (!isPutus) {
+            el.statusBadge.className = "badge online";
+            el.statusBadge.textContent = "TERHUBUNG (LIVE)";
+          } else {
+            el.statusBadge.className = "badge offline";
+            el.statusBadge.textContent = `PUTUS (${formatUmur(umur)})`;
+          }
+        }
+
+        updateIndikatorSinyal(rssi, isPutus, umur);
+        updatePetaGPS(gpsValid, lat, lon, sat, isSos);
+
+        if (isSos) {
+          document.body.classList.add("sos-mode");
+          el.sosBanner.classList.add("aktif");
+          document.title = "SOS DARURAT! - ESCORT Monitor";
+          el.valStatusText.textContent = "DARURAT (SOS)";
+          el.valStatusText.style.color = "#f87171";
+
+          el.sosSuhu.textContent = Number.isFinite(suhu) ? `${suhu.toFixed(1)} °C` : "--";
+          el.sosBatt.textContent = `${battPct}% (${battV.toFixed(2)}V)`;
+
+          const coord = gpsValid ? { lat, lon } : lastValidCoord;
+          if (coord) {
+            el.sosCoord.textContent = `${coord.lat.toFixed(5)}, ${coord.lon.toFixed(5)}`;
+            el.sosMapBtn.href = `https://www.google.com/maps?q=${coord.lat.toFixed(5)},${coord.lon.toFixed(5)}`;
+            el.sosMapBtn.style.display = "inline-block";
+          } else {
+            el.sosCoord.textContent = `Belum lock (Sat: ${sat})`;
+            el.sosMapBtn.style.display = "none";
+          }
+          aturAlarmSOS(true);
+        } else {
+          document.body.classList.remove("sos-mode");
+          el.sosBanner.classList.remove("aktif");
+          document.title = isPutus ? "SINYAL PUTUS - ESCORT Monitor" : "ESCORT — Monitoring LoRa, GPS & SOS";
+          el.valStatusText.textContent = isPutus ? "SINYAL PUTUS" : (rssi < RSSI_LEMAH ? "SINYAL LEMAH" : "AMAN");
+          el.valStatusText.style.color = isPutus ? "#f87171" : (rssi < RSSI_LEMAH ? "#facc15" : "#4ade80");
+          aturAlarmSOS(false);
+        }
+      } catch (err) {
+        tampilkanError("Tidak dapat terhubung ke Firebase. Cek koneksi internet & FIREBASE_URL.");
+        el.statusBadge.className = "badge offline";
+        el.statusBadge.textContent = "KONEKSI GAGAL";
+      }
+    }
+
+    function updateGrafik(rows) {
+      if (typeof Chart === "undefined") return;
+      const labels = rows.map(r => formatWaktu(r.timestamp));
+      const dataSuhu = rows.map(r => r.suhu);
+      const dataLembap = rows.map(r => r.kelembapan);
+
+      if (!chartInstance) {
+        chartInstance = new Chart(el.chartCanvas.getContext("2d"), {
+          type: "line",
+          data: {
+            labels,
+            datasets: [
+              { label: "Suhu (°C)", data: dataSuhu, borderColor: "#fb923c", backgroundColor: "rgba(251,146,60,0.14)", borderWidth: 2, pointRadius: 2, tension: 0.3, fill: true, yAxisID: "y" },
+              { label: "Kelembapan (%)", data: dataLembap, borderColor: "#38bdf8", borderWidth: 2, pointRadius: 2, tension: 0.3, fill: false, yAxisID: "y1" }
+            ]
+          },
+          options: {
+            responsive: true, maintainAspectRatio: false,
+            interaction: { mode: "index", intersect: false },
+            plugins: { legend: { labels: { color: "#cbd5e1" } } },
+            scales: {
+              x: { ticks: { color: "#94a3b8", maxTicksLimit: 8 }, grid: { color: "rgba(148,163,184,0.1)" } },
+              y: { position: "left", ticks: { color: "#fdba74" }, grid: { color: "rgba(148,163,184,0.12)" } },
+              y1: { position: "right", ticks: { color: "#7dd3fc" }, grid: { drawOnChartArea: false } }
+            }
+          }
+        });
+      } else {
+        chartInstance.data.labels = labels;
+        chartInstance.data.datasets[0].data = dataSuhu;
+        chartInstance.data.datasets[1].data = dataLembap;
+        chartInstance.update("none");
+      }
+    }
+
+    function renderTabel(rows) {
+      el.historyBody.innerHTML = "";
+      if (rows.length === 0) {
+        el.historyBody.innerHTML = `<tr><td colspan="8" class="empty-row">Belum ada riwayat data.</td></tr>`;
+        return;
+      }
+      const terbaru = [...rows].reverse().slice(0, 20);
+      for (const r of terbaru) {
+        const tr = document.createElement("tr");
+        const gpsTxt = r.gpsValid === 1 ? `${r.lat.toFixed(5)}, ${r.lon.toFixed(5)}` : "-";
+        const battTxt = r.battPct !== null ? `${r.battPct}% (${r.battV.toFixed(2)}V)` : "-";
+
+        tr.innerHTML = `
+          <td>${formatTanggalWaktu(r.timestamp)}</td>
+          <td><span class="${r.sos === 1 ? "tag-sos" : "tag-ok"}">${r.sos === 1 ? "SOS DARURAT" : "AMAN"}</span></td>
+          <td>#${r.paket}</td>
+          <td>${r.suhu.toFixed(1)}</td>
+          <td>${r.kelembapan.toFixed(1)}</td>
+          <td>${battTxt}</td>
+          <td>${gpsTxt}</td>
+          <td>${r.rssi} dBm</td>
+        `;
+        el.historyBody.appendChild(tr);
+      }
+    }
+
+    async function ambilHistory() {
+      try {
+        const url = `${BASE_URL}/sensor/history.json?orderBy=%22$key%22&limitToLast=${limitHistory}`;
+        const res = await fetch(url, { cache: "no-store" });
+        if (!res.ok) return;
+        const raw = await res.json();
+        if (!raw || typeof raw !== "object") { historyRows = []; updateGrafik([]); renderTabel([]); return; }
+
+        const rows = [];
+        for (const key of Object.keys(raw).sort()) {
+          const it = raw[key];
+          if (!it || typeof it !== "object") continue;
+          const suhu = Number(it.suhu), lembap = Number(it.kelembapan);
+          if (!Number.isFinite(suhu) || !Number.isFinite(lembap)) continue;
+          rows.push({
+            timestamp: typeof it.timestamp === "number" ? it.timestamp : null,
+            sos: Number(it.sos) === 1 ? 1 : 0,
+            paket: it.paket ?? 0,
+            suhu, kelembapan: lembap,
+            battPct: it.battPct !== undefined ? Number(it.battPct) : null,
+            battV: it.battV !== undefined ? Number(it.battV) : 0,
+            gpsValid: Number(it.gpsValid) === 1 ? 1 : 0,
+            lat: Number(it.lat) || 0, lon: Number(it.lon) || 0,
+            rssi: Number(it.rssi) || 0
+          });
+        }
+        historyRows = rows;
+        updateGrafik(rows);
+        renderTabel(rows);
+      } catch (err) {}
+    }
+
+    function exportCSV() {
+      if (historyRows.length === 0) return alert("Belum ada data untuk diunduh.");
+      const lines = ["Waktu,Status,Paket,Suhu(C),Lembap(%),Baterai(%),Tegangan(V),Lat,Lon,RSSI(dBm)"];
+      for (const r of historyRows) {
+        lines.push([
+          `"${formatTanggalWaktu(r.timestamp)}"`,
+          r.sos === 1 ? "SOS" : "AMAN",
+          r.paket, r.suhu.toFixed(1), r.kelembapan.toFixed(1),
+          r.battPct ?? "", r.battV ? r.battV.toFixed(2) : "",
+          r.gpsValid === 1 ? r.lat.toFixed(5) : "",
+          r.gpsValid === 1 ? r.lon.toFixed(5) : "",
+          r.rssi
+        ].join(","));
+      }
+      const blob = new Blob(["\uFEFF" + lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = `log-escort-lora-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    }
+
+    el.limitSelect.addEventListener("change", e => { limitHistory = Number(e.target.value); ambilHistory(); });
+    el.exportBtn.addEventListener("click", exportCSV);
+    el.refreshBtn.addEventListener("click", () => { ambilLatest(); ambilHistory(); });
+
+    initMap();
+    ambilLatest();
+    ambilHistory();
+    setInterval(ambilLatest, 2000);
+    setInterval(ambilHistory, 15000);
+  </script>
+</body>
+</html>
