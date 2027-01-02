@@ -234,7 +234,6 @@ body {
 .lost-alone-box { --box-accent: #e9b36b; }
 .lost-group-box { --box-accent: #f2c078; }
 .eruption-box { --box-accent: #ff814d; }
-
 .dust-box {
     --box-accent: #ffd166;
     background:
@@ -245,7 +244,6 @@ body {
         );
     border-color: rgba(255, 205, 120, 0.16);
 }
-
 .dust-box::before {
     background:
         radial-gradient(
@@ -254,7 +252,6 @@ body {
             transparent
         );
 }
-
 .earthquake-box { --box-accent: #d9a36e; }
 .poisoning-box { --box-accent: #e8a18a; }
 
@@ -341,3 +338,172 @@ body {
         background-position: 58% center;
     }
 }
+
+
+/* =========================================
+   SAFETY SYSTEM — AUTOMATIC STEP NUMBERING
+   ========================================= */
+.danger-box .detail-list,
+.firstaid-box .detail-list,
+.lost-alone-box .detail-list,
+.lost-group-box .detail-list,
+.eruption-box .detail-list,
+.dust-box .detail-list,
+.earthquake-box .detail-list,
+.poisoning-box .detail-list { counter-reset: bromo-safety-step; }
+
+.danger-box .detail-list > div,
+.firstaid-box .detail-list > div,
+.lost-alone-box .detail-list > div,
+.lost-group-box .detail-list > div,
+.eruption-box .detail-list > div,
+.dust-box .detail-list > div,
+.earthquake-box .detail-list > div,
+.poisoning-box .detail-list > div {
+    counter-increment: bromo-safety-step;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+}
+
+.danger-box .detail-list > div::before,
+.firstaid-box .detail-list > div::before,
+.lost-alone-box .detail-list > div::before,
+.lost-group-box .detail-list > div::before,
+.eruption-box .detail-list > div::before,
+.dust-box .detail-list > div::before,
+.earthquake-box .detail-list > div::before,
+.poisoning-box .detail-list > div::before {
+    content: counter(bromo-safety-step, decimal-leading-zero);
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    color: var(--box-accent);
+    background: color-mix(in srgb, var(--box-accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--box-accent) 30%, transparent);
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+
+/* =========================================
+   BROMO TERRAIN — RINJANI LAYOUT / GOLDEN SUNRISE PALETTE
+   Structure and control placement follow the Rinjani terrain viewer.
+========================================= */
+
+.terrain-mode-panel {
+    display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
+    gap: 15px; margin-bottom: 16px; padding: 16px;
+    border: 1px solid rgba(255, 209, 102, 0.18); border-radius: 15px;
+    background: rgba(24, 18, 12, 0.46);
+}
+.terrain-mode-label, .terrain-detail-label {
+    display: block; margin-bottom: 5px; color: var(--gold);
+    font-size: 9px; font-weight: 800; letter-spacing: 1.5px;
+}
+.terrain-mode-description {
+    flex: 0 0 100%; margin: 0; color: rgba(255, 239, 211, 0.68);
+    font-size: 9px; line-height: 1.6;
+}
+.terrain-mode-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin: 0; }
+.terrain-mode-btn {
+    min-height: 39px; padding: 0 15px; display: inline-flex; align-items: center;
+    justify-content: center; gap: 8px; border: 1px solid rgba(255, 209, 102, 0.2);
+    border-radius: 10px; color: rgba(255, 244, 220, 0.76);
+    background: rgba(255, 255, 255, 0.055); font-family: inherit; font-size: 10px;
+    font-weight: 600; cursor: pointer; transition: 0.25s ease;
+}
+.terrain-mode-btn:hover:not(:disabled) {
+    color: #fff8e9; background: rgba(255, 190, 75, 0.13);
+    border-color: rgba(255, 209, 102, 0.55); transform: translateY(-2px);
+}
+.terrain-mode-btn.active {
+    color: #2b1b0d; background: linear-gradient(120deg, #ffe29a, #f5a623);
+    border-color: #ffd166; box-shadow: 0 5px 18px rgba(245, 158, 11, 0.16);
+}
+.terrain-mode-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+.terrain-information-panel, .terrain-elevation-panel {
+    margin: 15px 0 16px; padding: 18px;
+    border: 1px solid rgba(255, 209, 102, 0.17); border-radius: 16px;
+    background: rgba(24, 18, 12, 0.52);
+}
+.terrain-information-panel[hidden], .terrain-elevation-panel[hidden] { display: none !important; }
+.terrain-information-heading {
+    display: flex; justify-content: space-between; align-items: center;
+    flex-wrap: wrap; gap: 10px; margin-bottom: 14px;
+}
+.terrain-data-status { color: var(--gold); font-size: 8px; font-weight: 700; letter-spacing: 1px; }
+.terrain-route-selector { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.terrain-route-option {
+    min-height: 42px; padding: 10px 12px; display: flex; align-items: center;
+    justify-content: center; border: 1px solid rgba(255, 209, 102, 0.17);
+    border-radius: 10px; color: rgba(255, 244, 220, 0.84);
+    background: rgba(255, 255, 255, 0.045); font-family: inherit; font-size: 10px;
+    text-align: center; cursor: pointer; transition: 0.25s ease;
+}
+.terrain-route-option:hover, .terrain-route-option.active {
+    color: var(--gold); background: rgba(255, 190, 75, 0.12);
+    border-color: rgba(255, 209, 102, 0.48);
+}
+.terrain-route-detail {
+    display: grid; grid-template-columns: 1.2fr 0.8fr; gap: 14px;
+    margin-top: 13px; padding: 13px; border-radius: 11px;
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.07);
+    color: rgba(255, 244, 220, 0.78); font-size: 10px; line-height: 1.7;
+}
+.terrain-route-detail h3 { margin: 0 0 6px; color: var(--white); font-size: 14px; }
+.terrain-route-detail p { margin: 0; color: rgba(255, 239, 211, 0.66); font-size: 9px; line-height: 1.7; }
+.terrain-route-status {
+    margin: 0; padding-left: 14px; border-left: 1px solid rgba(255, 209, 102, 0.14);
+}
+.terrain-route-status strong { display: block; margin: 5px 0; color: var(--gold); font-size: 11px; }
+.terrain-route-disclaimer {
+    margin-top: 12px; padding: 11px 12px; border-radius: 10px;
+    color: rgba(255, 239, 211, 0.72); background: rgba(255, 190, 75, 0.07);
+    border: 1px solid rgba(255, 209, 102, 0.18); font-size: 9px; line-height: 1.7;
+}
+.terrain-elevation-gradient {
+    width: 100%; height: 13px; margin: 15px 0 9px; border-radius: 20px;
+    background: linear-gradient(90deg, #1769ff 0%, #00cfff 20%, #19c76a 40%, #f2e600 60%, #ff8c24 80%, #e83232 100%);
+    box-shadow: 0 0 16px rgba(255, 190, 75, 0.12);
+}
+.terrain-elevation-legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 9px; }
+.terrain-elevation-legend > div {
+    display: flex; align-items: center; gap: 8px; padding: 9px 10px; border-radius: 9px;
+    background: rgba(255, 255, 255, 0.045); border: 1px solid rgba(255, 255, 255, 0.06);
+    color: rgba(255, 244, 220, 0.76); font-size: 9px;
+}
+.terrain-elevation-legend > div strong { color: var(--white); font-size: 9px; }
+.terrain-elevation-legend > div > span:last-child { color: rgba(255, 239, 211, 0.52); font-size: 8px; }
+.elevation-color-dot { width: 10px; height: 10px; flex: 0 0 10px; border-radius: 50%; }
+.elevation-color-dot.blue { background: #1769ff; }
+.elevation-color-dot.cyan { background: #00cfff; }
+.elevation-color-dot.green { background: #19c76a; }
+.elevation-color-dot.yellow { background: #f2e600; }
+.elevation-color-dot.orange { background: #ff8c24; }
+.elevation-color-dot.red { background: #e83232; }
+.terrain-elevation-note {
+    margin-top: 13px; padding: 11px 12px; border-radius: 10px;
+    color: rgba(255, 239, 211, 0.72); background: rgba(255, 190, 75, 0.07);
+    border: 1px solid rgba(255, 209, 102, 0.18); font-size: 9px; line-height: 1.7;
+}
+@media (max-width: 700px) {
+    .terrain-mode-panel { align-items: stretch; flex-direction: column; padding: 13px; }
+    .terrain-mode-buttons { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); width: 100%; }
+    .terrain-mode-btn { width: 100%; padding: 0 8px; }
+    .terrain-route-selector, .terrain-elevation-legend { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .terrain-route-detail { grid-template-columns: 1fr; }
+    .terrain-route-status { padding: 12px 0 0; border-left: 0; border-top: 1px solid rgba(255, 209, 102, 0.14); }
+}
+@media (max-width: 420px) {
+    .terrain-mode-buttons, .terrain-route-selector { grid-template-columns: 1fr; }
+}
+
+
+
