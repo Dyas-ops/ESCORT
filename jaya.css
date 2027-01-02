@@ -570,3 +570,268 @@ body {
         animation: none !important;
     }
 }
+
+
+/* =========================================
+   RINJANI-ALIGNED TERRAIN MODE + INFORMATION PANELS
+   PUNCAK JAYA ARCTIC SUMMIT THEME
+========================================= */
+
+.terrain-mode-panel,
+.terrain-information-panel {
+    border: 1px solid rgba(143, 220, 255, 0.19);
+    border-radius: 22px;
+    background: linear-gradient(145deg, rgba(12, 43, 70, 0.78), rgba(4, 20, 42, 0.9));
+    box-shadow: 0 18px 48px rgba(0, 0, 0, 0.16), inset 0 1px rgba(255,255,255,0.045);
+    backdrop-filter: blur(18px);
+}
+
+.terrain-mode-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 22px;
+    padding: 19px 22px;
+    margin-bottom: 16px;
+}
+
+.terrain-mode-heading {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.terrain-panel-kicker,
+.terrain-small-label {
+    color: #9fe8ff;
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+}
+
+.terrain-mode-heading strong {
+    color: #f1fbff;
+    font-size: 1rem;
+    font-weight: 650;
+}
+
+.terrain-mode-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+}
+
+.terrain-mode-btn,
+.terrain-route-btn {
+    border: 1px solid rgba(157, 222, 255, 0.2);
+    border-radius: 12px;
+    color: rgba(229, 247, 255, 0.78);
+    background: rgba(174, 224, 255, 0.055);
+    font: inherit;
+    font-size: 0.76rem;
+    font-weight: 600;
+    padding: 11px 15px;
+    cursor: pointer;
+    transition: 0.22s ease;
+}
+
+.terrain-mode-btn:hover,
+.terrain-route-btn:hover {
+    border-color: rgba(158, 232, 255, 0.62);
+    color: #eafaff;
+    background: rgba(93, 191, 235, 0.13);
+    transform: translateY(-1px);
+}
+
+.terrain-mode-btn.is-active,
+.terrain-route-btn.is-active {
+    color: #06263b;
+    border-color: #a8eaff;
+    background: linear-gradient(120deg, #d7f6ff, #75d8f4);
+    box-shadow: 0 7px 22px rgba(77, 191, 237, 0.17);
+}
+
+.terrain-information-panel {
+    padding: 23px;
+    margin-bottom: 17px;
+}
+
+.terrain-information-heading {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 18px;
+    margin-bottom: 19px;
+}
+
+.terrain-information-heading h3 {
+    margin: 7px 0 5px;
+    color: #f1fbff;
+    font-size: clamp(1rem, 2vw, 1.22rem);
+    letter-spacing: 0.035em;
+}
+
+.terrain-information-heading p {
+    max-width: 690px;
+    margin: 0;
+    color: rgba(220, 241, 255, 0.64);
+    font-size: 0.78rem;
+    line-height: 1.7;
+}
+
+.terrain-information-code {
+    color: rgba(189, 231, 255, 0.48);
+    font-size: 0.66rem;
+    font-weight: 700;
+    letter-spacing: 0.13em;
+    white-space: nowrap;
+}
+
+.terrain-route-layout {
+    display: grid;
+    grid-template-columns: minmax(220px, 0.85fr) minmax(0, 1.5fr);
+    gap: 15px;
+}
+
+.terrain-route-selector,
+.terrain-detail-card {
+    border: 1px solid rgba(161, 222, 255, 0.12);
+    border-radius: 16px;
+    background: rgba(2, 16, 35, 0.35);
+    padding: 17px;
+}
+
+.terrain-route-buttons {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.terrain-route-btn {
+    min-height: 43px;
+    text-align: left;
+    padding: 10px 12px;
+}
+
+.terrain-route-detail {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.terrain-detail-card h4 {
+    margin: 9px 0 7px;
+    color: #f3fbff;
+    font-size: 1rem;
+}
+
+.terrain-detail-card p {
+    margin: 0;
+    color: rgba(220, 241, 255, 0.66);
+    font-size: 0.76rem;
+    line-height: 1.7;
+}
+
+.terrain-route-status-card strong {
+    display: block;
+    margin: 10px 0 7px;
+    color: #a8eaff;
+    font-size: 0.98rem;
+}
+
+.terrain-disclaimer {
+    display: flex;
+    align-items: flex-start;
+    gap: 9px;
+    margin: 15px 0 0;
+    padding: 12px 14px;
+    border: 1px solid rgba(139, 218, 255, 0.14);
+    border-radius: 12px;
+    background: rgba(91, 180, 225, 0.07);
+    color: rgba(223, 243, 255, 0.68);
+    font-size: 0.72rem;
+    line-height: 1.65;
+}
+
+.terrain-disclaimer span {
+    color: #a8eaff;
+    font-weight: 800;
+}
+
+.terrain-elevation-legend {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.terrain-elevation-legend > div {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 46px;
+    padding: 10px 11px;
+    border: 1px solid rgba(161, 222, 255, 0.11);
+    border-radius: 12px;
+    background: rgba(2, 16, 35, 0.34);
+    color: rgba(235, 249, 255, 0.82);
+    font-size: 0.7rem;
+}
+
+.elevation-swatch {
+    flex: 0 0 13px;
+    width: 13px;
+    height: 13px;
+    border-radius: 4px;
+    box-shadow: 0 0 12px currentColor;
+}
+
+.elevation-lowest { background: #1769ff; color: #1769ff; }
+.elevation-low { background: #00cfff; color: #00cfff; }
+.elevation-middle { background: #19c76a; color: #19c76a; }
+.elevation-upper-middle { background: #f2e600; color: #f2e600; }
+.elevation-high { background: #ff8c24; color: #ff8c24; }
+.elevation-highest { background: #e83232; color: #e83232; }
+
+.terrain-route-information[hidden],
+.terrain-elevation-information[hidden] {
+    display: none !important;
+}
+
+@media (max-width: 900px) {
+    .terrain-mode-panel {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .terrain-elevation-legend {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 650px) {
+    .terrain-information-panel { padding: 17px; }
+    .terrain-information-heading { flex-direction: column; }
+    .terrain-route-layout,
+    .terrain-route-detail {
+        grid-template-columns: 1fr;
+    }
+    .terrain-route-buttons {
+        grid-template-columns: 1fr 1fr;
+    }
+    .terrain-elevation-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .terrain-mode-buttons { width: 100%; }
+    .terrain-mode-btn { flex: 1 1 100%; text-align: center; }
+}
+
+@media (max-width: 390px) {
+    .terrain-route-buttons,
+    .terrain-elevation-legend {
+        grid-template-columns: 1fr;
+    }
+}
+
+
+
