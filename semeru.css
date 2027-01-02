@@ -1,4 +1,3 @@
-
 /* SEMERU — VOLCANIC DAWN. Reuses Rinjani's exact layout and component styling. */
 @import url("rinjani.css");
 
@@ -68,3 +67,395 @@ body{
 .card-btn{color:#241711;background:linear-gradient(120deg,#ffe0b5,#ef8245);box-shadow:0 8px 25px rgba(239,130,69,.2)}
 .card-btn:hover{background:linear-gradient(120deg,#ffe0b5,#ff9a5c)}
 ::selection{background:rgba(239,130,69,.35);color:#fff}
+
+/* =========================================
+   SAFETY SYSTEM - STEP NUMBERING
+   ========================================= */
+
+.danger-box .detail-list,
+.firstaid-box .detail-list,
+.lost-alone-box .detail-list,
+.lost-group-box .detail-list,
+.eruption-box .detail-list,
+.landslide-box .detail-list,
+.earthquake-box .detail-list,
+.poisoning-box .detail-list {
+    counter-reset: safety-step;
+}
+
+.danger-box .detail-list > div,
+.firstaid-box .detail-list > div,
+.lost-alone-box .detail-list > div,
+.lost-group-box .detail-list > div,
+.eruption-box .detail-list > div,
+.landslide-box .detail-list > div,
+.earthquake-box .detail-list > div,
+.poisoning-box .detail-list > div {
+    counter-increment: safety-step;
+    gap: 10px;
+}
+
+.danger-box .detail-list > div::before,
+.firstaid-box .detail-list > div::before,
+.lost-alone-box .detail-list > div::before,
+.lost-group-box .detail-list > div::before,
+.eruption-box .detail-list > div::before,
+.landslide-box .detail-list > div::before,
+.earthquake-box .detail-list > div::before,
+.poisoning-box .detail-list > div::before {
+    content: counter(safety-step, decimal-leading-zero);
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 7px;
+    color: var(--box-accent);
+    background: color-mix(in srgb, var(--box-accent) 13%, transparent);
+    border: 1px solid color-mix(in srgb, var(--box-accent) 30%, transparent);
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+/* =========================================
+   SEMERU TERRAIN — VOLCANIC DAWN OVERRIDES
+   Keeps the Rinjani terrain layout while
+   applying Semeru's orange/coral palette.
+========================================= */
+
+.terrain-glass-panel {
+    border-color: rgba(239, 130, 69, 0.22);
+    background: linear-gradient(145deg, rgba(54, 32, 27, 0.82), rgba(20, 19, 21, 0.92));
+    box-shadow: 0 25px 65px rgba(0, 0, 0, 0.28), inset 0 1px rgba(255, 196, 158, 0.06);
+}
+
+.terrain-status {
+    color: var(--emerald-light);
+}
+
+.terrain-format,
+.terrain-footer {
+    color: rgba(248, 225, 210, 0.48);
+}
+
+.terrain-viewport {
+    background:
+        radial-gradient(ellipse at 50% 45%, rgba(153, 74, 43, 0.28), rgba(20, 18, 20, 0.97) 76%);
+    border-color: rgba(239, 130, 69, 0.18);
+}
+
+.terrain-loading {
+    background: rgba(22, 17, 17, 0.76);
+}
+
+.terrain-loader {
+    border-top-color: var(--emerald-light);
+}
+
+.terrain-buttons button {
+    border-color: rgba(239, 130, 69, 0.25);
+    color: var(--emerald-light);
+}
+
+.terrain-buttons button:hover:not(:disabled) {
+    background: rgba(239, 130, 69, 0.16);
+    border-color: var(--emerald-light);
+}
+
+/* Terrain visualization mode selector */
+.terrain-mode-panel {
+    margin: 0 0 16px;
+    padding: 17px 18px;
+    border: 1px solid rgba(239, 130, 69, 0.18);
+    border-radius: 17px;
+    background: rgba(18, 16, 17, 0.42);
+}
+
+.terrain-mode-label {
+    display: block;
+    color: var(--emerald-light);
+    font-size: 9px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.terrain-mode-buttons {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+    margin-top: 12px;
+}
+
+.terrain-mode-btn {
+    min-height: 42px;
+    padding: 10px 13px;
+    border: 1px solid rgba(239, 130, 69, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    color: rgba(248, 225, 210, 0.78);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.terrain-mode-btn:hover:not(:disabled),
+.terrain-mode-btn.active {
+    border-color: rgba(255, 176, 120, 0.58);
+    background: linear-gradient(120deg, rgba(239, 130, 69, 0.2), rgba(200, 91, 53, 0.12));
+    color: #ffb078;
+}
+
+.terrain-mode-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.terrain-mode-description {
+    margin: 11px 0 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.7;
+}
+
+/* Route overview panel — same two-column information layout as Rinjani */
+.terrain-information-panel,
+.terrain-elevation-panel {
+    margin: 0 0 16px;
+    padding: 18px;
+    border: 1px solid rgba(239, 130, 69, 0.2);
+    border-radius: 17px;
+    background: linear-gradient(135deg, rgba(58, 34, 27, 0.68), rgba(20, 18, 19, 0.82));
+}
+
+.terrain-information-panel[hidden],
+.terrain-elevation-panel[hidden] {
+    display: none !important;
+}
+
+.terrain-information-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.terrain-information-heading .terrain-mode-label {
+    margin: 0;
+}
+
+.terrain-data-status {
+    color: rgba(255, 176, 120, 0.78);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.25px;
+    text-align: right;
+}
+
+/* Four Semeru route options */
+.terrain-route-selector {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+    margin-bottom: 15px;
+}
+
+.terrain-route-option {
+    min-height: 42px;
+    padding: 10px 13px;
+    border: 1px solid rgba(239, 130, 69, 0.2);
+    border-radius: 10px;
+    background: rgba(255, 255, 255, 0.045);
+    color: rgba(248, 225, 210, 0.78);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.terrain-route-option:hover,
+.terrain-route-option.active {
+    border-color: rgba(255, 176, 120, 0.62);
+    background: rgba(239, 130, 69, 0.16);
+    color: #ffb078;
+}
+
+.terrain-route-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(170px, 0.8fr);
+    gap: 22px;
+    align-items: stretch;
+    padding: 17px;
+    border: 1px solid rgba(239, 130, 69, 0.14);
+    border-radius: 13px;
+    background: rgba(13, 12, 13, 0.38);
+}
+
+.terrain-detail-label {
+    display: block;
+    margin-bottom: 8px;
+    color: var(--emerald-light);
+    font-size: 8px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+}
+
+.terrain-route-detail h3,
+.terrain-route-detail strong {
+    color: var(--white);
+    font-size: 14px;
+    font-weight: 700;
+}
+
+.terrain-route-detail h3 {
+    margin: 0 0 7px;
+}
+
+.terrain-route-detail p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.75;
+}
+
+.terrain-route-status {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding-left: 18px;
+    border-left: 1px solid rgba(239, 130, 69, 0.18);
+}
+
+.terrain-route-status strong {
+    color: #ffb078;
+    font-size: 11px;
+    line-height: 1.6;
+}
+
+.terrain-route-disclaimer,
+.terrain-elevation-note {
+    margin: 13px 0 0;
+    color: rgba(232, 222, 213, 0.62);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* Relative elevation visualization */
+.terrain-elevation-gradient {
+    width: 100%;
+    height: 13px;
+    margin: 15px 0 17px;
+    border-radius: 999px;
+    background: linear-gradient(
+        90deg,
+        #1769ff 0%,
+        #00cfff 20%,
+        #19c76a 40%,
+        #f2e600 60%,
+        #ff8c24 80%,
+        #e83232 100%
+    );
+    box-shadow: 0 0 18px rgba(239, 130, 69, 0.12);
+}
+
+.terrain-elevation-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+}
+
+.terrain-elevation-legend > div {
+    display: grid;
+    grid-template-columns: 12px minmax(0, 1fr);
+    column-gap: 8px;
+    row-gap: 3px;
+    align-items: center;
+    padding: 10px;
+    border: 1px solid rgba(239, 130, 69, 0.12);
+    border-radius: 10px;
+    background: rgba(13, 12, 13, 0.32);
+}
+
+.elevation-color-dot {
+    grid-row: 1 / span 2;
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    box-shadow: 0 0 9px currentColor;
+}
+
+.elevation-color-dot.blue { background: #1769ff; color: #1769ff; }
+.elevation-color-dot.cyan { background: #00cfff; color: #00cfff; }
+.elevation-color-dot.green { background: #19c76a; color: #19c76a; }
+.elevation-color-dot.yellow { background: #f2e600; color: #f2e600; }
+.elevation-color-dot.orange { background: #ff8c24; color: #ff8c24; }
+.elevation-color-dot.red { background: #e83232; color: #e83232; }
+
+.terrain-elevation-legend strong {
+    color: var(--white);
+    font-size: 9px;
+    font-weight: 800;
+}
+
+.terrain-elevation-legend > div > span:last-child {
+    color: var(--muted);
+    font-size: 8px;
+    line-height: 1.5;
+}
+
+/* Responsive terrain panels */
+@media (max-width: 700px) {
+    .terrain-mode-panel,
+    .terrain-information-panel,
+    .terrain-elevation-panel {
+        padding: 13px;
+    }
+
+    .terrain-mode-buttons {
+        grid-template-columns: 1fr;
+    }
+
+    .terrain-information-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .terrain-data-status {
+        text-align: left;
+    }
+
+    .terrain-route-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .terrain-route-detail {
+        grid-template-columns: 1fr;
+        gap: 14px;
+    }
+
+    .terrain-route-status {
+        padding: 13px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(239, 130, 69, 0.18);
+    }
+
+    .terrain-elevation-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+
+@media (max-width: 420px) {
+    .terrain-route-selector {
+        grid-template-columns: 1fr;
+    }
+
+    .terrain-elevation-legend {
+        grid-template-columns: 1fr;
+    }
+}

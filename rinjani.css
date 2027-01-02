@@ -2247,3 +2247,767 @@ body {
     }
 }
 
+/* ==================================================
+   ESCORT — RINJANI INTERACTIVE 3D TERRAIN
+   CSS ADDITION — APPEND BELOW ORIGINAL CSS
+================================================== */
+
+/* =========================================
+   TERRAIN MAIN PANEL
+========================================= */
+
+.terrain-section {
+    margin-top: 85px;
+}
+
+.terrain-glass-panel {
+    position: relative;
+    overflow: hidden;
+    padding: 22px;
+    border-radius: 27px;
+
+    background:
+        linear-gradient(
+            145deg,
+            rgba(13, 55, 55, 0.76),
+            rgba(5, 24, 34, 0.88)
+        );
+
+    border: 1px solid rgba(104, 237, 189, 0.2);
+
+    backdrop-filter: blur(24px);
+
+    box-shadow:
+        0 25px 65px rgba(0, 0, 0, 0.22),
+        inset 0 1px rgba(255, 255, 255, 0.06);
+}
+
+/* =========================================
+   TERRAIN TOOLBAR
+========================================= */
+
+.terrain-toolbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+
+    padding: 5px 5px 19px;
+}
+
+.terrain-status {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    color: var(--emerald-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.6px;
+}
+
+.terrain-format {
+    color: rgba(226, 246, 239, 0.44);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+/* =========================================
+   TERRAIN MODE SELECTOR
+========================================= */
+
+.terrain-mode-panel {
+    display: grid;
+    grid-template-columns: minmax(150px, auto) minmax(0, 1fr);
+    align-items: center;
+    gap: 12px 18px;
+
+    margin-bottom: 16px;
+    padding: 16px 18px;
+
+    border: 1px solid rgba(104, 237, 189, 0.17);
+    border-radius: 15px;
+
+    background: rgba(2, 18, 25, 0.46);
+}
+
+.terrain-mode-label {
+    color: var(--emerald-light);
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+}
+
+.terrain-mode-buttons {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.terrain-mode-btn {
+    min-height: 39px;
+    padding: 0 15px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+
+    border: 1px solid rgba(104, 237, 189, 0.2);
+    border-radius: 10px;
+
+    color: rgba(238, 250, 245, 0.78);
+    background: rgba(255, 255, 255, 0.055);
+
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.terrain-mode-btn:hover:not(:disabled) {
+    color: #fff;
+    background: rgba(32, 201, 151, 0.14);
+    border-color: rgba(104, 237, 189, 0.55);
+    transform: translateY(-2px);
+}
+
+.terrain-mode-btn.active,
+.terrain-mode-btn[aria-pressed="true"] {
+    color: #06251c;
+
+    background:
+        linear-gradient(
+            120deg,
+            #8cf5c8,
+            #35d5a3
+        );
+
+    border-color: var(--emerald-light);
+
+    box-shadow:
+        0 5px 18px rgba(32, 201, 151, 0.16);
+}
+
+.terrain-mode-btn:disabled {
+    opacity: 0.45;
+    cursor: not-allowed;
+}
+
+.terrain-mode-description {
+    grid-column: 1 / -1;
+
+    color: rgba(231, 246, 242, 0.62);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+/* =========================================
+   ROUTE INFORMATION PANEL
+========================================= */
+
+.terrain-information-panel {
+    margin-bottom: 16px;
+    padding: 18px;
+
+    border: 1px solid rgba(104, 237, 189, 0.16);
+    border-radius: 16px;
+
+    background: rgba(2, 18, 25, 0.48);
+}
+
+.terrain-information-panel[hidden],
+.terrain-elevation-panel[hidden] {
+    display: none !important;
+}
+
+.terrain-information-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 10px;
+
+    margin-bottom: 14px;
+}
+
+.terrain-data-status {
+    color: var(--emerald-light);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1px;
+}
+
+/* =========================================
+   ROUTE SELECTOR
+========================================= */
+
+.terrain-route-selector {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.terrain-route-option {
+    min-height: 42px;
+    padding: 10px 12px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    border: 1px solid rgba(104, 237, 189, 0.16);
+    border-radius: 10px;
+
+    color: rgba(238, 250, 245, 0.82);
+    background: rgba(255, 255, 255, 0.045);
+
+    font-family: inherit;
+    font-size: 10px;
+    text-align: center;
+
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+.terrain-route-option:hover,
+.terrain-route-option.active {
+    color: var(--emerald-light);
+    background: rgba(32, 201, 151, 0.12);
+    border-color: rgba(104, 237, 189, 0.45);
+}
+
+/* =========================================
+   ROUTE DETAIL
+========================================= */
+
+.terrain-route-detail {
+    display: grid;
+    grid-template-columns: minmax(0, 1.5fr) minmax(150px, 0.8fr);
+    gap: 16px;
+
+    margin-top: 13px;
+    padding: 15px;
+
+    border-radius: 11px;
+
+    background: rgba(255, 255, 255, 0.045);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.terrain-detail-label {
+    display: block;
+    margin-bottom: 6px;
+
+    color: var(--emerald-light);
+    font-size: 8px;
+    font-weight: 700;
+    letter-spacing: 1.3px;
+}
+
+.terrain-route-detail h3 {
+    margin-bottom: 6px;
+
+    color: var(--white);
+    font-size: 14px;
+}
+
+.terrain-route-detail p,
+.terrain-route-status strong {
+    color: rgba(235, 248, 244, 0.72);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.7;
+}
+
+.terrain-route-status {
+    align-self: start;
+    padding-left: 15px;
+
+    border-left: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.terrain-route-status strong {
+    display: block;
+}
+
+.terrain-route-disclaimer {
+    margin-top: 12px;
+    padding: 12px 13px;
+
+    border: 1px solid rgba(255, 209, 102, 0.2);
+    border-radius: 10px;
+
+    background: rgba(255, 209, 102, 0.065);
+
+    color: rgba(255, 246, 222, 0.78);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   ELEVATION PANEL
+========================================= */
+
+.terrain-elevation-panel {
+    margin-bottom: 16px;
+    padding: 18px;
+
+    border: 1px solid rgba(101, 217, 232, 0.17);
+    border-radius: 16px;
+
+    background: rgba(2, 18, 25, 0.48);
+}
+
+.terrain-elevation-gradient {
+    width: 100%;
+    height: 13px;
+
+    margin: 15px 0 13px;
+
+    border-radius: 20px;
+
+    background:
+        linear-gradient(
+            90deg,
+            #1769ff 0%,
+            #00cfff 20%,
+            #19c76a 40%,
+            #e8e33b 60%,
+            #ff9b32 80%,
+            #ed4545 100%
+        );
+
+    box-shadow: 0 0 16px rgba(0, 207, 255, 0.12);
+}
+
+.terrain-elevation-legend {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 9px;
+}
+
+.terrain-elevation-legend > div {
+    min-width: 0;
+
+    display: grid;
+    grid-template-columns: 10px auto;
+    align-items: center;
+    gap: 4px 8px;
+
+    padding: 10px 11px;
+
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.04);
+}
+
+.elevation-color-dot {
+    width: 9px;
+    height: 9px;
+
+    grid-row: span 2;
+
+    border-radius: 50%;
+    box-shadow: 0 0 9px currentColor;
+}
+
+.elevation-color-dot.blue {
+    color: #1769ff;
+    background: #1769ff;
+}
+
+.elevation-color-dot.cyan {
+    color: #00cfff;
+    background: #00cfff;
+}
+
+.elevation-color-dot.green {
+    color: #19c76a;
+    background: #19c76a;
+}
+
+.elevation-color-dot.yellow {
+    color: #e8e33b;
+    background: #e8e33b;
+}
+
+.elevation-color-dot.orange {
+    color: #ff9b32;
+    background: #ff9b32;
+}
+
+.elevation-color-dot.red {
+    color: #ed4545;
+    background: #ed4545;
+}
+
+.terrain-elevation-legend strong {
+    color: rgba(245, 251, 250, 0.9);
+    font-size: 9px;
+}
+
+.terrain-elevation-legend > div > span:last-child {
+    grid-column: 2;
+
+    color: rgba(231, 246, 242, 0.55);
+    font-size: 8px;
+    line-height: 1.4;
+}
+
+.terrain-elevation-note {
+    margin-top: 13px;
+
+    color: rgba(231, 246, 242, 0.58);
+    font-size: 9px;
+    line-height: 1.7;
+}
+
+/* =========================================
+   3D VIEWPORT
+========================================= */
+
+.terrain-viewport {
+    position: relative;
+
+    width: 100%;
+    height: clamp(340px, 48vw, 590px);
+
+    overflow: hidden;
+
+    border-radius: 20px;
+
+    background:
+        radial-gradient(
+            ellipse at 50% 45%,
+            rgba(25, 112, 101, 0.31),
+            rgba(4, 19, 30, 0.96) 75%
+        );
+
+    border: 1px solid rgba(125, 231, 211, 0.13);
+}
+
+.terrain-viewport canvas {
+    display: block;
+    width: 100%;
+    height: 100%;
+    outline: none;
+    touch-action: none;
+}
+
+/* =========================================
+   LOADING SCREEN
+========================================= */
+
+.terrain-loading {
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 13px;
+
+    background: rgba(4, 19, 28, 0.72);
+    backdrop-filter: blur(9px);
+
+    color: white;
+    text-align: center;
+}
+
+.terrain-loading[hidden] {
+    display: none;
+}
+
+.terrain-loading strong {
+    font-size: 14px;
+}
+
+.terrain-loading span {
+    max-width: 85%;
+
+    color: var(--muted);
+    font-size: 10px;
+    line-height: 1.6;
+}
+
+.terrain-loader {
+    width: 37px;
+    height: 37px;
+
+    border: 3px solid rgba(255, 255, 255, 0.12);
+    border-top-color: var(--emerald-light);
+
+    border-radius: 50%;
+
+    animation: terrainSpin 0.9s linear infinite;
+}
+
+@keyframes terrainSpin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+/* =========================================
+   TERRAIN CONTROLS
+========================================= */
+
+.terrain-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+
+    padding: 20px 5px 14px;
+}
+
+.terrain-instructions strong,
+.terrain-instructions span {
+    display: block;
+}
+
+.terrain-instructions strong {
+    font-size: 11px;
+}
+
+.terrain-instructions span {
+    margin-top: 5px;
+
+    color: var(--muted);
+    font-size: 9px;
+    line-height: 1.6;
+}
+
+.terrain-buttons {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.terrain-buttons button {
+    min-width: 39px;
+    min-height: 38px;
+    padding: 0 12px;
+
+    border: 1px solid rgba(104, 237, 189, 0.23);
+    border-radius: 10px;
+
+    background: rgba(255, 255, 255, 0.055);
+    color: var(--emerald-light);
+
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 600;
+
+    cursor: pointer;
+    transition: 0.25s;
+}
+
+.terrain-buttons button:hover:not(:disabled) {
+    background: rgba(32, 201, 151, 0.18);
+    border-color: var(--emerald-light);
+    transform: translateY(-2px);
+}
+
+.terrain-buttons button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+/* =========================================
+   TERRAIN FOOTER
+========================================= */
+
+.terrain-footer {
+    display: flex;
+    justify-content: space-between;
+    gap: 10px;
+
+    padding: 15px 5px 2px;
+
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+
+    color: rgba(226, 246, 239, 0.44);
+    font-size: 8px;
+    letter-spacing: 1.2px;
+}
+
+/* =========================================
+   RESPONSIVE — TABLET & MOBILE
+========================================= */
+
+@media (max-width: 900px) {
+    .terrain-mode-panel {
+        grid-template-columns: 1fr;
+        gap: 10px;
+    }
+
+    .terrain-mode-buttons {
+        justify-content: flex-start;
+    }
+}
+
+@media (max-width: 700px) {
+    .terrain-section {
+        margin-top: 55px;
+    }
+
+    .terrain-glass-panel {
+        padding: 13px;
+        border-radius: 21px;
+    }
+
+    .terrain-viewport {
+        height: 360px;
+    }
+
+    .terrain-toolbar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .terrain-mode-buttons {
+        width: 100%;
+    }
+
+    .terrain-mode-btn {
+        flex: 1 1 105px;
+        padding: 0 10px;
+        font-size: 9px;
+    }
+
+    .terrain-route-selector {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .terrain-route-detail {
+        grid-template-columns: 1fr;
+        gap: 12px;
+    }
+
+    .terrain-route-status {
+        padding: 12px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .terrain-elevation-legend {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .terrain-controls {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .terrain-buttons {
+        width: 100%;
+    }
+
+    .terrain-buttons button {
+        flex: 1;
+    }
+
+    .terrain-footer {
+        flex-direction: column;
+        font-size: 7px;
+    }
+}
+
+@media (max-width: 420px) {
+    .terrain-route-selector,
+    .terrain-elevation-legend {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* =========================================
+   ACCESSIBILITY
+========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    .terrain-loader {
+        animation-duration: 2s;
+    }
+
+    .terrain-mode-btn,
+    .terrain-route-option,
+    .terrain-buttons button {
+        transition: none;
+    }
+}
+/* =========================================
+   SAFETY SYSTEM - STEP NUMBERING
+   ========================================= */
+
+.danger-box .detail-list,
+.firstaid-box .detail-list,
+.lost-alone-box .detail-list,
+.lost-group-box .detail-list,
+.eruption-box .detail-list,
+.landslide-box .detail-list,
+.earthquake-box .detail-list,
+.poisoning-box .detail-list {
+    counter-reset: safety-step;
+}
+
+.danger-box .detail-list > div,
+.firstaid-box .detail-list > div,
+.lost-alone-box .detail-list > div,
+.lost-group-box .detail-list > div,
+.eruption-box .detail-list > div,
+.landslide-box .detail-list > div,
+.earthquake-box .detail-list > div,
+.poisoning-box .detail-list > div {
+    counter-increment: safety-step;
+    gap: 10px;
+}
+
+.danger-box .detail-list > div::before,
+.firstaid-box .detail-list > div::before,
+.lost-alone-box .detail-list > div::before,
+.lost-group-box .detail-list > div::before,
+.eruption-box .detail-list > div::before,
+.landslide-box .detail-list > div::before,
+.earthquake-box .detail-list > div::before,
+.poisoning-box .detail-list > div::before {
+    content: counter(safety-step, decimal-leading-zero);
+
+    flex: 0 0 22px;
+    width: 22px;
+    height: 22px;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+
+    border-radius: 7px;
+
+    color: var(--box-accent);
+    background: color-mix(
+        in srgb,
+        var(--box-accent) 13%,
+        transparent
+    );
+
+    border: 1px solid color-mix(
+        in srgb,
+        var(--box-accent) 30%,
+        transparent
+    );
+
+    font-size: 9px;
+    font-weight: 800;
+    line-height: 1;
+}
+

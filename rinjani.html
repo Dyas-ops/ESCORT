@@ -132,20 +132,166 @@
                 <div class="terrain-toolbar">
                     <div class="terrain-status">
                         <span class="status-dot"></span>
-                        <span id="terrain-status">INITIALIZING 3D VIEWER</span>
+                        <span id="terrain-status" aria-live="polite">INITIALIZING 3D VIEWER</span>
                     </div>
 
                     <span class="terrain-format">GLB MODEL · THREE.JS</span>
                 </div>
 
+                <!-- TERRAIN MODE SELECTOR -->
+                <div class="terrain-mode-panel">
+                    <span class="terrain-mode-label">TERRAIN VISUALIZATION</span>
+
+                    <div class="terrain-mode-buttons" role="group" aria-label="Terrain visualization mode">
+                        <button
+                            type="button"
+                            class="terrain-mode-btn active"
+                            id="terrain-mode-original"
+                            data-terrain-mode="original"
+                            aria-pressed="true"
+                            disabled
+                        >
+                            <span aria-hidden="true">◈</span>
+                            3D Model
+                        </button>
+
+                        <button
+                            type="button"
+                            class="terrain-mode-btn"
+                            id="terrain-mode-route"
+                            data-terrain-mode="route"
+                            aria-pressed="false"
+                            disabled
+                        >
+                            <span aria-hidden="true">⌁</span>
+                            Route
+                        </button>
+
+                        <button
+                            type="button"
+                            class="terrain-mode-btn"
+                            id="terrain-mode-elevation"
+                            data-terrain-mode="elevation"
+                            aria-pressed="false"
+                            disabled
+                        >
+                            <span aria-hidden="true">⛰</span>
+                            Elevation
+                        </button>
+                    </div>
+
+                    <p class="terrain-mode-description" id="terrain-mode-description" aria-live="polite">
+                        Original 3D terrain model of Mount Rinjani.
+                    </p>
+                </div>
+
+                <!-- ROUTE INFORMATION PANEL -->
+                <div class="terrain-information-panel" id="terrain-route-panel" hidden>
+                    <div class="terrain-information-heading">
+                        <span class="terrain-mode-label">RINJANI ROUTE OVERVIEW</span>
+                        <span class="terrain-data-status">SCHEMATIC INFORMATION</span>
+                    </div>
+
+                    <div class="terrain-route-selector" id="terrain-route-selector" role="group" aria-label="Select a Rinjani route">
+                        <button type="button" class="terrain-route-option active" data-route="sembalun" aria-pressed="true">
+                            Via Sembalun
+                        </button>
+                        <button type="button" class="terrain-route-option" data-route="senaru" aria-pressed="false">
+                            Via Senaru
+                        </button>
+                        <button type="button" class="terrain-route-option" data-route="torean" aria-pressed="false">
+                            Via Torean
+                        </button>
+                        <button type="button" class="terrain-route-option" data-route="timbanuh" aria-pressed="false">
+                            Via Timbanuh
+                        </button>
+                        <button type="button" class="terrain-route-option" data-route="aik-berik" aria-pressed="false">
+                            Via Aik Berik
+                        </button>
+                        <button type="button" class="terrain-route-option" data-route="tetebatu" aria-pressed="false">
+                            Via Tetebatu
+                        </button>
+                    </div>
+
+                    <div class="terrain-route-detail">
+                        <div>
+                            <span class="terrain-detail-label">SELECTED ROUTE</span>
+                            <h3 id="terrain-route-name">Via Sembalun</h3>
+                            <p id="terrain-route-description">
+                                This selector identifies a route option only. The 3D line is an illustration and does not represent the actual trail.
+                            </p>
+                        </div>
+
+                        <div class="terrain-route-status">
+                            <span class="terrain-detail-label">CURRENT ROUTE STATUS</span>
+                            <strong id="terrain-route-status">Check official information</strong>
+                        </div>
+                    </div>
+
+                    <p class="terrain-route-disclaimer">
+                        The route line is a visual illustration, not a GPS track, trail map, distance profile, or live route condition.
+                        Confirm route access, regulations, and current conditions with the official Mount Rinjani National Park authority.
+                    </p>
+                </div>
+
+                <!-- RELATIVE ELEVATION LEGEND -->
+                <div class="terrain-elevation-panel" id="terrain-elevation-panel" hidden>
+                    <div class="terrain-information-heading">
+                        <span class="terrain-mode-label">RELATIVE TERRAIN HEIGHT</span>
+                        <span class="terrain-data-status">BASED ON GLB GEOMETRY</span>
+                    </div>
+
+                    <div class="terrain-elevation-gradient" aria-hidden="true"></div>
+
+                    <div class="terrain-elevation-legend">
+                        <div>
+                            <span class="elevation-color-dot blue"></span>
+                            <strong>Lowest</strong>
+                            <span>Lower part of model</span>
+                        </div>
+                        <div>
+                            <span class="elevation-color-dot cyan"></span>
+                            <strong>Low</strong>
+                            <span>Lower vertical range</span>
+                        </div>
+                        <div>
+                            <span class="elevation-color-dot green"></span>
+                            <strong>Middle</strong>
+                            <span>Middle vertical range</span>
+                        </div>
+                        <div>
+                            <span class="elevation-color-dot yellow"></span>
+                            <strong>Upper-middle</strong>
+                            <span>Upper vertical range</span>
+                        </div>
+                        <div>
+                            <span class="elevation-color-dot orange"></span>
+                            <strong>High</strong>
+                            <span>High part of model</span>
+                        </div>
+                        <div>
+                            <span class="elevation-color-dot red"></span>
+                            <strong>Highest</strong>
+                            <span>Highest part of model</span>
+                        </div>
+                    </div>
+
+                    <p class="terrain-elevation-note">
+                        Colors indicate relative vertical position within this 3D model only. They are not measured elevations above sea level
+                        and must not be interpreted as contour lines or verified topographic data.
+                    </p>
+                </div>
+
+                <!-- 3D VIEWPORT -->
                 <div class="terrain-viewport" id="rinjani3dCanvas">
                     <div class="terrain-loading" id="terrain-loading">
                         <div class="terrain-loader"></div>
                         <strong>Loading Rinjani Terrain</strong>
                         <span id="terrain-progress">Preparing 3D model...</span>
                     </div>
+                </div>
 
-                  
+                <!-- TERRAIN CONTROLS -->
                 <div class="terrain-controls">
                     <div class="terrain-instructions">
                         <strong>Navigation Controls</strong>
@@ -301,8 +447,7 @@
                                 <strong id="weather-humidity">--%</strong>
                             </div>
                         </div>
-
-                        <div class="weather-metric">
+                                                <div class="weather-metric">
                             <span class="metric-icon">🌬️</span>
                             <div>
                                 <small>Wind Speed</small>
@@ -708,8 +853,7 @@
 
             </div>
         </section>
-
-        <!-- SLEEPING BAG REQUIREMENT -->
+                <!-- SLEEPING BAG REQUIREMENT -->
         <section class="bottom-panel reveal">
             <div class="bottom-panel-content">
                 <span class="panel-eyebrow">ESCORT SAFETY REQUIREMENT</span>
@@ -1118,15 +1262,347 @@
                 document.getElementById("terrain-reset")
             ];
 
+            const modeButtons = [
+                ...document.querySelectorAll("[data-terrain-mode]")
+            ];
+
+            const routePanel = document.getElementById("terrain-route-panel");
+            const elevationPanel = document.getElementById("terrain-elevation-panel");
+            const modeDescription = document.getElementById("terrain-mode-description");
+            const routeName = document.getElementById("terrain-route-name");
+            const routeDescription = document.getElementById("terrain-route-description");
+            const routeOptions = [
+                ...document.querySelectorAll("[data-route]")
+            ];
+
+            const routeNames = {
+                sembalun: "Via Sembalun",
+                senaru: "Via Senaru",
+                torean: "Via Torean",
+                timbanuh: "Via Timbanuh",
+                "aik-berik": "Via Aik Berik",
+                tetebatu: "Via Tetebatu"
+            };
+
             let renderer;
             let camera;
             let controls;
             let autoRotate = false;
             let defaultCameraPosition;
             let defaultTarget;
+            let modelGroup = null;
+            let routeIllustration = null;
+            let currentMode = "original";
+
+            const originalGeometry = new Map();
+            const originalMaterials = new Map();
+            const elevationGeometry = new Map();
+            const elevationMaterials = new Map();
 
             const scene = new THREE.Scene();
             scene.background = null;
+
+            function setStatus(message) {
+                status.textContent = message;
+            }
+
+            function setLoadingMessage(heading, detail) {
+                loading.hidden = false;
+                loading.innerHTML = "";
+
+                const title = document.createElement("strong");
+                title.textContent = heading;
+
+                const description = document.createElement("span");
+                description.textContent = detail;
+
+                loading.append(title, description);
+            }
+
+            function getElevationColor(value) {
+                const stops = [
+                    { position: 0, color: new THREE.Color("#1769ff") },
+                    { position: 0.2, color: new THREE.Color("#00cfff") },
+                    { position: 0.4, color: new THREE.Color("#19c76a") },
+                    { position: 0.6, color: new THREE.Color("#f2e600") },
+                    { position: 0.8, color: new THREE.Color("#ff8c24") },
+                    { position: 1, color: new THREE.Color("#e83232") }
+                ];
+
+                const normalized = THREE.MathUtils.clamp(value, 0, 1);
+
+                for (let index = 0; index < stops.length - 1; index++) {
+                    const first = stops[index];
+                    const second = stops[index + 1];
+
+                    if (normalized >= first.position && normalized <= second.position) {
+                        const amount =
+                            (normalized - first.position) /
+                            (second.position - first.position);
+
+                        return first.color.clone().lerp(second.color, amount);
+                    }
+                }
+
+                return stops[stops.length - 1].color.clone();
+            }
+                        function prepareElevationMaterials(root) {
+                root.updateMatrixWorld(true);
+
+                const records = [];
+                let minimumY = Infinity;
+                let maximumY = -Infinity;
+
+                root.traverse((object) => {
+                    if (!object.isMesh || !object.geometry?.attributes?.position) {
+                        return;
+                    }
+
+                    originalGeometry.set(object, object.geometry);
+                    originalMaterials.set(object, object.material);
+
+                    object.updateWorldMatrix(true, false);
+
+                    const sourceGeometry = object.geometry;
+                    const position = sourceGeometry.attributes.position;
+                    const worldVertex = new THREE.Vector3();
+                    const vertexHeights = [];
+
+                    for (let index = 0; index < position.count; index++) {
+                        worldVertex.fromBufferAttribute(position, index);
+                        worldVertex.applyMatrix4(object.matrixWorld);
+
+                        vertexHeights.push(worldVertex.y);
+                        minimumY = Math.min(minimumY, worldVertex.y);
+                        maximumY = Math.max(maximumY, worldVertex.y);
+                    }
+
+                    records.push({
+                        object,
+                        sourceGeometry,
+                        vertexHeights
+                    });
+                });
+
+                const heightRange = maximumY - minimumY;
+
+                records.forEach(({ object, sourceGeometry, vertexHeights }) => {
+                    const coloredGeometry = sourceGeometry.clone();
+                    const colors = [];
+
+                    vertexHeights.forEach((height) => {
+                        const normalized = heightRange > 0
+                            ? (height - minimumY) / heightRange
+                            : 0;
+
+                        const color = getElevationColor(normalized);
+                        colors.push(color.r, color.g, color.b);
+                    });
+
+                    coloredGeometry.setAttribute(
+                        "color",
+                        new THREE.Float32BufferAttribute(colors, 3)
+                    );
+
+                    const elevationMaterial = new THREE.MeshStandardMaterial({
+                        color: 0xffffff,
+                        vertexColors: true,
+                        roughness: 0.88,
+                        metalness: 0.02,
+                        side: THREE.DoubleSide
+                    });
+
+                    elevationGeometry.set(object, coloredGeometry);
+                    elevationMaterials.set(object, elevationMaterial);
+                });
+            }
+
+            function createIllustrativeRoute(root) {
+                root.updateMatrixWorld(true);
+
+                const bounds = new THREE.Box3().setFromObject(root);
+                const size = bounds.getSize(new THREE.Vector3());
+                const height = bounds.max.y - bounds.min.y;
+
+                if (!Number.isFinite(height) || height <= 0) return null;
+
+                // Semua jalur di bawah adalah ilustrasi visual, bukan rekaman GPS.
+                // Titik awal dibuat dari sisi model yang berbeda dan bertemu di area tengah.
+                const routeDefinitions = {
+                    sembalun: {
+                        color: 0x65f0c5,
+                        points: [[-0.42, 0.43], [-0.30, 0.30], [-0.22, 0.12], [-0.10, 0.04], [0, 0]]
+                    },
+                    senaru: {
+                        color: 0x75b9ff,
+                        points: [[0.42, 0.40], [0.30, 0.28], [0.20, 0.16], [0.10, 0.07], [0, 0]]
+                    },
+                    torean: {
+                        color: 0xffbd70,
+                        points: [[0.43, -0.35], [0.28, -0.27], [0.18, -0.17], [0.08, -0.08], [0, 0]]
+                    },
+                    timbanuh: {
+                        color: 0xc69cff,
+                        points: [[-0.42, -0.38], [-0.30, -0.25], [-0.20, -0.16], [-0.10, -0.07], [0, 0]]
+                    },
+                    "aik-berik": {
+                        color: 0xff8fa3,
+                        points: [[-0.05, 0.46], [-0.12, 0.31], [-0.08, 0.19], [-0.04, 0.08], [0, 0]]
+                    },
+                    tetebatu: {
+                        color: 0xf4e477,
+                        points: [[0.05, -0.46], [0.12, -0.32], [0.08, -0.20], [0.04, -0.09], [0, 0]]
+                    }
+                };
+
+                const routeGroup = new THREE.Group();
+                routeGroup.name = "Schematic route illustrations";
+
+                const terrainMeshes = [];
+                root.traverse((object) => {
+                    if (object.isMesh) terrainMeshes.push(object);
+                });
+
+                const raycaster = new THREE.Raycaster();
+                const down = new THREE.Vector3(0, -1, 0);
+                const topY = bounds.max.y + Math.max(height * 0.35, 0.5);
+
+                Object.entries(routeDefinitions).forEach(([key, definition]) => {
+                    const routeGroupItem = new THREE.Group();
+                    routeGroupItem.name = "Schematic " + key + " route";
+
+                    const points = definition.points.map(([xFactor, zFactor], pointIndex) => {
+                        const x = xFactor * size.x;
+                        const z = zFactor * size.z;
+                        raycaster.set(new THREE.Vector3(x, topY, z), down);
+                        const hits = raycaster.intersectObjects(terrainMeshes, true);
+
+                        if (hits.length) {
+                            return hits[0].point.clone().add(new THREE.Vector3(0, 0.035, 0));
+                        }
+
+                        // Fallback apabila titik tidak mengenai permukaan model.
+                        const progress = pointIndex / (definition.points.length - 1);
+                        return new THREE.Vector3(x, bounds.min.y + height * (0.12 + progress * 0.78), z);
+                    });
+
+                    const curve = new THREE.CatmullRomCurve3(points);
+                    const geometry = new THREE.TubeGeometry(curve, 120, 0.018, 8, false);
+                    const material = new THREE.MeshBasicMaterial({
+                        color: definition.color,
+                        transparent: true,
+                        opacity: 0.96,
+                        depthTest: true
+                    });
+                    const line = new THREE.Mesh(geometry, material);
+                    line.name = key + " schematic route line";
+                    line.renderOrder = 3;
+                    routeGroupItem.add(line);
+
+                    const markerGeometry = new THREE.SphereGeometry(0.045, 12, 12);
+                    const markerMaterial = new THREE.MeshBasicMaterial({ color: definition.color });
+                    [points[0], points[points.length - 1]].forEach((point, index) => {
+                        const marker = new THREE.Mesh(markerGeometry, markerMaterial);
+                        marker.position.copy(point);
+                        marker.position.y += 0.025;
+                        marker.name = index === 0 ? "Illustrative route start" : "Illustrative route endpoint";
+                        routeGroupItem.add(marker);
+                    });
+
+                    routeGroupItem.visible = false;
+                    routeGroup.add(routeGroupItem);
+                });
+
+                root.add(routeGroup);
+                return routeGroup;
+            }
+
+            function setTerrainMode(mode) {
+                if (!modelGroup) return;
+
+                currentMode = mode;
+
+                modelGroup.traverse((object) => {
+                    if (!object.isMesh || object === routeIllustration) return;
+
+                    if (mode === "elevation") {
+                        const coloredGeometry = elevationGeometry.get(object);
+                        const coloredMaterial = elevationMaterials.get(object);
+
+                        if (coloredGeometry && coloredMaterial) {
+                            object.geometry = coloredGeometry;
+                            object.material = coloredMaterial;
+                        }
+                    } else {
+                        const baseGeometry = originalGeometry.get(object);
+                        const baseMaterial = originalMaterials.get(object);
+
+                        if (baseGeometry) object.geometry = baseGeometry;
+                        if (baseMaterial) object.material = baseMaterial;
+                    }
+                });
+
+                if (routeIllustration) {
+                    routeIllustration.visible = mode === "route";
+                }
+
+                if (routePanel) {
+                    routePanel.hidden = mode !== "route";
+                }
+
+                if (elevationPanel) {
+                    elevationPanel.hidden = mode !== "elevation";
+                }
+
+                modeButtons.forEach((button) => {
+                    const active = button.dataset.terrainMode === mode;
+                    button.classList.toggle("active", active);
+                    button.setAttribute("aria-pressed", String(active));
+                });
+
+                const descriptions = {
+                    original: "Original 3D terrain model of Mount Rinjani.",
+                    route: "Schematic route illustration only. The highlighted line is not an actual hiking trail or GPS track.",
+                    elevation: "Color bands show relative vertical positions inside the 3D model, not verified elevations above sea level."
+                };
+
+                if (modeDescription) {
+                    modeDescription.textContent = descriptions[mode] || descriptions.original;
+                }
+
+                const statusLabels = {
+                    original: "ORIGINAL TERRAIN VIEW",
+                    route: "SCHEMATIC ROUTE VIEW",
+                    elevation: "RELATIVE HEIGHT VISUALIZATION"
+                };
+
+                setStatus(statusLabels[mode] || statusLabels.original);
+            }
+
+            function selectRoute(routeKey) {
+                const selectedName = routeNames[routeKey];
+                if (!selectedName) return;
+
+                if (routeIllustration) {
+                    routeIllustration.children.forEach((routeGroupItem) => {
+                        routeGroupItem.visible = routeGroupItem.name === "Schematic " + routeKey + " route";
+                    });
+                }
+
+                if (routeName) routeName.textContent = selectedName;
+
+                if (routeDescription) {
+                    routeDescription.textContent =
+                        "Selected route option: " + selectedName +
+                        ". The highlighted path is a schematic illustration on the 3D model, not an actual trail or GPS track.";
+                }
+
+                routeOptions.forEach((button) => {
+                    const active = button.dataset.route === routeKey;
+                    button.classList.toggle("active", active);
+                    button.setAttribute("aria-pressed", String(active));
+                });
+            }
 
             try {
                 renderer = new THREE.WebGLRenderer({
@@ -1180,14 +1656,13 @@
                 defaultCameraPosition = camera.position.clone();
                 defaultTarget = controls.target.clone();
 
-                status.textContent = "LOADING RINJANI TERRAIN";
+                setStatus("LOADING RINJANI TERRAIN");
 
-                // Force GLTFLoader to use TextureLoader instead of ImageBitmapLoader.
-                // Some browsers fail to decode the GLB's embedded blob texture via createImageBitmap.
                 const originalCreateImageBitmap = window.createImageBitmap;
                 window.createImageBitmap = undefined;
 
                 const loader = new GLTFLoader();
+
                 loader.load(
                     MODEL_URL,
                     (gltf) => {
@@ -1212,9 +1687,14 @@
                                 -center.z * scale
                             );
 
-                            const modelGroup = new THREE.Group();
+                            modelGroup = new THREE.Group();
                             modelGroup.add(model);
                             scene.add(modelGroup);
+                            modelGroup.updateMatrixWorld(true);
+
+                            prepareElevationMaterials(modelGroup);
+                            routeIllustration = createIllustrativeRoute(modelGroup);
+                            selectRoute("sembalun");
 
                             controls.target.set(0, 0, 0);
                             camera.position.set(0, 4.8, 9.5);
@@ -1227,12 +1707,21 @@
                                 if (button) button.disabled = false;
                             });
 
+                            modeButtons.forEach((button) => {
+                                button.disabled = false;
+                            });
+
+                            setTerrainMode("original");
                             loading.hidden = true;
-                            status.textContent = "TERRAIN LOADED";
+                            setStatus("TERRAIN LOADED");
+
                         } catch (modelError) {
                             console.error("Rinjani model setup error:", modelError);
-                            status.textContent = "MODEL SETUP FAILED";
-                            loading.innerHTML = "<strong>Could not prepare the 3D model</strong><span>Check the browser console for details.</span>";
+                            setStatus("MODEL SETUP FAILED");
+                            setLoadingMessage(
+                                "Could not prepare the 3D model",
+                                "Check the browser console for details."
+                            );
                         }
                     },
                     (event) => {
@@ -1245,14 +1734,29 @@
                     },
                     (error) => {
                         window.createImageBitmap = originalCreateImageBitmap;
-
                         console.error("Rinjani 3D loading error:", error);
-                        status.textContent = "MODEL UNAVAILABLE";
-                        loading.innerHTML = "<strong>Unable to load Rinjani terrain</strong><span>Check the model URL, GitHub Pages deployment, and internet connection.</span>";
+                        setStatus("MODEL UNAVAILABLE");
+                        setLoadingMessage(
+                            "Unable to load Rinjani terrain",
+                            "Check the model URL, GitHub Pages deployment, and internet connection."
+                        );
                     }
                 );
 
+                modeButtons.forEach((button) => {
+                    button.addEventListener("click", () => {
+                        setTerrainMode(button.dataset.terrainMode);
+                    });
+                });
+
+                routeOptions.forEach((button) => {
+                    button.addEventListener("click", () => {
+                        selectRoute(button.dataset.route);
+                    });
+                });
+
                 const rotateButton = document.getElementById("terrain-rotate");
+
                 rotateButton?.addEventListener("click", () => {
                     autoRotate = !autoRotate;
                     controls.autoRotate = autoRotate;
@@ -1267,6 +1771,7 @@
                         controls.minDistance,
                         controls.maxDistance
                     );
+
                     offset.normalize().multiplyScalar(nextDistance);
                     camera.position.copy(controls.target).add(offset);
                     controls.update();
@@ -1286,18 +1791,23 @@
                     camera.position.copy(defaultCameraPosition);
                     controls.target.copy(defaultTarget);
                     controls.update();
-                    if (rotateButton) rotateButton.textContent = "360°";
+
+                    if (rotateButton) {
+                        rotateButton.textContent = "360°";
+                    }
                 });
 
                 const resizeObserver = new ResizeObserver(() => {
                     const width = container.clientWidth;
                     const height = container.clientHeight;
+
                     if (!width || !height) return;
 
                     camera.aspect = width / height;
                     camera.updateProjectionMatrix();
                     renderer.setSize(width, height, false);
                 });
+
                 resizeObserver.observe(container);
 
                 function animate() {
@@ -1305,12 +1815,16 @@
                     controls.update();
                     renderer.render(scene, camera);
                 }
+
                 animate();
 
             } catch (viewerError) {
                 console.error("3D viewer initialization error:", viewerError);
-                status.textContent = "VIEWER INITIALIZATION FAILED";
-                loading.innerHTML = "<strong>3D viewer could not start</strong><span>Your browser may not support WebGL, or a viewer component could not load.</span>";
+                setStatus("VIEWER INITIALIZATION FAILED");
+                setLoadingMessage(
+                    "3D viewer could not start",
+                    "Your browser may not support WebGL, or a viewer component could not load."
+                );
             }
         }
     </script>
